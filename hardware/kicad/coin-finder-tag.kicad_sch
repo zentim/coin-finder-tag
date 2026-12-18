@@ -5810,7 +5810,7 @@
 		)
 		(uuid "e75e38f3-bc29-4436-a987-3ec84e144528")
 	)
-	(text "PROGRAMMING: if SWD is disabled from factory, short TP1 BOOT pad (PB22) to GND at power-up"
+	(text "PROGRAMMING: USB Type-C ISP only, no SWD. Hold BOOT (SW6, PB22) while"
 		(exclude_from_sim no)
 		(at 179.832 32.766 0)
 		(effects
@@ -5821,7 +5821,7 @@
 		)
 		(uuid "371f1d03-aec6-5728-8015-6697c7e440aa")
 	)
-	(text "TP1 UART pads (PA8/PA9) are also used to write the role/group record after flashing."
+	(text "UART PA9 TX / PA8 RX: optional 1x3 1.27 mm header if space allows (not 2.54 mm)."
 		(exclude_from_sim no)
 		(at 179.832 37.846 0)
 		(effects
@@ -5832,18 +5832,7 @@
 		)
 		(uuid "4fef916b-d299-5fa4-9b5e-2eb42df893b4")
 	)
-	(text "PB7 is unused (internal pull-down)."
-		(exclude_from_sim no)
-		(at 19.558 189.992 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "54c7c9fc-e1eb-5165-9922-35ea87ab07d6")
-	)
-	(text "POWER: CR2032 direct, internal DC-DC enabled by firmware (L1 10uH).\n C1 100uF buffers battery pulses. Decoupling next to pins."
+	(text "POWER: CR2032 via Q1, internal DC-DC enabled by firmware (L2 10uH).\n C4 100uF buffers battery pulses. Decoupling next to pins."
 		(exclude_from_sim no)
 		(at 194.056 18.796 0)
 		(effects
@@ -5854,7 +5843,7 @@
 		)
 		(uuid "aa82d4d8-dc45-51ba-bf77-ab9265c80978")
 	)
-	(text "ROLE and GROUP are written to DataFlash over UART at programming time (no role jumper)."
+	(text "ROLE and GROUP are stored in DataFlash; provisioning method (USB or BLE) is decided in firmware (no role jumper)."
 		(exclude_from_sim no)
 		(at 19.558 186.436 0)
 		(effects
@@ -5865,7 +5854,7 @@
 		)
 		(uuid "ae6a8d13-ca6e-54b7-bbc8-ec6b774a96fc")
 	)
-	(text "RF: ANT -> pi match (R2 0R, C7/C8 DNP) -> 50 ohm GCPW -> PCB IFA (TI AN043)."
+	(text "RF: ANT -> pi match (C15 DNP, R2 0R, C14 DNP) -> 50 ohm GCPW -> AE1 chip antenna (Johanson 2450AT18A100E, PCB corner, keep-out per datasheet)."
 		(exclude_from_sim no)
 		(at 19.558 182.88 0)
 		(effects
@@ -5876,7 +5865,7 @@
 		)
 		(uuid "b830ab57-87ef-53bd-a2c5-f75068677a9f")
 	)
-	(text "for ISP via UART or USB, then enable SWD. Never connect USB 5V to VDD."
+	(text "plugging in USB, then flash with wchisp. USB 5V reaches VDD only via U1 + D3."
 		(exclude_from_sim no)
 		(at 179.832 35.306 0)
 		(effects
@@ -6031,6 +6020,14 @@
 		(uuid "ff26ca25-239e-44cf-94c6-39118884a76c")
 	)
 	(no_connect
+		(at 255.27 69.85)
+		(uuid "e481b478-0a3a-4e06-bf05-e7d4413c63ec")
+	)
+	(no_connect
+		(at 255.27 80.01)
+		(uuid "bb91b508-8307-44ce-8f0e-67c102e87ba4")
+	)
+	(no_connect
 		(at 201.93 92.71)
 		(uuid "078d78ca-40de-4abc-a8e5-78b670be4662")
 	)
@@ -6045,6 +6042,74 @@
 	(no_connect
 		(at 201.93 95.25)
 		(uuid "deb63d37-b63a-41f8-b101-f7bef6370784")
+	)
+	(no_connect
+		(at 80.01 45.72)
+		(uuid "18e043f2-a084-4474-8579-1ec9e05a855a")
+	)
+	(junction
+		(at 80.01 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9fee0a12-e3df-4dbe-9ca5-6203417560fb")
+	)
+	(junction
+		(at 106.68 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "79778c59-290b-4fbd-89ca-7b79ee45d3f8")
+	)
+	(junction
+		(at 218.44 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "33a62953-80de-4e9f-95f0-9d9de9767a20")
+	)
+	(junction
+		(at 218.44 67.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8d8ac2fd-b8cb-4815-a9d1-1df57301680d")
+	)
+	(wire
+		(pts
+			(xy 95.25 102.87) (xy 107.95 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9698648d-a0d2-43e3-bb2c-ae7b57e9a1d8")
+	)
+	(wire
+		(pts
+			(xy 95.25 105.41) (xy 107.95 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed4c4f57-5a89-45d1-9d46-5fabfc68bac1")
+	)
+	(wire
+		(pts
+			(xy 218.44 59.69) (xy 229.87 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e8aba7a-81bf-4146-b455-4b8dbbd21fb9")
+	)
+	(wire
+		(pts
+			(xy 218.44 67.31) (xy 229.87 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "059ee23c-0e76-4b76-b6fa-3b97b26f7db5")
 	)
 	(wire
 		(pts
@@ -6145,16 +6210,6 @@
 			(type default)
 		)
 		(uuid "162a9de8-2a23-466d-a763-32191a8ad99a")
-	)
-	(wire
-		(pts
-			(xy 256.54 86.36) (xy 256.54 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "16a52b27-ca40-46b7-9000-699e9fd1904c")
 	)
 	(wire
 		(pts
@@ -6425,16 +6480,6 @@
 			(type default)
 		)
 		(uuid "46009762-4aee-4fbf-87a9-d8b53da6eaac")
-	)
-	(wire
-		(pts
-			(xy 80.01 45.72) (xy 80.01 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "495459e3-7022-5d36-8618-7f05477f9ed8")
 	)
 	(wire
 		(pts
@@ -6738,16 +6783,6 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 102.87) (xy 107.95 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9698648d-a0d2-43e3-bb2c-ae7b57e9a1d8")
-	)
-	(wire
-		(pts
 			(xy 35.56 172.72) (xy 30.48 172.72)
 		)
 		(stroke
@@ -6805,16 +6840,6 @@
 			(type default)
 		)
 		(uuid "a91ab18b-169f-408d-8b2d-7291a5bf1cbb")
-	)
-	(wire
-		(pts
-			(xy 256.54 87.63) (xy 255.27 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a9657b72-f119-4f14-905a-4ea59d1b1561")
 	)
 	(wire
 		(pts
@@ -7118,16 +7143,6 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 105.41) (xy 107.95 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ed4c4f57-5a89-45d1-9d46-5fabfc68bac1")
-	)
-	(wire
-		(pts
 			(xy 209.55 82.55) (xy 201.93 82.55)
 		)
 		(stroke
@@ -7195,6 +7210,26 @@
 			(type default)
 		)
 		(uuid "fe0c02e1-4345-4c23-ac9a-ba67e8543591")
+	)
+	(label "UART_RX"
+		(at 95.25 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c6babba6-af74-4611-b0cb-d4dec2013b94")
+	)
+	(label "UART_TX"
+		(at 95.25 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f3641d7e-8381-4a9a-8f7c-a854b138e2a2")
 	)
 	(label "X32MO"
 		(at 100.33 90.17 180)
@@ -7456,16 +7491,6 @@
 		)
 		(uuid "bd950c54-ee1c-4a8a-9ce7-19fbe086702a")
 	)
-	(label "UART_RX"
-		(at 95.25 102.87 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c6babba6-af74-4611-b0cb-d4dec2013b94")
-	)
 	(label "BTN_11"
 		(at 210.82 87.63 0)
 		(effects
@@ -7535,16 +7560,6 @@
 			(justify left bottom)
 		)
 		(uuid "ed7ea32b-750f-4fb3-931e-e291536a3512")
-	)
-	(label "UART_TX"
-		(at 95.25 105.41 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f3641d7e-8381-4a9a-8f7c-a854b138e2a2")
 	)
 	(label "BTN_14"
 		(at 107.95 118.11 180)
@@ -7772,7 +7787,7 @@
 				)
 			)
 		)
-		(property "Value" "RCA03100RJLF"
+		(property "Value" "100"
 			(at 38.1 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7782,7 +7797,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCImport:RCA03100RJLF"
+		(property "Footprint" "coin-finder-tag:R_0402_1005Metric"
 			(at 38.1 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -7793,7 +7808,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20250812/622D45449DFAC9A13A141BB47BAC98C3.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25076.html"
 			(at 38.1 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -7804,7 +7819,7 @@
 				)
 			)
 		)
-		(property "Description" "厚膜电阻 100Ω ±5% 100mW"
+		(property "Description" "0402WGF1000TCE 100R 1% 0402"
 			(at 38.1 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -7815,7 +7830,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22356621"
+		(property "LCSC" "C25076"
 			(at 38.1 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -7885,7 +7900,7 @@
 				)
 			)
 		)
-		(property "Value" "CL10A475KO8NNNC"
+		(property "Value" "4.7uF"
 			(at 99.06 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7895,7 +7910,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCImport:CL10A475KO8NNNC"
+		(property "Footprint" "coin-finder-tag:C_0402_1005Metric"
 			(at 99.06 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -7906,7 +7921,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10A475KO8NNNC_C19666.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23733.html"
 			(at 99.06 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -7917,7 +7932,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 4.7uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "CL05A475MP5NRNC 4.7uF 10V X5R 0402"
 			(at 99.06 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -7928,7 +7943,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19666"
+		(property "LCSC" "C23733"
 			(at 99.06 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -7999,7 +8014,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0603WAF1003T5E"
+		(property "Value" "100k"
 			(at 264.16 133.3499 90)
 			(hide yes)
 			(show_name no)
@@ -8011,7 +8026,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "JLCImport:0603WAF1003T5E"
+		(property "Footprint" "coin-finder-tag:R_0402_1005Metric"
 			(at 261.62 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -8022,7 +8037,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0603WAF1003T5E_C25803.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25741.html"
 			(at 261.62 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -8033,7 +8048,7 @@
 				)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "0402WGF1003TCE 100k 1% 0402"
 			(at 261.62 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -8044,7 +8059,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25741"
 			(at 261.62 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -8481,7 +8496,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "CL10A225KO8NNNC"
+		(property "Value" "2.2uF"
 			(at 70.358 94.488 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8492,7 +8507,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "JLCImport:CL10A225KO8NNNC"
+		(property "Footprint" "coin-finder-tag:C_0402_1005Metric"
 			(at 71.12 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -8503,7 +8518,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10A225KO8NNNC_C23630.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C12530.html"
 			(at 71.12 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -8514,7 +8529,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 2.2uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "CL05A225MQ5NSNC 2.2uF 6.3V X5R 0402"
 			(at 71.12 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -8525,7 +8540,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23630"
+		(property "LCSC" "C12530"
 			(at 71.12 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -8595,7 +8610,7 @@
 				)
 			)
 		)
-		(property "Value" "RCA03100RJLF"
+		(property "Value" "100"
 			(at 190.5 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8605,7 +8620,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCImport:RCA03100RJLF"
+		(property "Footprint" "coin-finder-tag:R_0402_1005Metric"
 			(at 190.5 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -8616,7 +8631,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20250812/622D45449DFAC9A13A141BB47BAC98C3.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25076.html"
 			(at 190.5 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -8627,7 +8642,7 @@
 				)
 			)
 		)
-		(property "Description" "厚膜电阻 100Ω ±5% 100mW"
+		(property "Description" "0402WGF1000TCE 100R 1% 0402"
 			(at 190.5 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -8638,7 +8653,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22356621"
+		(property "LCSC" "C25076"
 			(at 190.5 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -8905,7 +8920,7 @@
 				)
 			)
 		)
-		(property "Value" "RC0603FR-07330RL"
+		(property "Value" "330"
 			(at 229.87 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8915,7 +8930,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCImport:RC0603FR-07330RL"
+		(property "Footprint" "coin-finder-tag:R_0402_1005Metric"
 			(at 229.87 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8926,7 +8941,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-RC0603FR-07330RL_C105881.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25104.html"
 			(at 229.87 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8937,7 +8952,7 @@
 				)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 330Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "0402WGF3300TCE 330R 1% 0402"
 			(at 229.87 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8948,7 +8963,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C105881"
+		(property "LCSC" "C25104"
 			(at 229.87 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -9885,7 +9900,7 @@
 				)
 			)
 		)
-		(property "Value" "0603WAF5101T5E"
+		(property "Value" "5.1k"
 			(at 278.384 69.088 0)
 			(hide yes)
 			(show_name no)
@@ -9896,7 +9911,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCImport:0603WAF5101T5E"
+		(property "Footprint" "coin-finder-tag:R_0402_1005Metric"
 			(at 241.3 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -9907,7 +9922,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF5101T5E_C23186.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25905.html"
 			(at 241.3 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -9918,7 +9933,7 @@
 				)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 5.1kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "0402WGF5101TCE 5.1k 1% 0402"
 			(at 241.3 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -9929,7 +9944,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23186"
+		(property "LCSC" "C25905"
 			(at 241.3 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -9972,84 +9987,6 @@
 			(project "coin-finder-tag"
 				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
 					(reference "R7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 80.01 50.8 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6935cf22-9d2d-4b44-9628-a21421a2fcb7")
-		(property "Reference" "#PWR01"
-			(at 80.01 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 80.01 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 80.01 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 80.01 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 80.01 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "63509de2-417c-49a2-8fef-7b55876c5319")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -10155,7 +10092,7 @@
 				)
 			)
 		)
-		(property "Value" "RCA03100RJLF"
+		(property "Value" "100"
 			(at 228.6 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10165,7 +10102,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCImport:RCA03100RJLF"
+		(property "Footprint" "coin-finder-tag:R_0402_1005Metric"
 			(at 228.6 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10176,7 +10113,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20250812/622D45449DFAC9A13A141BB47BAC98C3.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25076.html"
 			(at 228.6 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10187,7 +10124,7 @@
 				)
 			)
 		)
-		(property "Description" "厚膜电阻 100Ω ±5% 100mW"
+		(property "Description" "0402WGF1000TCE 100R 1% 0402"
 			(at 228.6 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10198,7 +10135,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22356621"
+		(property "LCSC" "C25076"
 			(at 228.6 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -11402,26 +11339,28 @@
 		(fields_autoplaced yes)
 		(uuid "99c10a6a-0723-46af-b8e9-30e5a9732bbb")
 		(property "Reference" "C13"
-			(at 80.01 59.69 0)
+			(at 77.47 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
-		(property "Value" "CC0603KRX7R9BB474"
-			(at 80.01 62.23 0)
+		(property "Value" "0.47uF"
+			(at 78.74 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "JLCImport:CC0603KRX7R9BB474"
+		(property "Footprint" "coin-finder-tag:C_0402_1005Metric"
 			(at 80.01 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11432,7 +11371,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20250214/096C4C206003071F5D32E5F0D8E7F8DF.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C47339.html"
 			(at 80.01 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11443,7 +11382,7 @@
 				)
 			)
 		)
-		(property "Description" "470nF ±10% 50V"
+		(property "Description" "CL05A474KP5NNNC 0.47uF 10V X5R 0402"
 			(at 80.01 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11454,7 +11393,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C513577"
+		(property "LCSC" "C47339"
 			(at 80.01 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11601,7 +11540,7 @@
 				)
 			)
 		)
-		(property "Value" "0603WAF5101T5E"
+		(property "Value" "5.1k"
 			(at 278.384 58.928 0)
 			(hide yes)
 			(show_name no)
@@ -11612,7 +11551,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCImport:0603WAF5101T5E"
+		(property "Footprint" "coin-finder-tag:R_0402_1005Metric"
 			(at 241.3 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11623,7 +11562,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF5101T5E_C23186.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25905.html"
 			(at 241.3 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11634,7 +11573,7 @@
 				)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100mW 5.1kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "0402WGF5101TCE 5.1k 1% 0402"
 			(at 241.3 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11645,7 +11584,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23186"
+		(property "LCSC" "C25905"
 			(at 241.3 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11987,7 +11926,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PCB IFA (TI AN043)"
+		(property "Value" "2450AT18A100E"
 			(at 81.28 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11998,7 +11937,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "coin-finder-tag:Texas_SWRA117D_2.4GHz_Left"
+		(property "Footprint" "coin-finder-tag:Johanson_2450AT18A100"
 			(at 77.47 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -12009,7 +11948,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.johansontechnology.com/docs/3827/Antenna-2450AT18A0100001E-Rev4.0.pdf"
 			(at 77.47 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -12030,7 +11969,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C89334"
 			(at 77.47 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -12041,7 +11980,7 @@
 				)
 			)
 		)
-		(property "Note" "PCB copper antenna, no part"
+		(property "Note" "Johanson 2450AT18A100E chip antenna, PCB corner. Pad 2 is NC (mechanical only). Keep-out and matching per Johanson ref layout."
 			(at 77.47 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -12360,7 +12299,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "CL10A225KO8NNNC"
+		(property "Value" "2.2uF"
 			(at 208.28 66.0399 90)
 			(hide yes)
 			(show_name no)
@@ -12372,7 +12311,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "JLCImport:CL10A225KO8NNNC"
+		(property "Footprint" "coin-finder-tag:C_0402_1005Metric"
 			(at 204.47 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -12383,7 +12322,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10A225KO8NNNC_C23630.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C12530.html"
 			(at 204.47 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -12394,7 +12333,7 @@
 				)
 			)
 		)
-		(property "Description" "16V 2.2uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "CL05A225MQ5NSNC 2.2uF 6.3V X5R 0402"
 			(at 204.47 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -12405,7 +12344,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23630"
+		(property "LCSC" "C12530"
 			(at 204.47 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -13351,6 +13290,436 @@
 			(project "coin-finder-tag"
 				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
 					(reference "SW3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "cft:C")
+		(at 80.01 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(uuid "2af52d4a-3605-439f-910b-9b7dfa2107d3")
+		(property "Reference" "C14"
+			(at 81.28 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DNP"
+			(at 83.82 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "coin-finder-tag:C_0402_1005Metric"
+			(at 80.01 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 80.01 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 80.01 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 80.01 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8678e0b1-e28c-455a-a457-aa7b41e2804e")
+		)
+		(pin "2"
+			(uuid "14254bbd-c97c-4bf1-8da2-4e1e6a3be977")
+		)
+		(instances
+			(project "coin-finder-tag"
+				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
+					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 80.01 52.07 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "128377a7-5f5b-4748-b1fc-0d35b6c83bd0")
+		(property "Reference" "#PWR026"
+			(at 80.01 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 80.01 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 80.01 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 80.01 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 80.01 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "92c8b89b-8d80-48dc-b001-4910b5b44544")
+		)
+		(instances
+			(project "coin-finder-tag"
+				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
+					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "cft:C")
+		(at 106.68 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(uuid "e2c22a39-39ba-48e3-bbe5-621a3a2da3b6")
+		(property "Reference" "C15"
+			(at 107.95 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DNP"
+			(at 110.49 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "coin-finder-tag:C_0402_1005Metric"
+			(at 106.68 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 106.68 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f6c6e891-9eef-47cc-9314-af749ad3f5f6")
+		)
+		(pin "2"
+			(uuid "fe9a0f4e-b776-4698-9894-63747c7fe272")
+		)
+		(instances
+			(project "coin-finder-tag"
+				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
+					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 106.68 52.07 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "85877346-793b-4aa4-9cfa-787348169696")
+		(property "Reference" "#PWR027"
+			(at 106.68 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 106.68 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 106.68 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d050dec1-96d9-4fff-90c2-b1cdad406f1d")
+		)
+		(instances
+			(project "coin-finder-tag"
+				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
+					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "cft:C")
+		(at 229.87 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e5ab08fa-64fa-4f9c-ae9e-cd88f2b0119b")
+		(property "Reference" "C16"
+			(at 229.87 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 229.87 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "coin-finder-tag:C_0402_1005Metric"
+			(at 229.87 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 229.87 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 229.87 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 229.87 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "35361535-6816-45de-8459-3e3461707aa4")
+		)
+		(pin "2"
+			(uuid "0619f3ad-2f39-43db-86e0-141bb7694a4a")
+		)
+		(instances
+			(project "coin-finder-tag"
+				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
+					(reference "C16")
 					(unit 1)
 				)
 			)
