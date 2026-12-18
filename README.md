@@ -1,6 +1,6 @@
 # coin-finder-tag
 
-硬幣尺寸的尋物標籤。按下專用發送器的按鍵後，附掛在物品上的標籤會發出聲響，協助使用者找到物品位置。
+硬幣尺寸的尋物標籤。連續點擊專用發送器的按鍵兩下後，附掛在物品上的標籤會發出聲響，協助使用者找到物品位置。
 
 *A coin-sized item finder tag. Pressing the button on a dedicated transmitter makes the tag beep so the item can be located. Open-source hardware and firmware.*
 
@@ -15,7 +15,7 @@
 
 | 版本 | 範圍 |
 |---|---|
-| v1 | 最小功能：按下發送器，標籤鳴響。目的為驗證設計、打樣、組裝、燒錄與測試的完整流程。 |
+| v1 | 最小功能：連續點擊發送器按鍵兩下，標籤鳴響。目的為驗證設計、打樣、組裝、燒錄與測試的完整流程。 |
 | 後續版本 | 視 v1 結果評估：手機連線、外殼、雙向尋找、低電量提示等。 |
 
 ## 系統架構（v1 提議方案）
