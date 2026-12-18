@@ -667,7 +667,7 @@
         "uuid": "e2c0f85b-209f-54a2-bee3-b5972dcb250e"
       }
     ],
-    "used_designators": "#PWR1-10,C9-24,L2-3,U2-3,X1",
+    "used_designators": "#PWR1-25,BT2-4,BUZZER1-2,C4-24,D1,D3-4,L2-3,LED1-2,Q1-2,R1,R3-4,R6-10,SW2-7,U1-3,USB1-3,X1",
     "variants": []
   },
   "sheets": [
