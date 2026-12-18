@@ -5,7 +5,17 @@
 | 工具 | 版本 | 用途 |
 |---|---|---|
 | KiCad | 10.0 以上 | 電路圖、電路板設計、設計規則檢查、Gerber 與組裝檔輸出 |
-| SWD 燒錄器 | — | 燒錄 nRF52840 韌體 |
+| WCH-LinkE 燒錄器 | — | 經 SWD 燒錄與除錯 CH592F（須為 LinkE 型號，舊款 WCH-Link 不支援 CH59x） |
+
+## 韌體開發工具
+
+| 工具 | 用途 |
+|---|---|
+| [openwch/ch592](https://github.com/openwch/ch592) | 沁恆官方 SDK 與 EVT 例程，含 BLE 協定堆疊函式庫 |
+| MounRiver Studio | 沁恆官方整合開發環境，支援 macOS、Windows、Linux |
+| wlink／wchisp（[ch32-rs](https://github.com/ch32-rs)） | 命令列燒錄工具，可於 macOS 搭配 WCH-LinkE 或 USB 燒錄 |
+
+BLE 協定堆疊以沁恆提供之預編譯函式庫形式發布，原始碼不公開；本專案韌體以 MIT 授權公開，連結該函式庫時依沁恆之授權條款辦理。
 
 ## 選用工具：KiCad MCP 伺服器
 
