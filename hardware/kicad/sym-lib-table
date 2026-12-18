@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "cft")(type "KiCad")(uri "${KIPRJMOD}/cft.kicad_sym")(options "")(descr "Coin Finder Tag project symbols"))
+)
