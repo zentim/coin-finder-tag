@@ -90,41 +90,41 @@ P = []
 def part(ref, sym, value, fp, lcsc, x, y, nets, dnp=False, note="", top=None):
     P.append(dict(ref=ref,sym=sym,value=value,fp=fp,lcsc=lcsc,x=x,y=y,nets=nets,dnp=dnp,note=note,top=top))
 
-C0402="Capacitor_SMD:C_0402_1005Metric"; R0402="Resistor_SMD:R_0402_1005Metric"
-part("U1","CH592F","CH592F","Package_DFN_QFN:QFN-28-1EP_4x4mm_P0.4mm_EP2.6x2.6mm","C39831287",116.84,83.82,{
+C0402="coin-finder-tag:C_0402_1005Metric"; R0402="coin-finder-tag:R_0402_1005Metric"
+part("U1","CH592F","CH592F","coin-finder-tag:QFN-28-1EP_4x4mm_P0.4mm_EP2.6x2.6mm","C39831287",116.84,83.82,{
  "5":"VDD","4":"VSW","3":"VDCID","22":"VDCID","20":"VINTA","19":"X32MI","18":"X32MO","21":"RF_ANT",
  "28":"BZ_PWM","27":None,"26":None,"25":None,"24":None,"23":None,"6":"UART_RX","7":"UART_TX","2":"X32KI","1":"X32KO",
  "9":"SWDIO","8":"SWCLK","16":"RST","17":"BOOT","13":"USB_DM","12":"USB_DP","11":None,"10":"LED","15":"BTN","14":None,
  "29":"GND"},top=27.94)
 # power section, left top
 part("BT1","Battery","CR2032","coin-finder-tag:BatteryHolder_LianXin_CR2032-BS-6","C22363833",20.32,38.1,{"1":"VDD","2":"GND"},note="Lian Xin CR2032-BS-6")
-part("C1","C","100uF","Capacitor_SMD:C_1206_3216Metric","C15008",35.56,38.1,{"1":"VDD","2":"GND"},note="Bulk reservoir for CR2032 pulse current")
+part("C1","C","100uF","coin-finder-tag:C_1206_3216Metric","C15008",35.56,38.1,{"1":"VDD","2":"GND"},note="Bulk reservoir for CR2032 pulse current")
 part("C2","C","1uF",C0402,"C52923",48.26,38.1,{"1":"VDD","2":"GND"})
 part("C3","C","100nF",C0402,"C1525",60.96,38.1,{"1":"VDD","2":"GND"})
-part("L1","L","10uH","Inductor_SMD:L_0805_2012Metric","C88182",20.32,66.04,{"1":"VSW","2":"VDCID"},note="TDK MLZ2012N100LT000, DC-DC inductor, next to VSW pin")
+part("L1","L","10uH","coin-finder-tag:L_0805_2012Metric","C88182",20.32,66.04,{"1":"VSW","2":"VDCID"},note="TDK MLZ2012N100LT000, DC-DC inductor, next to VSW pin")
 part("C4","C","4.7uF",C0402,"C23733",35.56,66.04,{"1":"VDCID","2":"GND"})
 part("C6","C","100nF",C0402,"C1525",48.26,66.04,{"1":"VDCID","2":"GND"},note="VDCIA decoupling")
 part("C5","C","0.47uF",C0402,"C47339",60.96,66.04,{"1":"VINTA","2":"GND"},note="VINTA: 0.47-2.2uF with DC-DC")
-part("Y1","Crystal_GND24","32MHz 12pF ±10ppm","Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm","C9009",40.64,93.98,
+part("Y1","Crystal_GND24","32MHz 12pF ±10ppm","coin-finder-tag:Crystal_SMD_3225-4Pin_3.2x2.5mm","C9009",40.64,93.98,
      {"1":"X32MI","3":"X32MO","2":"GND","4":"GND"},note="YXC X322532MOB4SI; internal load caps, no external caps")
-part("Y2","Crystal2","32.768kHz DNP","Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm","",88.9,114.3,{"1":"X32KI","2":"X32KO"},dnp=True,note="Optional LSE footprint; v1 uses internal LSI")
+part("Y2","Crystal2","32.768kHz DNP","coin-finder-tag:Crystal_SMD_3215-2Pin_3.2x1.5mm","",88.9,114.3,{"1":"X32KI","2":"X32KO"},dnp=True,note="Optional LSE footprint; v1 uses internal LSI")
 # RF
 part("R2","R","0R",R0402,"C17168",30.48,134.62,{"1":"RF_ANT","2":"RF_FEED"},note="Pi-match series position")
 part("C7","C","DNP",C0402,"",45.72,134.62,{"1":"RF_ANT","2":"GND"},dnp=True,note="Pi-match shunt position")
 part("C8","C","DNP",C0402,"",58.42,134.62,{"1":"RF_FEED","2":"GND"},dnp=True,note="Pi-match shunt position")
-part("AE1","Antenna","PCB IFA (TI AN043)","RF_Antenna:Texas_SWRA117D_2.4GHz_Left","",71.12,134.62,{"1":"RF_FEED","2":"GND"},note="PCB copper antenna, no part")
+part("AE1","Antenna","PCB IFA (TI AN043)","coin-finder-tag:Texas_SWRA117D_2.4GHz_Left","",71.12,134.62,{"1":"RF_FEED","2":"GND"},note="PCB copper antenna, no part")
 # buzzer, right
-part("R4","R","0R","Resistor_SMD:R_0603_1608Metric","C21189",190.5,38.1,{"1":"VDD","2":"BZ_P"},note="Buzzer current limit position, 10-33R optional")
+part("R4","R","0R","coin-finder-tag:R_0603_1608Metric","C21189",190.5,38.1,{"1":"VDD","2":"BZ_P"},note="Buzzer current limit position, 10-33R optional")
 part("BZ1","Buzzer","MLT-8530","coin-finder-tag:Buzzer_8.5x8.5mm_SMD_4Pad","C94599",190.5,58.42,{"1":"BZ_P","2":"BZ_N"})
-part("D1","D","1N4148WS","Diode_SMD:D_SOD-323","C2128",205.74,58.42,{"1":"BZ_P","2":"BZ_N"})
-part("Q1","NMOS","AO3400A","Package_TO_SOT_SMD:SOT-23","C20917",187.96,83.82,{"1":"BZ_PWM","3":"BZ_N","2":"GND"})
+part("D1","D","1N4148WS","coin-finder-tag:D_SOD-323","C2128",205.74,58.42,{"1":"BZ_P","2":"BZ_N"})
+part("Q1","NMOS","AO3400A","coin-finder-tag:SOT-23","C20917",187.96,83.82,{"1":"BZ_PWM","3":"BZ_N","2":"GND"})
 part("R3","R","10k",R0402,"C25744",162.56,96.52,{"1":"BZ_PWM","2":"GND"})
 # role strap
 # button & prog
 part("R5","R","1k",R0402,"C11702",233.68,38.1,{"1":"LED","2":"LED_A"},note="LED current about 1 mA")
-part("D2","D","Red LED","LED_SMD:LED_0603_1608Metric","C2286",233.68,71.12,{"2":"LED_A","1":"GND"},note="Pairing indicator, KT-0603R")
-part("SW1","SW","TS-1187A-B-A-B","Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A","C318884",190.5,134.62,{"1":"BTN","2":"GND"},note="User button on PB4. Tag: stop beeping. Transmitter: double-click = call")
-part("TP1","Conn_2x5","Prog 2x5","Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical","",236.22,134.62,
+part("D2","D","Red LED","coin-finder-tag:LED_0603_1608Metric","C2286",233.68,71.12,{"2":"LED_A","1":"GND"},note="Pairing indicator, KT-0603R")
+part("SW1","SW","TS-1187A-B-A-B","coin-finder-tag:SW_Push_1P1T_XKB_TS-1187A","C318884",190.5,134.62,{"1":"BTN","2":"GND"},note="User button on PB4. Tag: stop beeping. Transmitter: double-click = call")
+part("TP1","Conn_2x5","Prog 2x5","coin-finder-tag:PinHeader_2x05_P2.54mm_Vertical","",236.22,134.62,
      {"1":"VDD","2":"GND","3":"SWDIO","4":"SWCLK","5":"RST","6":"BOOT","7":"UART_RX","8":"UART_TX","9":"USB_DM","10":"USB_DP"},
      note="Test pads only, no part",top=7.62)
 

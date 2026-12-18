@@ -102,7 +102,7 @@
   (net 24 "X32MI")
   (net 25 "X32MO")
 
-  (footprint "Capacitor_SMD:C_0402_1005Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:C_0402_1005Metric" (layer "F.Cu")
     (tstamp 0358c840-2798-4c13-9afa-b6aec3e5bbe6)
     (at 115.2 111.1)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -151,7 +151,7 @@
     )
   )
 
-  (footprint "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical" (layer "F.Cu")
+  (footprint "coin-finder-tag:PinHeader_2x05_P2.54mm_Vertical" (layer "F.Cu")
     (tstamp 0eada80b-24f5-4b38-be1d-dee5ac685907)
     (at 101.8 121.7 90)
     (descr "Through hole straight pin header, 2x05, 2.54mm pitch, double rows")
@@ -230,7 +230,7 @@
     )
   )
 
-  (footprint "Capacitor_SMD:C_0402_1005Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:C_0402_1005Metric" (layer "F.Cu")
     (tstamp 1edd2552-82a4-4524-89d6-51f18d84a7cc)
     (at 115.75 107)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -279,7 +279,7 @@
     )
   )
 
-  (footprint "LED_SMD:LED_0603_1608Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:LED_0603_1608Metric" (layer "F.Cu")
     (tstamp 2157667d-c6fe-41cf-8c82-51a7ac3a8237)
     (at 122.2 119.6)
     (descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
@@ -332,7 +332,7 @@
     )
   )
 
-  (footprint "Resistor_SMD:R_0402_1005Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:R_0402_1005Metric" (layer "F.Cu")
     (tstamp 29b33d19-6cf8-4006-8055-fad12a00a89d)
     (at 114.3 108 90)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -381,7 +381,7 @@
     )
   )
 
-  (footprint "Capacitor_SMD:C_1206_3216Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:C_1206_3216Metric" (layer "F.Cu")
     (tstamp 34dcf1cb-c858-40dc-ae8f-87480b1060d4)
     (at 103.5 127.2 90)
     (descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -430,7 +430,7 @@
     )
   )
 
-  (footprint "Diode_SMD:D_SOD-323" (layer "F.Cu")
+  (footprint "coin-finder-tag:D_SOD-323" (layer "F.Cu")
     (tstamp 3c8f3597-2d07-4207-b1b9-3ccd3d63e7ea)
     (at 124 109.8)
     (descr "SOD-323")
@@ -493,7 +493,7 @@
     )
   )
 
-  (footprint "Package_TO_SOT_SMD:SOT-23" (layer "F.Cu")
+  (footprint "coin-finder-tag:SOT-23" (layer "F.Cu")
     (tstamp 4b803f7f-e02b-4a38-a138-3bf9d37ca3b1)
     (at 122 114)
     (descr "SOT, 3 Pin (https://www.jedec.org/system/files/docs/to-236h.pdf variant AB), generated with kicad-footprint-generator ipc_gullwing_generator.py")
@@ -559,7 +559,7 @@
     )
   )
 
-  (footprint "Inductor_SMD:L_0805_2012Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:L_0805_2012Metric" (layer "F.Cu")
     (tstamp 55315e9c-5eb4-45f9-9a37-e72f1a4acfb2)
     (at 105 112 180)
     (descr "Inductor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 80, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -608,7 +608,7 @@
     )
   )
 
-  (footprint "Capacitor_SMD:C_0402_1005Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:C_0402_1005Metric" (layer "F.Cu")
     (tstamp 760af24b-1f1f-4742-9998-e292be826793)
     (at 115.75 109.4)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -765,7 +765,7 @@
       (net 6 "GND") (tstamp 501fedfe-ef24-4d00-b4c5-a16fe154d989))
   )
 
-  (footprint "Resistor_SMD:R_0603_1608Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:R_0603_1608Metric" (layer "F.Cu")
     (tstamp 788706af-ed52-41c4-8266-7944b11f5a3a)
     (at 121.2 110.2 90)
     (descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -814,7 +814,7 @@
     )
   )
 
-  (footprint "Capacitor_SMD:C_0402_1005Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:C_0402_1005Metric" (layer "F.Cu")
     (tstamp 7cfeb355-63b1-4c91-8964-4f07bb9e5009)
     (at 103.4 110.1 90)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -863,7 +863,7 @@
     )
   )
 
-  (footprint "Resistor_SMD:R_0402_1005Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:R_0402_1005Metric" (layer "F.Cu")
     (tstamp 8e52f6e6-76b1-4aee-9c75-32101f480656)
     (at 121.6 117)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -944,15 +944,15 @@
       (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab") (tstamp a0c8f6be-88bd-4f9b-bb41-e0763086adb0))
     (fp_circle (center 0 0) (end 1 0)
       (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab") (tstamp 245cf904-56a3-4828-ab6c-5ef697c59e9c))
+    (pad "" smd rect (at 3.5 -3.5) (size 2.5 2.5) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp e3c6bce9-0283-45a7-bf5c-42fc816ede27))
+    (pad "" smd rect (at 3.5 3.5) (size 2.5 2.5) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 9333ee92-01ad-48b5-8447-c767e5785849))
     (pad "1" smd rect (at -3.5 -3.5) (size 2.5 2.5) (layers "F.Cu" "F.Paste" "F.Mask")
       (net 4 "BZ_P") (tstamp 48b927c4-1047-476e-98f3-1c83cb5b585a))
     (pad "2" smd rect (at -3.5 3.5) (size 2.5 2.5) (layers "F.Cu" "F.Paste" "F.Mask")
       (net 3 "BZ_N") (tstamp 4887e797-757b-4b13-ae02-3cb6b487d19e))
-    (pad "3" smd rect (at 3.5 3.5) (size 2.5 2.5) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 9333ee92-01ad-48b5-8447-c767e5785849))
-    (pad "4" smd rect (at 3.5 -3.5) (size 2.5 2.5) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp e3c6bce9-0283-45a7-bf5c-42fc816ede27))
   )
 
-  (footprint "Capacitor_SMD:C_0402_1005Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:C_0402_1005Metric" (layer "F.Cu")
     (tstamp 95f277fc-d507-4e5f-8b61-cb2faac4f636)
     (at 106.3 113.8 90)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -1001,7 +1001,7 @@
     )
   )
 
-  (footprint "Capacitor_SMD:C_0402_1005Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:C_0402_1005Metric" (layer "F.Cu")
     (tstamp a37731a3-56cd-4630-96d3-0a77b28b55af)
     (at 107.6 113.4 90)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -1050,7 +1050,7 @@
     )
   )
 
-  (footprint "Resistor_SMD:R_0402_1005Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:R_0402_1005Metric" (layer "F.Cu")
     (tstamp a92450ea-9b9f-4220-9334-bfe746c8ac80)
     (at 119.4 119.6)
     (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -1099,7 +1099,7 @@
     )
   )
 
-  (footprint "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm" (layer "F.Cu")
+  (footprint "coin-finder-tag:Crystal_SMD_3215-2Pin_3.2x1.5mm" (layer "F.Cu")
     (tstamp af448774-5590-409c-89ff-dd9977cd78fd)
     (at 106 108.9 180)
     (descr "SMD Crystal FC-135 https://support.epson.biz/td/api/doc_check.php?dl=brief_FC-135R_en.pdf")
@@ -1148,7 +1148,7 @@
     )
   )
 
-  (footprint "Package_DFN_QFN:QFN-28-1EP_4x4mm_P0.4mm_EP2.6x2.6mm" (layer "F.Cu")
+  (footprint "coin-finder-tag:QFN-28-1EP_4x4mm_P0.4mm_EP2.6x2.6mm" (layer "F.Cu")
     (tstamp c248806b-274b-4a91-87f8-ef31178cf91e)
     (at 111 111.5)
     (descr "QFN, 28 Pin (package code T2844-1; https://pdfserv.maximintegrated.com/package_dwgs/21-0139.PDF), generated with kicad-footprint-generator ipc_noLead_generator.py")
@@ -1271,7 +1271,7 @@
     )
   )
 
-  (footprint "Capacitor_SMD:C_0402_1005Metric" (layer "F.Cu")
+  (footprint "coin-finder-tag:C_0402_1005Metric" (layer "F.Cu")
     (tstamp d71f7e0b-124f-4e79-ba61-e5c6db2c0e64)
     (at 112.6 107.9 90)
     (descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
@@ -1320,7 +1320,7 @@
     )
   )
 
-  (footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm" (layer "F.Cu")
+  (footprint "coin-finder-tag:Crystal_SMD_3225-4Pin_3.2x2.5mm" (layer "F.Cu")
     (tstamp df5c6351-1e8d-402c-89fe-f82d944e2693)
     (at 116.6 113.4)
     (descr "SMD Crystal SERIES SMD3225/4 http://www.txccrystal.com/images/pdf/7m-accuracy.pdf, 3.2x2.5mm^2 package")
@@ -1375,7 +1375,7 @@
     )
   )
 
-  (footprint "RF_Antenna:Texas_SWRA117D_2.4GHz_Left" (layer "F.Cu")
+  (footprint "coin-finder-tag:Texas_SWRA117D_2.4GHz_Left" (layer "F.Cu")
     (tstamp f6c5cd8c-82fe-406e-b1fa-da5e243dea77)
     (at 114.3 106)
     (descr "http://www.ti.com/lit/an/swra117d/swra117d.pdf")
@@ -1486,7 +1486,7 @@
       (net 6 "GND") (zone_connect 2) (tstamp 411b2531-4eb9-4d61-aee0-e1b53ae48a97))
   )
 
-  (footprint "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A" (layer "F.Cu")
+  (footprint "coin-finder-tag:SW_Push_1P1T_XKB_TS-1187A" (layer "F.Cu")
     (tstamp fd441a62-9f4a-434d-9779-8681c8144fcb)
     (at 130.6 104.3)
     (descr "SMD Tactile Switch, http://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf")
