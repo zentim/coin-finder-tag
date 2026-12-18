@@ -25,7 +25,7 @@ cd ~/Projects/kicad-mcp
 git checkout 699ecced566e81065a850f89d9f26ca0969b4aba
 python3 -m venv .venv            # 需 Python 3.11 以上
 .venv/bin/pip install -e .
-claude mcp add kicad -e KICAD_MCP_NO_TELEMETRY=1 -- "$HOME/Projects/kicad-mcp/.venv/bin/kicad-mcp"
+claude mcp add -e KICAD_MCP_NO_TELEMETRY=1 kicad -- "$HOME/Projects/kicad-mcp/.venv/bin/kicad-mcp"
 ```
 
 自動佈線功能另需 Java 17 以上與 FreeRouting v2.6.0，v1 不使用。
