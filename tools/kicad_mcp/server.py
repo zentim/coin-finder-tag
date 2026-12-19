@@ -553,8 +553,11 @@ def drc(mode: str = "summary", types: str = "", refs: str = "", severity: str = 
 JLC_URL = "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList"
 
 
-def _jlc_search(keyword: str, size: int = 25):
-    body = json.dumps({"keyword": keyword, "currentPage": 1, "pageSize": size}).encode()
+def _jlc_search(keyword: str, size: int = 25, basic: bool = False):
+    q = {"keyword": keyword, "currentPage": 1, "pageSize": size}
+    if basic:
+        q["componentLibraryType"] = "base"   # filter at JLCPCB; relevance ranking buries basic parts otherwise
+    body = json.dumps(q).encode()
     req = urllib.request.Request(JLC_URL, data=body, headers={
         "Content-Type": "application/json", "User-Agent": "kicad-collab-mcp"})
     with urllib.request.urlopen(req, timeout=20) as r:
@@ -618,7 +621,7 @@ def parts(query: str, package: str = "", basic_only: bool = False, min_stock: in
     package='0402' filters; basic_only skips extended parts (extended = setup fee each). Prices USD @1pc."""
     try:
         kw = query if not package or package.lower() in query.lower() else f"{query} {package}"
-        rows = _jlc_search(kw, 50 if (package or basic_only) else max(limit * 2, 10))
+        rows = _jlc_search(kw, 50 if (package or basic_only) else max(limit * 2, 10), basic=basic_only)
     except Exception as e:
         return f"ERR JLCPCB search failed: {e}"
     if package:
