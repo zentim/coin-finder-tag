@@ -1,3 +1,4 @@
+_KEEP=[]
 import sys,pcbnew,xml.etree.ElementTree as ET
 BRD,NET=sys.argv[1],sys.argv[2]
 KD='/home/claude/coin-finder-tag/hardware/kicad'
@@ -16,7 +17,7 @@ for n in r.find('nets'):
 existing={f.GetReference():f for f in b.GetFootprints()}
 removed=[];added=[];replaced=[]
 for ref,f in existing.items():
-    if ref not in comps: b.Remove(f); removed.append(ref)
+    if ref not in comps: b.Remove(f); _KEEP.append(f); removed.append(ref)
 netinfo={}
 def getnet(name):
     if name not in netinfo:
@@ -28,7 +29,7 @@ for ref,c in comps.items():
     lib,name=c['fp'].split(':')
     f=existing.get(ref) if ref not in removed else None
     if f is not None and str(f.GetFPID().GetLibItemName())!=name:
-        pos=f.GetPosition(); layer=f.GetLayer(); b.Remove(f); f=None; replaced.append(ref)
+        pos=f.GetPosition(); layer=f.GetLayer(); b.Remove(f); _KEEP.append(f); f=None; replaced.append(ref)
     if f is None:
         f=pcbnew.FootprintLoad(LIBS[lib],name); f.SetFPID(pcbnew.LIB_ID(lib,name))
         f.SetReference(ref); b.Add(f)
@@ -52,3 +53,5 @@ for ref,c in comps.items():
 # remove nets no longer used
 pcbnew.SaveBoard(BRD,b)
 print('removed',removed,'added',added,'replaced',replaced)
+
+import os,sys; sys.stdout.flush(); os._exit(0)

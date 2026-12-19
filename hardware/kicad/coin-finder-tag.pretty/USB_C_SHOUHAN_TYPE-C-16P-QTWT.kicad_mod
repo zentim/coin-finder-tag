@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "SHOU HAN TYPE-C 16P QTWT (LCSC C5187472), USB-C 16P right angle, all shell legs SMT, 2x NPTH locating holes. Pad names follow the A1B12/A4B9 scheme of the old TYPE-C16PIN footprint. Mouth at +Y (about y=5.1).")
+	(descr "SHOU HAN TYPE-C 16P QTWT (LCSC C5187472), USB-C 16P right angle, all shell legs SMT, no locating posts (matches the JLCPCB/EasyEDA library footprint). Pad names follow the A1B12/A4B9 scheme of the old TYPE-C16PIN footprint. Mouth at +Y (about y=5.1).")
 	(tags "USB-C TYPE-C 16P QTWT C5187472 SMT")
 	(property "Reference" "REF**"
 		(at 0 -3.879 0)
@@ -173,20 +173,6 @@
 		(stroke (width 0.05) (type solid))
 		(fill no)
 		(layer "F.CrtYd")
-	)
-	(pad "" np_thru_hole circle
-		(at -2.890139 -1.221)
-		(size 0.6 0.6)
-		(drill 0.6)
-		(layers "*.Cu" "*.Mask")
-		(uuid "f9c47693-d4ba-4c4e-a94f-8c25801698fc")
-	)
-	(pad "" np_thru_hole circle
-		(at 2.89 -1.221)
-		(size 0.6 0.6)
-		(drill 0.6)
-		(layers "*.Cu" "*.Mask")
-		(uuid "d4cb99d3-c2fc-40f6-811e-a6613bad2896")
 	)
 	(pad "1" smd rect
 		(at -5.2 -1.891)

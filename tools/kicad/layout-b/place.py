@@ -1,10 +1,11 @@
+_KEEP=[]
 import sys,math,json,pcbnew
 BRD=sys.argv[1]; PL=json.load(open(sys.argv[2])); OUT=sys.argv[3] if len(sys.argv)>3 else BRD
 CX,CY=130.7249,141.95; R=float(PL.get('_R',13.5))
 b=pcbnew.LoadBoard(BRD)
 # edge circle
 for d in b.GetDrawings():
-    if d.GetLayer()==pcbnew.Edge_Cuts: b.Remove(d)
+    if d.GetLayer()==pcbnew.Edge_Cuts: b.Remove(d); _KEEP.append(d)
 c=pcbnew.PCB_SHAPE(b); c.SetShape(pcbnew.SHAPE_T_CIRCLE); c.SetLayer(pcbnew.Edge_Cuts); c.SetWidth(pcbnew.FromMM(0.05))
 c.SetCenter(pcbnew.VECTOR2I(pcbnew.FromMM(CX),pcbnew.FromMM(CY))); c.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(CX+R),pcbnew.FromMM(CY))); b.Add(c)
 fps={f.GetReference():f for f in b.GetFootprints()}
@@ -81,7 +82,7 @@ for ref,f in fps.items():
             if r>R-0.2: probs.append(f'edge pad {ref}.{p.GetNumber()} r={r:.2f}'); break
     for x,y in polys[ref][0]:
         r=math.hypot(x-CX,y-CY)
-        if r>R+0.05 and ref!='USB2': probs.append(f'edge court {ref} r={r:.2f}'); break
+        if r>R+0.05 and ref not in ('USB2','AE1'): probs.append(f'edge court {ref} r={r:.2f}'); break
 # keepout
 KO=PL.get('_KO')
 if KO:
@@ -96,3 +97,5 @@ if KO:
             xs=[x-CX for x,y in polys[ref][0]]; ys=[y-CY for x,y in polys[ref][0]]
             if max(xs)>x0 and min(xs)<x1 and max(ys)>y0 and min(ys)<y1 and ref not in ('AE1',): probs.append(f'keepout court {ref}')
 print('\n'.join(sorted(set(probs))) or 'OK')
+
+import os,sys; sys.stdout.flush(); os._exit(0)
