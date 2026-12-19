@@ -93,17 +93,7 @@
 		(layer "F.SilkS")
 		(uuid "ed8d2d7c-fd15-4e78-9e0a-7447bd801d44")
 	)
-	(fp_rect
-		(start -6.55 -3.36)
-		(end 6.55 5.56)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(fill no)
-		(layer "F.CrtYd")
-		(uuid "71857e08-538f-419d-993f-80c7f20baa94")
-	)
+	
 	(fp_line
 		(start -4.46 -2.29)
 		(end -4.46 5.06)
@@ -177,6 +167,12 @@
 				(thickness 0.15)
 			)
 		)
+	)
+	(fp_poly
+		(pts (xy -4.75 5.35) (xy 4.75 5.35) (xy 4.75 3.31) (xy 6.3 3.31) (xy 6.3 -2.74) (xy 3.7 -2.74) (xy 3.7 -3.13) (xy -3.7 -3.13) (xy -3.7 -2.74) (xy -6.3 -2.74) (xy -6.3 3.31) (xy -4.75 3.31))
+		(stroke (width 0.05) (type solid))
+		(fill no)
+		(layer "F.CrtYd")
 	)
 	(pad "" np_thru_hole circle
 		(at -2.890139 -1.221)

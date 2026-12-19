@@ -9206,7 +9206,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "TYPE-C16PIN"
+		(property "Manufacturer Part" "TYPE-C 16P QTWT"
 			(at 264.16 76.2 0)
 			(hide yes)
 			(show_name no)
