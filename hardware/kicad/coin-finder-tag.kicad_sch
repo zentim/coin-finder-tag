@@ -6020,6 +6020,14 @@
 		(uuid "ff26ca25-239e-44cf-94c6-39118884a76c")
 	)
 	(no_connect
+		(at 107.95 120.65)
+		(uuid "706f6d09-64bf-4989-ae96-b12d81e3fbf1")
+	)
+	(no_connect
+		(at 107.95 118.11)
+		(uuid "8a40b13b-c9a3-43c0-bee9-60baea5a9e7c")
+	)
+	(no_connect
 		(at 255.27 69.85)
 		(uuid "e481b478-0a3a-4e06-bf05-e7d4413c63ec")
 	)
@@ -6233,16 +6241,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 133.35) (xy 133.35 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "199f1190-93f1-495a-997a-60687673c52a")
-	)
-	(wire
-		(pts
 			(xy 261.62 127) (xy 261.62 125.73)
 		)
 		(stroke
@@ -6420,16 +6418,6 @@
 			(type default)
 		)
 		(uuid "36a368af-5a47-4849-9bd6-91a8ef41a3f6")
-	)
-	(wire
-		(pts
-			(xy 123.19 153.67) (xy 123.19 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "375320c8-902e-46c9-8910-c31214bd10d7")
 	)
 	(wire
 		(pts
@@ -6983,16 +6971,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 153.67) (xy 133.35 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d63fe3a6-6591-49c3-b9a5-f96430fce84d")
-	)
-	(wire
-		(pts
 			(xy 140.97 133.35) (xy 140.97 138.43)
 		)
 		(stroke
@@ -7173,16 +7151,6 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 133.35) (xy 123.19 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f5c53259-ab71-4422-b301-59ddfaf77258")
-	)
-	(wire
-		(pts
 			(xy 92.71 59.69) (xy 96.52 59.69)
 		)
 		(stroke
@@ -7290,16 +7258,6 @@
 			(justify right bottom)
 		)
 		(uuid "55039c8f-c173-4c86-b46f-c784354eabe9")
-	)
-	(label "BTN_15"
-		(at 123.19 133.35 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5eb49e1d-5e5a-42ab-ae71-0c6a37788472")
 	)
 	(label "X32KO"
 		(at 50.8 172.72 0)
@@ -7441,16 +7399,6 @@
 		)
 		(uuid "91668b6d-30fe-47e5-ba60-12570887216b")
 	)
-	(label "BTN_14"
-		(at 133.35 133.35 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "91cefaaa-b6ec-4caa-a39d-37207e5d84c0")
-	)
 	(label "buzzer+"
 		(at 52.07 116.84 180)
 		(effects
@@ -7511,16 +7459,6 @@
 		)
 		(uuid "d9390d52-ea82-43a8-a693-f56283484400")
 	)
-	(label "BTN_15"
-		(at 107.95 120.65 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "df4d61e7-5cea-4c70-bc7c-79c4b65a5f4a")
-	)
 	(label "RF_ANT"
 		(at 96.52 57.15 0)
 		(effects
@@ -7560,16 +7498,6 @@
 			(justify left bottom)
 		)
 		(uuid "ed7ea32b-750f-4fb3-931e-e291536a3512")
-	)
-	(label "BTN_14"
-		(at 107.95 118.11 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ff8f15d5-4a05-41a6-ab49-2e5e382cdc74")
 	)
 	(symbol
 		(lib_id "JLCImport:CH592F_C39831287")
@@ -9216,122 +9144,6 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCImport:SH-TS-1185-2P-250GF")
-		(at 123.19 143.51 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "520f24d9-bc58-4496-8434-9f67bf9637bd")
-		(property "Reference" "SW2"
-			(at 125.73 142.2399 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SH-TS-1185-2P-250GF"
-			(at 125.73 144.7799 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "JLCImport:SH-TS-1185-2P-250GF"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://item.szlcsc.com/330471.html"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-20℃~+70℃ 12V 2.5N 2.9mm 2mm 3.9mm 50,000 cycles 50mA Black No Round Button SMD(SMT) Tab SPST Surface Mount,Vertical Without Bracket SMD,4x2.9mm Tactile Switches ROHS"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C42416259"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "SHOU HAN"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "SH-TS-1185-2P-250gf"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "655eda4a-d7e2-4680-ae2d-7bcd4be58fde")
-		)
-		(pin "2"
-			(uuid "4a6361c3-db2e-4bf0-b000-944a6e0b0dd5")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 77.47 85.09 0)
 		(unit 1)
@@ -9802,84 +9614,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 123.19 153.67 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "662da7b0-9622-4168-b5aa-04d459a52802")
-		(property "Reference" "#PWR021"
-			(at 123.19 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 123.19 158.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 123.19 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 123.19 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 123.19 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0a0f1287-3236-4308-b5b8-8dc01fd874c3")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "#PWR021")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "JLCImport:0603WAF5101T5E")
 		(at 241.3 72.39 0)
 		(unit 1)
@@ -10276,84 +10010,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 133.35 153.67 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "75545f27-f266-492b-b914-954d63fa517e")
-		(property "Reference" "#PWR020"
-			(at 133.35 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 133.35 158.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 133.35 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 133.35 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 133.35 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "496548cc-2ef3-4579-8892-330d9b6516f7")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "#PWR020")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 201.93 125.73 0)
 		(unit 1)
 		(body_style 1)
@@ -10619,7 +10275,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "coin-finder-tag:SOT-23"
 			(at 272.415 111.125 0)
 			(hide yes)
 			(show_name no)
@@ -10631,7 +10287,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.diodes.com/_files/datasheets/ds11005.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C37704.html"
 			(at 268.478 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -10643,6 +10299,17 @@
 			)
 		)
 		(property "Description" "dual schottky barrier diode, common cathode"
+			(at 270.51 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C37704"
 			(at 270.51 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -13174,122 +12841,6 @@
 			(project "coin-finder-tag"
 				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
 					(reference "#PWR022")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "JLCImport:SH-TS-1185-2P-250GF")
-		(at 133.35 143.51 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f23048f0-ce49-44e9-a350-598498c8c6db")
-		(property "Reference" "SW3"
-			(at 135.89 142.2399 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SH-TS-1185-2P-250GF"
-			(at 135.89 144.7799 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "JLCImport:SH-TS-1185-2P-250GF"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://item.szlcsc.com/330471.html"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-20℃~+70℃ 12V 2.5N 2.9mm 2mm 3.9mm 50,000 cycles 50mA Black No Round Button SMD(SMT) Tab SPST Surface Mount,Vertical Without Bracket SMD,4x2.9mm Tactile Switches ROHS"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C42416259"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "SHOU HAN"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "SH-TS-1185-2P-250gf"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "655eda4a-d7e2-4680-ae2d-7bcd4be58fde")
-		)
-		(pin "2"
-			(uuid "4a6361c3-db2e-4bf0-b000-944a6e0b0dd5")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "SW3")
 					(unit 1)
 				)
 			)
