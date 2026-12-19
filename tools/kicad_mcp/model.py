@@ -105,6 +105,16 @@ class Edge:
             best = min(best, math.hypot(x - x1 - t * dx, y - y1 - t * dy))
         return best
 
+    def inside(self, x, y):
+        """True if (x, y) is inside the outline (circles, or a closed segment loop)."""
+        if self.circles and not self.segs:
+            return any(math.hypot(x - cx, y - cy) < r for cx, cy, r in self.circles)
+        hit = False
+        for x1, y1, x2, y2 in self.segs:
+            if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+                hit = not hit
+        return hit
+
     def bounds(self):
         xs, ys = [], []
         for cx, cy, r in self.circles:
@@ -153,16 +163,20 @@ class Board:
             self.parts[p.ref] = p
         self.tracks = len(children(d, "segment")) + len(children(d, "arc"))
         self.vias = len(children(d, "via"))
+        self.copper_sig = copper_signature(d)
         self.zones = []
         for z in children(d, "zone"):
             lay = child(z, "layers") or child(z, "layer")
             net = child(z, "net_name")
             name = child(z, "name")
             ko = child(z, "keepout")
+            poly = child(z, "polygon")
+            pts = child(poly, "pts") if poly else None
             self.zones.append({
                 "name": str(name[1]) if name else "", "net": str(net[1]) if net else "",
                 "layers": [str(v) for v in lay[1:]] if lay else [],
                 "keepout": {str(k[0]): str(k[1]) for k in ko[1:] if isinstance(k, list)} if ko else None,
+                "pts": [(float(q[1]), float(q[2])) for q in (pts[1:] if pts else []) if is_node(q, "xy")],
             })
         self.edge = Edge()
         for g in d:
@@ -279,6 +293,43 @@ class Board:
     def footprint_state(self):
         return {r: (round(p.x, 3), round(p.y, 3), round(p.rot, 1), p.side, p.locked)
                 for r, p in self.parts.items()}
+
+
+def copper_signature(d) -> str:
+    """Hash of every track, arc and via (geometry, width, layer, net).
+
+    The phase-2 write tools compare this before and after an edit and refuse the
+    result if it changed: the MCP may move parts and add keep-outs, never route.
+    """
+    rows = []
+    for kind in ("segment", "arc", "via"):
+        for n in children(d, kind):
+            row = [kind]
+            for k in ("start", "mid", "end", "at"):
+                v = child(n, k)
+                if v:
+                    row.append(f"{k}{round(float(v[1]), 4)},{round(float(v[2]), 4)}")
+            for k in ("width", "size", "drill", "net"):
+                v = child(n, k)
+                if v:
+                    row.append(f"{k}{v[1]}")
+            for k in ("layer", "layers"):
+                v = child(n, k)
+                if v:
+                    row.append(k + "|".join(str(x) for x in v[1:]))
+            rows.append(" ".join(row))
+    rows.sort()
+    return hashlib.sha1("\n".join(rows).encode()).hexdigest()[:16] + f":{len(rows)}"
+
+
+def point_in_poly(x, y, pts) -> bool:
+    inside = False
+    n = len(pts)
+    for i in range(n):
+        (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % n]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            inside = not inside
+    return inside
 
 
 def diff_states(old: dict, new: dict, limit=12):

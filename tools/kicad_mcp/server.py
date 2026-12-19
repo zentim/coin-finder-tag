@@ -1,6 +1,8 @@
-"""kicad-collab MCP server, phase 1 (read-only).
+"""kicad-collab MCP server, phases 1 and 2.
 
-Tools: status, board, sch, drc, parts.  No tool can create tracks or vias.
+Read tools: status, board, sch, drc, parts.  Write tools: place, keepout, rules, undo.
+No tool can create tracks or vias: every board write is checked against the copper
+signature (all tracks, arcs and vias) and refused if it changed.
 Run:  .venv/Scripts/python.exe tools/kicad_mcp/server.py   (stdio)
 Env:  KICAD_PROJECT=path/to/x.kicad_pro   KICAD_CLI=path/to/kicad-cli
 """
@@ -24,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mcp.server.mcpserver import MCPServer  # noqa: E402
 from mcp.types import ToolAnnotations  # noqa: E402
 
-from model import Board, Schematic, diff_states, f2, natural, parse_netlist, size_code  # noqa: E402
+from model import Board, Schematic, diff_states, f2, natural, parse_netlist, point_in_poly, size_code  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -172,7 +174,9 @@ def parse_at(at: str, b: Board):
 
 
 mcp = MCPServer("kicad", instructions=(
-    "Read-only access to the KiCad project (phase 1). Units mm, KiCad board coords "
+    "Access to the KiCad project. Read tools: status, board, sch, drc, parts. Write tools "
+    "(phase 2): place, keepout, rules, undo; always preview first, apply only what the user "
+    "asked for. Units mm, KiCad board coords "
     "(y grows downward), angles in degrees. Parts are identified by reference (U2). "
     "Call status first; it reports what the user changed in KiCad since your last look. "
     "There is intentionally no routing tool: never try to create tracks or vias."))
@@ -453,27 +457,25 @@ def _short_drc(desc: str):
     return desc[:70]
 
 
-@read_tool
-def drc(mode: str = "summary", types: str = "", refs: str = "", severity: str = "error",
-        limit: int = 25, offset: int = 0) -> str:
-    """Run DRC on the live board (unsaved edits included) with the project's rules.
-    mode: summary (counts + change since last run) | list (one line per violation) | new (only new since last run).
-    types='clearance,edge_clearance' filter; refs='U2' filter; severity error|warning|all (list/new)."""
-    b = get_board()
+def _project_copy(tp: Path, pcb_text: str) -> Path:
+    """Write pcb_text plus the project's side files into tp; return the board path."""
+    snap = tp / f"{STEM}.kicad_pcb"
+    snap.write_text(pcb_text, encoding="utf-8")
+    for ext in (".kicad_pro", ".kicad_dru", ".kicad_sch", ".kicad_prl"):
+        if (PDIR / f"{STEM}{ext}").exists():
+            shutil.copy(PDIR / f"{STEM}{ext}", tp / f"{STEM}{ext}")
+    for tbl in ("fp-lib-table", "sym-lib-table"):
+        if (PDIR / tbl).exists():
+            txt = (PDIR / tbl).read_text(encoding="utf-8").replace("${KIPRJMOD}", PDIR.as_posix())
+            (tp / tbl).write_text(txt, encoding="utf-8")
+    return snap
+
+
+def _drc_run(pcb_text: str, b: Board):
+    """Run kicad-cli DRC on pcb_text; return (violations, unconnected count)."""
     with tempfile.TemporaryDirectory() as t:
         tp = Path(t)
-        snap = tp / f"{STEM}.kicad_pcb"
-        if S.board_live:
-            snap.write_text(LIVE.kicad.get_board().get_as_string(), encoding="utf-8")
-        else:
-            shutil.copy(PCB, snap)
-        for ext in (".kicad_pro", ".kicad_dru", ".kicad_sch", ".kicad_prl"):
-            if (PDIR / f"{STEM}{ext}").exists():
-                shutil.copy(PDIR / f"{STEM}{ext}", tp / f"{STEM}{ext}")
-        for tbl in ("fp-lib-table", "sym-lib-table"):
-            if (PDIR / tbl).exists():
-                txt = (PDIR / tbl).read_text(encoding="utf-8").replace("${KIPRJMOD}", PDIR.as_posix())
-                (tp / tbl).write_text(txt, encoding="utf-8")
+        snap = _project_copy(tp, pcb_text)
         rpt = tp / "drc.json"
         run_cli(["pcb", "drc", "--format", "json", "--units", "mm", "--severity-all",
                  "--schematic-parity", "-o", str(rpt), str(snap)], timeout=300)
@@ -491,11 +493,32 @@ def drc(mode: str = "summary", types: str = "", refs: str = "", severity: str = 
         key = (v["type"], tuple(sorted(items)))
         vs.append({"type": v["type"], "sev": v["severity"], "items": items, "key": key,
                    "pos": (pos.get("x", 0), pos.get("y", 0)), "msg": _short_drc(v.get("description", ""))})
-    unconn = len(d.get("unconnected_items", []))
+    return vs, len(d.get("unconnected_items", []))
+
+
+def _vline(v):
+    return f"{v['type']} {' / '.join(v['items'])} @{f2(v['pos'][0])},{f2(v['pos'][1])} {v['msg']}"
+
+
+def _board_text():
+    """Current board text: live editor (unsaved edits included) or the file."""
+    get_board()
+    return LIVE.kicad.get_board().get_as_string() if S.board_live else PCB.read_text(encoding="utf-8")
+
+
+@read_tool
+def drc(mode: str = "summary", types: str = "", refs: str = "", severity: str = "error",
+        limit: int = 25, offset: int = 0) -> str:
+    """Run DRC on the live board (unsaved edits included) with the project's rules.
+    mode: summary (counts + change since last run) | list (one line per violation) | new (only new since last run).
+    types='clearance,edge_clearance' filter; refs='U2' filter; severity error|warning|all (list/new)."""
+    b = get_board()
+    vs, unconn = _drc_run(_board_text(), b)
     counts = Counter(v["sev"] for v in vs)
     keys = {v["key"] for v in vs}
     prev = S.drc_last
-    S.drc_last = {"t": time.time(), "keys": keys, "counts": counts, "unconnected": unconn}
+    S.drc_last = {"t": time.time(), "keys": keys, "counts": counts, "unconnected": unconn,
+                  "hash": b.hash, "vs": vs}
 
     src = "live board" if S.board_live else "file"
     if mode == "summary":
@@ -522,7 +545,7 @@ def drc(mode: str = "summary", types: str = "", refs: str = "", severity: str = 
         if rset and not any(i.split(".")[0] in rset for i in v["items"]):
             continue
         sel.append(v)
-    lines = [f"{v['type']} {' / '.join(v['items'])} @{f2(v['pos'][0])},{f2(v['pos'][1])} {v['msg']}" for v in sel]
+    lines = [_vline(v) for v in sel]
     return f"{len(sel)} {severity} violations ({src})\n" + page(lines, limit, offset, "violations")
 
 
@@ -608,6 +631,483 @@ def parts(query: str, package: str = "", basic_only: bool = False, min_stock: in
     lines = [f"{x['code']} {x['lib']} stock {_stock(x['stock'])} ${x['price']} {x['pkg']} | {x['mpn']} "
              f"({x['brand']}) | {x['desc'][:90]}" for x in rows[:limit]]
     return "LCSC lib stock price pkg | MPN (brand) | description\n" + ("\n".join(lines) or "(no match)")
+
+
+# ---- phase 2: safe write tools ---------------------------------------------
+# Every write goes through the same gate: the edit is first applied to a copy,
+# the copper signature (all tracks, arcs and vias) must be unchanged, checks and
+# a DRC delta are reported, and only mode='apply' touches the real board.
+# There is no operation that creates copper: the MCP never routes.
+write_tool = mcp.tool(structured_output=False,
+                      annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False))
+JOURNAL = PDIR / "ai-journal.md"
+HISTORY = CACHE / "history.json"
+BACKUPS = CACHE / "backups"
+KO_KEYS = {"tracks": "tracks", "vias": "vias", "pads": "pads", "zone_fills": "copperpour",
+           "footprints": "footprints"}
+
+
+def _kicad_python():
+    """KiCad's bundled Python (has pcbnew).  Override with KICAD_PYTHON."""
+    if getattr(_kicad_python, "found", None) is not None:
+        return _kicad_python.found
+    cands = [os.environ.get("KICAD_PYTHON")]
+    if CLI:
+        d = Path(CLI).parent
+        cands += [d / "python.exe", d / "python3",
+                  d.parent / "Frameworks/Python.framework/Versions/Current/bin/python3"]
+    cands += [r"C:\Program Files\KiCad\10.0\bin\python.exe",
+              "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3",
+              "/usr/bin/python3", shutil.which("python3")]
+    _kicad_python.found = ""
+    for c in cands:
+        if not c or not Path(c).exists():
+            continue
+        r = subprocess.run([str(c), "-c", "import pcbnew"], capture_output=True, timeout=60,
+                           creationflags=NOWIN)
+        if r.returncode == 0:
+            _kicad_python.found = str(c)
+            break
+    return _kicad_python.found
+
+
+def _run_edit(pcb_text: str, ops: list):
+    """Apply ops to a copy of pcb_text with KiCad's pcbnew; return (new_text, result)."""
+    py = _kicad_python()
+    if not py:
+        return None, {"ok": False, "errors": ["KiCad Python with pcbnew not found; set KICAD_PYTHON"]}
+    with tempfile.TemporaryDirectory() as t:
+        tp = Path(t)
+        src, dst, opf = tp / "in.kicad_pcb", tp / "out.kicad_pcb", tp / "ops.json"
+        src.write_text(pcb_text, encoding="utf-8")
+        opf.write_text(json.dumps(ops), encoding="utf-8")
+        r = subprocess.run([py, str(HERE / "pcb_edit.py"), str(src), str(opf), str(dst)],
+                           capture_output=True, timeout=180, creationflags=NOWIN)
+        out = r.stdout.decode("utf-8", "replace").strip().splitlines()
+        try:
+            res = json.loads(out[-1])
+        except (IndexError, ValueError):
+            return None, {"ok": False, "errors": [f"edit helper failed: "
+                                                  f"{r.stderr.decode('utf-8', 'replace')[-300:]}"]}
+        if not res.get("ok"):
+            return None, res
+        return dst.read_text(encoding="utf-8"), res
+
+
+def invariant_error(before: Board, after: Board):
+    """Non-empty message if the edit touched any track, arc or via."""
+    if before.copper_sig != after.copper_sig:
+        return (f"REFUSED: copper changed (tracks {before.tracks}->{after.tracks}, "
+                f"vias {before.vias}->{after.vias}). This MCP never routes; nothing was written.")
+    return ""
+
+
+def _pad_in_poly(pd, pts):
+    """Pad touches the polygon: centre or a corner inside it, or a polygon vertex inside the pad."""
+    if any(point_in_poly(x, y, pts) for x, y in [(pd.x, pd.y)] + pd.corners()):
+        return True
+    return any(point_in_poly(x, y, pd.corners()) for x, y in pts)
+
+
+def _checks(after: Board, refs: set):
+    """Edge, overlap and keep-out findings for the given parts in the edited board."""
+    out = []
+    for ref in sorted(refs, key=natural):
+        p = after.parts.get(ref)
+        if p is None:
+            continue
+        outside = [pd.num for pd in p.pads if pd.kind != "np_thru_hole"
+                   and not all(after.edge.inside(*c) for c in pd.corners())]
+        d, pn = after.part_edge_dist(p)
+        if outside:
+            out.append(f"  {ref}: pads {','.join(outside)} outside the board edge")
+        elif pn is not None and d < 0.3:
+            out.append(f"  {ref}.{pn}: {f2(d)} mm to edge (<0.30 JLC)")
+    for a, c, ox, oy, real in after.overlaps():
+        if a.ref in refs or c.ref in refs:
+            out.append(f"  overlap {a.ref} x {c.ref} ({a.side}) {f2(ox)}x{f2(oy)} mm"
+                       + ("" if real else " [pad bbox, no courtyard]"))
+    for z in after.zones:
+        ko = z.get("keepout")
+        if not ko or len(z["pts"]) < 3:
+            continue
+        no_pads = ko.get("pads") == "not_allowed"
+        no_fp = ko.get("footprints") == "not_allowed"
+        if not (no_pads or no_fp):
+            continue
+        for ref in sorted(refs, key=natural):
+            p = after.parts.get(ref)
+            if p is None or not any(lay.startswith(p.side) or lay.startswith("*") for lay in z["layers"]):
+                continue
+            hit = [pd.num for pd in p.pads if _pad_in_poly(pd, z["pts"])]
+            if hit:
+                what = "footprints" if no_fp else "pads"
+                out.append(f"  {ref}: pads {','.join(hit)} inside keep-out {z['name']} ({what} not allowed)")
+    return out
+
+
+def _drc_delta(before_txt, before: Board, after_txt, after: Board):
+    if not CLI:
+        return ["DRC: skipped (kicad-cli not found)"]
+    if S.drc_last and S.drc_last.get("hash") == before.hash:
+        vb, ub = S.drc_last["vs"], S.drc_last["unconnected"]
+    else:
+        vb, ub = _drc_run(before_txt, before)
+    va, ua = _drc_run(after_txt, after)
+    kb, ka = {v["key"] for v in vb}, {v["key"] for v in va}
+    eb = sum(v["sev"] == "error" for v in vb)
+    ea = sum(v["sev"] == "error" for v in va)
+    new = [v for v in va if v["key"] not in kb]
+    out = [f"DRC: errors {eb}->{ea}, warnings {len(vb) - eb}->{len(va) - ea}, unconnected {ub}->{ua} "
+           f"(+{len(new)} new, -{len(kb - ka)} fixed)"]
+    new.sort(key=lambda v: v["sev"] != "error")
+    out += [f"  new {v['sev']}: {_vline(v)}" for v in new[:10]]
+    if len(new) > 10:
+        out.append(f"  …{len(new) - 10} more new")
+    return out
+
+
+def _journal(tool: str, summary: str, undo_hint: str):
+    stamp = time.strftime("%Y-%m-%d %H:%M:%S")
+    if not JOURNAL.exists():
+        JOURNAL.write_text("# AI 修改日誌\n\n由 kicad MCP 的寫入工具自動記錄。每筆含時間、工具、內容與還原方式。\n\n"
+                           "| 時間 | 工具 | 內容 | 還原 |\n|---|---|---|---|\n", encoding="utf-8")
+    cell = lambda t: t.replace("|", "/").replace("\n", " ")  # noqa: E731
+    with JOURNAL.open("a", encoding="utf-8") as f:
+        f.write(f"| {stamp} | {tool} | {cell(summary)} | {cell(undo_hint)} |\n")
+
+
+def _write_file(new_txt: str, tool: str, summary: str):
+    """Back up the board, write new_txt, record history for undo, journal it."""
+    BACKUPS.mkdir(parents=True, exist_ok=True)
+    old_txt = PCB.read_text(encoding="utf-8")
+    bk = BACKUPS / f"{time.strftime('%Y%m%d-%H%M%S')}-{tool}.kicad_pcb"
+    bk.write_text(old_txt, encoding="utf-8")
+    PCB.write_text(new_txt, encoding="utf-8")
+    hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else []
+    hist.append({"backup": bk.name, "after": _h(new_txt), "tool": tool, "summary": summary})
+    HISTORY.write_text(json.dumps(hist[-50:], indent=1), encoding="utf-8")
+    _journal(tool, summary, f"undo() restores {bk.name}")
+    S.board = None
+
+
+def _file_blocked():
+    """Reason file writes are unsafe now (KiCad has this board open), or ''."""
+    get_board()
+    if S.board_live and S.board_name == PCB.name:
+        return "KiCad has this board open; writing the file would be overwritten by the editor"
+    return ""
+
+
+def _norm_moves(moves, b: Board):
+    ops, errs, refs = [], [], set()
+    for m in moves:
+        ref = str(m.get("ref", ""))
+        p = b.parts.get(ref)
+        if p is None:
+            errs.append(f"ERR place {ref}: no such part")
+            continue
+        if p.locked and m.get("lock") is not False:
+            errs.append(f"ERR place {ref}: locked. Pass lock=false only if the user agreed.")
+            continue
+        op = {"op": "place", "ref": ref}
+        if "x" in m or "dx" in m:
+            op["x"] = float(m["x"]) if "x" in m else p.x + float(m["dx"])
+        if "y" in m or "dy" in m:
+            op["y"] = float(m["y"]) if "y" in m else p.y + float(m["dy"])
+        if "rot" in m:
+            op["rot"] = float(m["rot"]) % 360
+        if "side" in m:
+            if m["side"] not in ("F", "B"):
+                errs.append(f"ERR place {ref}: side must be F or B")
+                continue
+            op["side"] = m["side"]
+        if "lock" in m:
+            op["lock"] = bool(m["lock"])
+        if len(op) == 2:
+            errs.append(f"ERR place {ref}: nothing to change (give x/y, dx/dy, rot, side or lock)")
+            continue
+        ops.append(op)
+        refs.add(ref)
+    return ops, errs, refs
+
+
+def _live_place(ops):
+    """Apply place ops in the running PCB editor as one undo step (kipy)."""
+    from kipy.geometry import Angle, Vector2
+    from kipy.proto.board.board_types_pb2 import BoardLayer
+    kb = LIVE.kicad.get_board()
+    fps = {f.reference_field.text.value: f for f in kb.get_footprints()}
+    commit = kb.begin_commit()
+    try:
+        flips = [fps[o["ref"]] for o in ops if "side" in o
+                 and (o["side"] == "B") != (fps[o["ref"]].layer == BoardLayer.BL_B_Cu)]
+        if flips:
+            kb.flip_items(flips)
+            fps = {f.reference_field.text.value: f for f in kb.get_footprints()}
+        items = []
+        for o in ops:
+            f = fps[o["ref"]]
+            if "x" in o or "y" in o:
+                p = f.position
+                f.position = Vector2.from_xy_mm(o.get("x", p.x / 1e6), o.get("y", p.y / 1e6))
+            if "rot" in o:
+                f.orientation = Angle.from_degrees(o["rot"])
+            if "lock" in o:
+                f.locked = o["lock"]
+            items.append(f)
+        kb.update_items(items)
+        kb.push_commit(commit, "AI place " + ", ".join(o["ref"] for o in ops))
+    except Exception:
+        kb.drop_commit(commit)
+        raise
+
+
+@write_tool
+def place(moves: list[dict], mode: str = "preview") -> str:
+    """Move, rotate, flip or lock footprints. Never routes.
+    moves: [{"ref": "C4", "x": 124.3, "y": 150.6, "rot": 90, "side": "F", "lock": false}];
+    use dx/dy for relative moves; omit a key to keep it. Locked parts need lock=false (ask the user first).
+    mode: preview (default; nothing is written: shows edge/overlap/keep-out checks and the DRC delta)
+    | apply (writes; live KiCad: one Ctrl+Z step; file mode: backup + undo())."""
+    if mode not in ("preview", "apply"):
+        return "ERR mode must be preview|apply"
+    before = get_board()
+    ops, errs, refs = _norm_moves(moves, before)
+    if errs:
+        return "\n".join(errs + ["nothing written"])
+    before_txt = _board_text()
+    new_txt, res = _run_edit(before_txt, ops)
+    if new_txt is None:
+        return "ERR " + "; ".join(res["errors"])
+    after = Board(new_txt, "preview")
+    bad = invariant_error(before, after)
+    if bad:
+        return bad
+    summary = diff_states(before.footprint_state(), after.footprint_state()) or "no change"
+    lines = [f"{'PREVIEW' if mode == 'preview' else 'APPLIED'} place: {summary}",
+             f"copper unchanged ({after.tracks} tracks, {after.vias} vias)"]
+    chk = _checks(after, refs)
+    lines += ["checks:"] + chk if chk else ["checks: edge, overlap and keep-out OK for moved parts"]
+    lines += _drc_delta(before_txt, before, new_txt, after)
+    if mode == "preview":
+        lines.append("nothing written; call again with mode='apply' to commit")
+        return "\n".join(lines)
+    if S.board_live and S.board_name == PCB.name:
+        try:
+            _live_place(ops)
+        except Exception as e:
+            return f"ERR live apply failed, nothing changed: {str(e)[:200]}"
+        _journal("place", summary, "Ctrl+Z in KiCad (one step)")
+        S.board = None
+        lines.append("pushed to KiCad as one undo step (Ctrl+Z); not saved to disk yet")
+    else:
+        _write_file(new_txt, "place", summary)
+        lines.append(f"written to {PCB.name}; undo() reverts it")
+    return "\n".join(lines)
+
+
+def _shape_pts(rect: str, circle: str, points: str):
+    def nums(t):
+        return [float(v) for v in t.replace(";", ",").replace(" ", ",").split(",") if v]
+    if rect:
+        x0, y0, x1, y1 = nums(rect)
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    if circle:
+        cx, cy, r = nums(circle)
+        return [(cx + r * math.cos(2 * math.pi * i / 32), cy + r * math.sin(2 * math.pi * i / 32))
+                for i in range(32)]
+    v = nums(points)
+    if len(v) < 6 or len(v) % 2:
+        raise ValueError("points needs x,y pairs, at least 3")
+    return list(zip(v[::2], v[1::2]))
+
+
+@write_tool
+def keepout(action: str, name: str, rect: str = "", circle: str = "", points: str = "",
+            layers: str = "F.Cu,B.Cu", forbid: str = "vias,zone_fills", mode: str = "preview") -> str:
+    """Add or remove a keep-out (KiCad rule area), e.g. antenna clearance. Never routes.
+    action: add|remove. Shape (add): rect='x0,y0,x1,y1' | circle='cx,cy,r' | points='x1,y1,x2,y2,...' (mm).
+    forbid: any of tracks,vias,pads,zone_fills,footprints. mode: preview (default) | apply.
+    File mode only: with this board open in KiCad, apply is refused (draw it in KiCad instead)."""
+    if action not in ("add", "remove") or mode not in ("preview", "apply"):
+        return "ERR action must be add|remove, mode preview|apply"
+    before = get_board()
+    if action == "add":
+        if any(z["name"] == name for z in before.zones):
+            return f"ERR keepout {name}: a zone with this name exists; remove it first or pick another name"
+        fb = [x.strip() for x in forbid.split(",") if x.strip()]
+        if set(fb) - set(KO_KEYS):
+            return f"ERR forbid must be from {','.join(KO_KEYS)}"
+        try:
+            pts = _shape_pts(rect, circle, points)
+        except ValueError as e:
+            return f"ERR keepout shape: {e}"
+        op = {"op": "keepout_add", "name": name, "pts": pts, "forbid": fb,
+              "layers": [x.strip() for x in layers.split(",") if x.strip()]}
+    else:
+        op = {"op": "keepout_remove", "name": name}
+    before_txt = _board_text()
+    new_txt, res = _run_edit(before_txt, [op])
+    if new_txt is None:
+        return "ERR " + "; ".join(res["errors"])
+    after = Board(new_txt, "preview")
+    bad = invariant_error(before, after)
+    if bad:
+        return bad
+    summary = f"{action} {name}" + (f" on {layers}, forbid {forbid}" if action == "add" else "")
+    lines = [f"{'PREVIEW' if mode == 'preview' else 'APPLIED'} keepout {summary}",
+             f"copper unchanged ({after.tracks} tracks, {after.vias} vias)"]
+    if action == "add":
+        chk = _checks(after, set(after.parts))
+        inside = [c for c in chk if "keep-out " + name in c]
+        lines += ["parts inside it:"] + inside if inside else ["no pads inside it (for the forbidden items)"]
+    lines += _drc_delta(before_txt, before, new_txt, after)
+    if mode == "preview":
+        lines.append("nothing written; call again with mode='apply' to commit")
+        return "\n".join(lines)
+    why = _file_blocked()
+    if why:
+        return "\n".join(lines + [f"ERR not applied: {why}. Draw it in KiCad (Place > Rule Area) "
+                                  "or save and close the board, then apply again."])
+    _write_file(new_txt, "keepout", summary)
+    lines.append(f"written to {PCB.name}; undo() reverts it")
+    return "\n".join(lines)
+
+
+DRU = PDIR / f"{STEM}.kicad_dru"
+AI_BEGIN = "# ---- ai-managed begin (kicad MCP rules tool; edit by hand above or below) ----"
+AI_END = "# ---- ai-managed end ----"
+CONSTRAINTS = {"clearance", "hole_clearance", "edge_clearance", "track_width", "via_diameter",
+               "hole_size", "hole_to_hole", "annular_width", "disallow", "courtyard_clearance",
+               "silk_clearance", "physical_clearance", "physical_hole_clearance", "text_height",
+               "text_thickness", "length", "skew", "diff_pair_gap", "diff_pair_uncoupled",
+               "zone_connection", "thermal_relief_gap", "thermal_spoke_width", "min_resolved_spokes",
+               "via_count", "connection_width", "bridged_mask", "solder_mask_expansion",
+               "solder_paste_abs_margin", "solder_paste_rel_margin", "creepage", "assertion"}
+
+
+def _dru_split():
+    txt = DRU.read_text(encoding="utf-8") if DRU.exists() else "(version 1)\n"
+    if AI_BEGIN in txt and AI_END in txt:
+        head, rest = txt.split(AI_BEGIN, 1)
+        body, tail = rest.split(AI_END, 1)
+    else:
+        head, body, tail = txt.rstrip() + "\n\n", "\n", "\n"
+    return head, body, tail
+
+
+def _dru_rules(body: str):
+    """{name: rule text} for the (rule "ai:...") blocks in the managed section."""
+    out, depth, start, name = {}, 0, None, None
+    for i, ch in enumerate(body):
+        if ch == "(":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0 and start is not None:
+                blk = body[start:i + 1]
+                m = re.match(r'\(rule\s+"([^"]+)"', blk)
+                if m:
+                    out[m.group(1)] = blk
+    return out
+
+
+def _dru_accepted(dru_text: str):
+    """Does KiCad load this rules file?  kicad-cli silently drops the whole file on a
+    syntax error, so a canary rule that always fires is appended and must show up."""
+    canary = '\n(rule "ai_canary"\n  (constraint edge_clearance (min 1000mm)))\n'
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            tp = Path(t)
+            snap = _project_copy(tp, _board_text())
+            (tp / f"{STEM}.kicad_dru").write_text(dru_text + canary, encoding="utf-8")
+            run_cli(["pcb", "drc", "--format", "json", "-o", str(tp / "d.json"), str(snap)], timeout=300)
+            d = json.loads((tp / "d.json").read_text(encoding="utf-8"))
+    except Exception as e:
+        return False, f"DRC run failed: {str(e)[:120]}"
+    hit = any("ai_canary" in v.get("description", "") for v in d.get("violations", []))
+    return hit, "" if hit else "syntax error in the rules file"
+
+
+@write_tool
+def rules(action: str = "show", name: str = "", constraint: str = "", condition: str = "",
+          layer: str = "") -> str:
+    """Custom DRC rules in the project's .kicad_dru. The MCP only edits its own block (names start 'ai:');
+    rules the user wrote are shown but never changed.
+    action: show | add (replaces a same-name ai: rule) | remove.
+    constraint: '(constraint clearance (min 0.5mm))'; condition: "A.NetName == '/RF'" (KiCad DRC syntax);
+    layer: optional 'outer'|'F.Cu'... KiCad re-reads the file on the next DRC run."""
+    head, body, tail = _dru_split()
+    ai = _dru_rules(body)
+    if action == "show":
+        user = _dru_rules(head + tail)
+        out = [f"{DRU.name}: {len(user)} user rules (read-only), {len(ai)} ai rules"]
+        out += [f"  user {n}" for n in user] + [f"  {t}" for t in ai.values()]
+        return "\n".join(out)
+    if action not in ("add", "remove"):
+        return "ERR action must be show|add|remove"
+    if not name:
+        return "ERR name required"
+    rn = name if name.startswith("ai:") else f"ai:{name}"
+    if action == "remove":
+        if rn not in ai:
+            return f"ERR no rule {rn} in the ai-managed block"
+        del ai[rn]
+        summary = f"remove {rn}"
+    else:
+        m = re.match(r"\(constraint\s+([a-z_]+)", constraint.strip())
+        if not m or m.group(1) not in CONSTRAINTS:
+            return "ERR constraint like '(constraint clearance (min 0.5mm))'; type must be a KiCad constraint"
+        if constraint.count("(") != constraint.count(")") or '"' in constraint:
+            return "ERR constraint: unbalanced parentheses or quotes"
+        if '"' in condition:
+            return "ERR condition: use single quotes inside, e.g. A.NetName == '/RF'"
+        parts = [f'(rule "{rn}"']
+        if layer:
+            if not re.fullmatch(r"[A-Za-z0-9_.]+", layer):
+                return "ERR layer: a layer name like outer or F.Cu"
+            parts.append(f'  (layer "{layer}")' if "." in layer else f"  (layer {layer})")
+        if condition:
+            parts.append(f'  (condition "{condition}")')
+        parts.append(f"  {constraint.strip()})")
+        ai[rn] = "\n".join(parts)
+        summary = f"add {rn}: {constraint.strip()}" + (f" if {condition}" if condition else "")
+    new = head.rstrip() + "\n\n" + AI_BEGIN + "\n" + "\n\n".join(ai.values()) + ("\n" if ai else "") + AI_END + "\n"
+    new += tail.lstrip("\n")
+    if CLI:
+        ok, why = _dru_accepted(new)
+        if not ok:
+            return f"ERR KiCad would ignore the whole rules file with this rule ({why}); nothing written"
+    DRU.write_text(new, encoding="utf-8")
+    _journal("rules", summary, f"rules(action='remove', name='{rn}')" if action == "add" else "add it again")
+    S.drc_last = None
+    return f"OK {summary}\nnext: drc() to see the effect"
+
+
+@write_tool
+def undo() -> str:
+    """Revert the last file write made by place/keepout (file mode), if the board was not changed since.
+    In live mode use Ctrl+Z in KiCad instead."""
+    hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else []
+    if not hist:
+        return "ERR nothing to undo"
+    last = hist[-1]
+    cur = PCB.read_text(encoding="utf-8")
+    if _h(cur) != last["after"]:
+        return ("ERR the board changed after that AI write (saved from KiCad or edited); "
+                f"not reverting. Backup kept at tools/kicad_mcp/.cache/backups/{last['backup']}")
+    why = _file_blocked()
+    if why:
+        return f"ERR {why}; use Ctrl+Z in KiCad"
+    PCB.write_text((BACKUPS / last["backup"]).read_text(encoding="utf-8"), encoding="utf-8")
+    HISTORY.write_text(json.dumps(hist[:-1], indent=1), encoding="utf-8")
+    _journal("undo", f"reverted {last['tool']}: {last['summary']}", "-")
+    S.board = None
+    return f"OK reverted {last['tool']}: {last['summary']}"
+
 
 
 if __name__ == "__main__":
