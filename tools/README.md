@@ -31,6 +31,7 @@ $env:KICAD_CLI = "C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
 | `rf/gcpw_calc.py` | 50 Ω 帶地共面波導線寬、導波波長、地孔間距上限 | — |
 | `rf/link_budget.py` | BLE 連結預算與理論距離表，可輸出圖表 | matplotlib（僅 `--plot`） |
 | `pdf_grep.py` | 以正規表示式搜尋規格書 PDF，或印出指定頁文字 | pypdf |
+| `kicad_mcp/` | 給 AI 助理用的 KiCad MCP server（唯讀）：即時讀 PCB 編輯器、DRC、原理圖、嘉立創選料，見 [kicad_mcp/README.md](kicad_mcp/README.md) | mcp、kicad-python |
 | `../hardware/kicad/scripts/export_jlc.py` | 一鍵產生嘉立創 Gerber、鑽孔、BOM、CPL | kicad-cli |
 
 `kicad/kicad_common.py` 是共用函式（讀 S-expression、座標轉換、找 kicad-cli），不需直接執行。

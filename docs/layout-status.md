@@ -22,7 +22,7 @@
 | 3 | 天線封裝與方向 | 焊墊 1.2 × 1.8 mm、內距 1.7 mm，規格書為 0.8 × 1.6 mm、內距 2.6 mm；饋入腳朝外；第 2 腳壓板邊 | antenna-layout.md 第 3、4 節 |
 | 4 | 電池距天線約 2 mm | 規格書要求 > 4 mm。26 mm 板最多改善到約 2.9 mm；27 mm 板可達約 4.4 mm | antenna-layout-guide.html |
 | 5 | 匹配元件位置 | R2、C15 離天線 15 mm，應集中到天線饋入端；建議改 T 型 | antenna-layout.md 第 3.3 節 |
-| 6 | 料號尺寸不符 | C9、C10、C11、C13、R3、R4、R6、R7 封裝為 0402 但料號是 0603；R1、R8、R9 待確認；D3 無料號 | jlc-ordering-guide.md 第 4.3 節 |
+| 6 | BOM 欄位 | D3 無 LCSC 號；11 顆被動元件的型號欄位仍是舊 0603 型號（LCSC 號正確，不影響貼片） | jlc-ordering-guide.md 第 4.3 節 |
 | 7 | 板邊間隙 | SW3、SW5、SW6、X1、BT3 接點距板邊 0–0.28 mm | `tools/kicad/drc_summary.py` |
 | 8 | SW4 貼近 USB 定位孔 | 0.11 mm | 同上 |
 | 9 | 文件不一致 | hardware-design.md 第 5 節、requirements.md 仍寫 PCB 倒 F 天線、35 × 45 mm | — |
@@ -34,7 +34,7 @@
 3. 背面零件移到正面，修板邊間隙。
 4. 佈線：先射頻饋線（GCPW 0.60 / 0.20 mm）、晶振、DC-DC，再其餘訊號；鋪雙面 GND，依指南打地孔。
 5. DRC 清到 0 錯誤；補 JLC 封裝的 courtyard。
-6. 修正 BOM 料號；執行 `export_jlc.py`，上傳嘉立創預覽並核對零件方向。
+6. 補 D3 料號、更新型號欄位；執行 `export_jlc.py`，上傳嘉立創預覽並核對零件方向。
 7. 同步 hardware-design.md、requirements.md。
 
 ## 4. 文件與工具
@@ -47,6 +47,7 @@
 | [jlc-ordering-guide.md](jlc-ordering-guide.md) | 嘉立創打樣與 SMT 組裝流程、費用、BOM 檢查結果 |
 | `datasheet/Johanson_*.pdf` | 天線規格書（新版、舊版）與佈局應用筆記 |
 | [../tools/README.md](../tools/README.md) | 讀圖、DRC、射頻計算、PDF 搜尋工具說明 |
+| [kicad-mcp-design.md](kicad-mcp-design.md) | KiCad MCP server 設計；第一階段（唯讀）在 `tools/kicad_mcp/`，Claude Code 開啟專案即自動載入 |
 | `../hardware/kicad/scripts/export_jlc.py` | 一鍵產生嘉立創下單檔 |
 
 ## 5. 環境

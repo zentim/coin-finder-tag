@@ -2,3 +2,6 @@ sexpdata>=1.0
 pypdf>=5.0
 matplotlib>=3.8
 numpy>=1.26
+# KiCad MCP server (tools/kicad_mcp)
+mcp>=2.4,<3
+kicad-python==0.9.3

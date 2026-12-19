@@ -27,6 +27,8 @@ BLE 協定堆疊以沁恆提供之預編譯函式庫形式發布，原始碼不�
 
 ## 選用工具：KiCad MCP 伺服器
 
+> 本專案已有自製的 MCP server `tools/kicad_mcp/`（已寫入專案的 `.mcp.json`，Claude Code 開啟專案時自動載入），可即時讀取開著的 PCB 編輯器，且不提供佈線工具，見 [tools/kicad_mcp/README.md](../tools/kicad_mcp/README.md)。以下 blwfish/kicad-mcp 為先前評估的第三方替代方案。
+
 本專案電路設計過程可搭配 [blwfish/kicad-mcp](https://github.com/blwfish/kicad-mcp)（MIT 授權），讓支援 Model Context Protocol 之 AI 助理操作 KiCad 專案、查詢零件庫與執行設計規則檢查。
 
 專案所使用之版本固定為 commit `699ecced566e81065a850f89d9f26ca0969b4aba`（2026 年 12 月 16 日）。採用前已對該版本原始碼進行唯讀審查，摘要如下：
