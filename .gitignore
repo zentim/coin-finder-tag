@@ -20,3 +20,6 @@ hardware/kicad/.history/
 
 # JLC export output
 hardware/kicad/production/
+
+# MCP server cache (JLC part lookups)
+tools/kicad_mcp/.cache/
