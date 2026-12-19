@@ -42,6 +42,7 @@ class Pad:
     net: str
     uuid: str
     layers: list[str]
+    shape: str = ""
 
     def corners(self):
         a = math.radians(self.angle)
@@ -68,6 +69,8 @@ class Part:
     fields: dict
     pads: list[Pad] = field(default_factory=list)
     crt: tuple | None = None   # courtyard bbox (x0, y0, x1, y1)
+    no_bom: bool = False       # attr exclude_from_bom
+    no_pos: bool = False       # attr exclude_from_pos_files
 
     @property
     def fp_name(self):
@@ -199,7 +202,8 @@ class Board:
                   if str(p[1]) not in ("Reference", "Value", "Footprint") and str(p[2])}
         part = Part(ref=prop(fp, "Reference"), value=prop(fp, "Value"), footprint=str(fp[1]),
                     x=x, y=y, rot=deg, side="B" if str(child(fp, "layer")[1]) == "B.Cu" else "F",
-                    locked=locked, dnp="dnp" in attrs, uuid=_uuid(fp), fields=fields)
+                    locked=locked, dnp="dnp" in attrs, uuid=_uuid(fp), fields=fields,
+                    no_bom="exclude_from_bom" in attrs, no_pos="exclude_from_pos_files" in attrs)
         self.uuid_map[part.uuid] = part.ref
         for p in children(fp, "pad"):
             pa = child(p, "at")
@@ -210,7 +214,7 @@ class Board:
             pad = Pad(ref=part.ref, num=str(p[1]), kind=sym(p[2]), x=px, y=py, w=size[1], h=size[2],
                       angle=pa[3] if len(pa) > 3 else 0,
                       net=str(net[-1]) if net else "", uuid=_uuid(p),
-                      layers=[str(v) for v in lay[1:]] if lay else [])
+                      layers=[str(v) for v in lay[1:]] if lay else [], shape=sym(p[3]) if len(p) > 3 else "")
             part.pads.append(pad)
             self.uuid_map[pad.uuid] = f"{part.ref}.{pad.num or '(hole)'}"
         crt = []
@@ -234,6 +238,8 @@ class Board:
         return sorted(self.parts.values(), key=lambda p: natural(p.ref))
 
     def pad_edge_dist(self, pad: Pad):
+        if pad.shape == "circle":   # exact for round pads (bbox corners would under-report)
+            return self.edge.dist(pad.x, pad.y) - min(pad.w, pad.h) / 2
         return min(self.edge.dist(*c) for c in pad.corners())
 
     def part_edge_dist(self, part: Part):
@@ -311,10 +317,12 @@ class Schematic:
             if ref.startswith("#"):
                 continue
             dnp = child(s, "dnp")
+            in_bom = child(s, "in_bom")
             fields = {str(p[1]): str(p[2]) for p in children(s, "property")}
             self.parts.append({
                 "ref": ref, "value": fields.get("Value", ""), "footprint": fields.get("Footprint", ""),
                 "lcsc": fields.get("LCSC", ""), "dnp": dnp is not None and sym(dnp[1]) == "yes",
+                "in_bom": in_bom is None or sym(in_bom[1]) == "yes",
                 "lib": sym(child(s, "lib_id")[1]), "fields": fields,
             })
         self.parts.sort(key=lambda p: natural(p["ref"]))

@@ -6,17 +6,40 @@
 
 ## 安裝
 
-1. 依 [tools/README.md](../README.md) 建立 `.venv` 並安裝 `tools/requirements.txt`（包含 `mcp` 與 `kicad-python`）。
-2. KiCad：偏好設定 → 外掛程式 → 勾選「啟用 IPC API 伺服器」（本機已啟用）。
-3. 專案根目錄的 `.mcp.json` 已設定好。在專案資料夾開啟 Claude Code，第一次會詢問是否信任這個 MCP server，同意即可。啟動指令是：
+Windows、macOS、Linux 皆可使用。需要 Python 3.10 以上、[uv](https://docs.astral.sh/uv/)（或一般 `venv` + `pip`），以及 KiCad 10。
 
-   ```powershell
+1. 在專案根目錄建立虛擬環境並安裝 `tools/requirements.txt`（包含 `mcp` 與 `kicad-python`）：
+
+   | 系統 | 指令 |
+   | --- | --- |
+   | Windows（PowerShell） | `uv venv .venv --python 3.13` 後 `uv pip install --python .venv -r tools/requirements.txt` |
+   | macOS／Linux | `uv venv .venv --python 3.13 && uv pip install --python .venv -r tools/requirements.txt`；不用 uv 時：`python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt` |
+
+2. KiCad：偏好設定 → 外掛程式 → 勾選「啟用 IPC API 伺服器」。不開 KiCad 也能用，會自動改為讀檔模式。
+3. 專案根目錄的 `.mcp.json` 已設定好，三種系統共用同一個啟動指令；在專案資料夾開啟 Claude Code，第一次會詢問是否信任這個 MCP server，同意即可：
+
+   ```
    uv run --no-project --python .venv tools/kicad_mcp/server.py
    ```
 
-4. 其他 MCP client 用同一個指令（stdio）。環境變數：
-   - `KICAD_PROJECT`：指定 `.kicad_pro`，預設是 `hardware/kicad/` 裡的第一個專案。
-   - `KICAD_CLI`：指定 kicad-cli 路徑，預設會自動尋找。
+4. kicad-cli 位置：會依序尋找環境變數 `KICAD_CLI`、`PATH`、Windows 預設路徑、`/usr/bin/kicad-cli`、macOS 的 `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`。找不到時請設定 `KICAD_CLI`。
+5. 其他 MCP client 用同一個指令（stdio）。環境變數：
+
+   | 變數 | 作用 |
+   | --- | --- |
+   | `KICAD_PROJECT` | 指定 `.kicad_pro`，預設為 `hardware/kicad/` 裡的第一個專案 |
+   | `KICAD_CLI` | 指定 kicad-cli 路徑 |
+   | `KICAD_MCP_OFFLINE=1` | 不連線嘉立創，只用本機快取（離線或網路受限時） |
+   | `KICAD_MCP_NO_LIVE=1` | 不連 KiCad 編輯器，固定讀檔（雲端或自動測試） |
+
+## 測試
+
+讀檔模式的自動測試不需要開 KiCad，也不連網路；找不到 kicad-cli 時會略過 DRC 與網表相關測試：
+
+```
+.venv/bin/python -m unittest discover -s tools/kicad_mcp/tests -v          # macOS／Linux
+.venv\Scripts\python.exe -m unittest discover -s tools/kicad_mcp/tests -v   # Windows
+```
 
 ## 工具
 
@@ -49,4 +72,5 @@
 
 - **kicad-python 0.9.3**：`board_rules`、`board_jobs` 模組在這個版本無法匯入（protobuf 定義衝突），本工具沒有使用這兩個模組。
 - **零件庫存與價格**：以嘉立創網站當下的資料為準，快取最多 7 天。
-- **重疊檢查**：沒有 courtyard 的封裝改用焊墊外框加 0.25 mm 估算，結果會標註 `[pad bbox]`。
+- **重疊檢查**：沒有 courtyard 的封裝改用焊墊外框加 0.25 mm 估算，結果會標註 `[pad bbox]`，可能誤報；嘉立創匯入的封裝補上 courtyard 後即準確。
+- **嘉立創零件查詢**：使用嘉立創網站零件搜尋所用之介面，該介面無公開文件，網站改版時可能失效。查詢失敗時 `sch issues` 會標明「查詢不可用」並略過封裝、庫存、型號比對，不會誤報為「查無此料」。

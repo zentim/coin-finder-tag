@@ -77,6 +77,9 @@ class Live:
 
     def board(self):
         """Live kipy Board or None (sets self.err)."""
+        if os.environ.get("KICAD_MCP_NO_LIVE"):
+            self.err = "live mode disabled (KICAD_MCP_NO_LIVE)"
+            return None
         try:
             from kipy import KiCad
             if self.kicad is None:
@@ -377,18 +380,36 @@ def sch(what: str = "parts", refs: str = "", net: str = "", query: str = "",
         return page([f"- {t[:300]}" for t in s.notes], limit, offset, "notes")
     if what == "issues":
         out = []
-        miss = [p["ref"] for p in s.parts if not p["lcsc"] and not p["dnp"]]
+        bom = [p for p in s.parts if p["in_bom"] and not p["dnp"]]
+        miss = [p["ref"] for p in bom if not p["lcsc"]]
         if miss:
-            out.append(f"no LCSC (not DNP): {', '.join(miss)}")
-        codes = sorted({p["lcsc"] for p in s.parts if p["lcsc"]})
-        info = jlc_lookup(codes)
+            out.append(f"no LCSC (in BOM, not DNP): {', '.join(miss)}")
+        # Economic PCBA assembles one side only: back-side parts must be excluded (hand-soldered).
+        try:
+            b = get_board()
+            back = [p for p in b.sorted_parts() if p.side == "B"]
+            bad = [p.ref for p in back if p.fields.get("LCSC") and not (p.no_bom and p.no_pos)]
+            hand = [p.ref for p in back if p.fields.get("LCSC") and p.no_bom and p.no_pos]
+            if bad:
+                out.append(f"back side, still in BOM/CPL: {', '.join(bad)} (economic PCBA is one side; "
+                           "move to front, or exclude from BOM and position files and hand-solder)")
+            if hand:
+                out.append(f"back side, excluded from BOM/CPL (hand-solder): {', '.join(hand)}")
+        except Exception as e:
+            out.append(f"(board check skipped: {e})")
+        codes = sorted({p["lcsc"] for p in bom if p["lcsc"]})
+        info, err = jlc_lookup(codes)
+        if err:
+            out.append(f"JLCPCB lookup unavailable for {len([c for c in codes if c not in info])} codes: {err}; "
+                       "package/stock/MPN checks skipped for those")
         mism = {}
-        for p in s.parts:
+        for p in bom:
             if not p["lcsc"]:
                 continue
             i = info.get(p["lcsc"])
             if not i:
-                out.append(f"{p['ref']} {p['lcsc']}: not found at JLCPCB")
+                if not err:
+                    out.append(f"{p['ref']} {p['lcsc']}: not found at JLCPCB")
                 continue
             fs, ls = size_code(p["footprint"]), size_code(i["pkg"])
             if fs and ls and fs != ls:
@@ -400,8 +421,9 @@ def sch(what: str = "parts", refs: str = "", net: str = "", query: str = "",
                 mism.setdefault((p["lcsc"], mpn, i["mpn"], i["pkg"]), []).append(p["ref"])
         for (code, mpn, real, pkg), rs in mism.items():
             out.append(f"{','.join(rs)} {code}: field MPN {mpn} but JLC part is {real} ({pkg}); JLC builds by LCSC code")
-        ext = [f"{c}" for c in codes if info.get(c, {}).get("lib") == "extended"]
-        out.append(f"extended parts ({len(ext)}, setup fee each): {', '.join(ext) or 'none'}")
+        known = [c for c in codes if c in info]
+        ext = [c for c in known if info[c].get("lib") == "extended"]
+        out.append(f"extended parts ({len(ext)} of {len(known)} checked, setup fee each): {', '.join(ext) or 'none'}")
         return "\n".join(out)
     return "ERR what must be parts|part|nets|net|labels|notes|issues"
 
@@ -529,26 +551,38 @@ def _jlc_search(keyword: str, size: int = 25):
 
 
 def jlc_lookup(codes):
-    """LCSC code -> part info, cached on disk for 7 days."""
+    """LCSC code -> part info, cached on disk for 7 days.
+    Returns (info, error). error is '' or a short reason when JLCPCB could not be reached;
+    codes missing from info are then 'unknown', not 'not found'.
+    KICAD_MCP_OFFLINE=1 skips the network and uses the cache only."""
     CACHE.mkdir(exist_ok=True)
     cf = CACHE / "jlc_parts.json"
     cache = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {}
     now = time.time()
     todo = [c for c in codes if c not in cache or now - cache[c].get("_t", 0) > 7 * 86400]
+    err = ""
+    if todo and os.environ.get("KICAD_MCP_OFFLINE"):
+        err = "offline mode (KICAD_MCP_OFFLINE)"
+        todo = []
 
     def one(code):
         try:
             hit = next((x for x in _jlc_search(code, 5) if x["code"] == code), None)
-            return code, hit
-        except Exception:
-            return code, None
+            return code, hit, ""
+        except Exception as e:
+            return code, None, f"{type(e).__name__}: {str(e)[:80]}"
     if todo:
+        fails = 0
         with ThreadPoolExecutor(8) as ex:
-            for code, hit in ex.map(one, todo):
+            for code, hit, e in ex.map(one, todo):
                 if hit:
                     cache[code] = {**hit, "_t": now}
+                if e:
+                    fails, err = fails + 1, e
+        if fails < len(todo):
+            err = "" if not fails else f"{fails} lookups failed ({err})"
         cf.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
-    return {c: cache[c] for c in codes if c in cache}
+    return {c: cache[c] for c in codes if c in cache}, err
 
 
 def _stock(n):
