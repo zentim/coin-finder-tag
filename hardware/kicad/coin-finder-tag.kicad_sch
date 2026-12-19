@@ -12,6 +12,18 @@
 		(comment 2 "CERN-OHL-P-2.0")
 	)
 	(lib_symbols
+(symbol "cft:LED" (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+ (property "Reference" "D" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Single-colour LED, pin 1 cathode, pin 2 anode" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+ (symbol "LED_0_1" (polyline (pts (xy -1.27 1.27) (xy 1.27 1.27) (xy 0 -1.27) (xy -1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
+  (polyline (pts (xy -1.27 -1.27) (xy 1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none))))
+ (symbol "LED_1_1" (pin passive line (at 0 -3.81 90) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 3.81 270) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))
+ (embedded_fonts no))
+(symbol "cft:TestPoint" (pin_names (offset 0.762) (hide yes)) (exclude_from_sim no) (in_bom no) (on_board yes)
+ (property "Reference" "TP" (at 0 2.54 0) (effects (font (size 1.27 1.27)))) (property "Value" "TestPoint" (at 0 4.064 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Test pad, not assembled" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+ (symbol "TestPoint_0_1" (circle (center 0 1.524) (radius 0.762) (stroke (width 0) (type default)) (fill (type none))))
+ (symbol "TestPoint_1_1" (pin passive line (at 0 -0.762 90) (length 1.524) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))))
+ (embedded_fonts no))
+
 		(symbol "Diode:BAT54C"
 			(pin_names
 				(offset 1.016)
@@ -5810,7 +5822,7 @@
 		)
 		(uuid "e75e38f3-bc29-4436-a987-3ec84e144528")
 	)
-	(text "PROGRAMMING: USB Type-C ISP only, no SWD. Hold BOOT (SW6, PB22) while"
+	(text "PROGRAMMING: USB Type-C ISP (hold BOOT SW6/PB22 while plugging USB, flash with wchisp),"
 		(exclude_from_sim no)
 		(at 179.832 32.766 0)
 		(effects
@@ -5832,7 +5844,7 @@
 		)
 		(uuid "4fef916b-d299-5fa4-9b5e-2eb42df893b4")
 	)
-	(text "POWER: CR2032 via Q1, internal DC-DC enabled by firmware (L2 10uH).\n C4 100uF buffers battery pulses. Decoupling next to pins."
+	(text "POWER: CR2032 (BT3, back side, hand-soldered) feeds Vout directly; USB only via U1 (XC6206 3.3 V), battery removed.\n Internal DC-DC enabled by firmware (L2 10uH). C4 100uF buffers battery pulses. VBAT read by internal ADC (no divider)."
 		(exclude_from_sim no)
 		(at 194.056 18.796 0)
 		(effects
@@ -5865,7 +5877,7 @@
 		)
 		(uuid "b830ab57-87ef-53bd-a2c5-f75068677a9f")
 	)
-	(text "plugging in USB, then flash with wchisp. USB 5V reaches VDD only via U1 + D3."
+	(text "or 2-wire debug on test pads SWDIO/SWCLK. NEVER connect USB with the CR2032 installed:\nU1 output drives Vout = battery + directly (no power-path switch)."
 		(exclude_from_sim no)
 		(at 179.832 35.306 0)
 		(effects
@@ -6028,20 +6040,12 @@
 		(uuid "bb91b508-8307-44ce-8f0e-67c102e87ba4")
 	)
 	(no_connect
-		(at 201.93 92.71)
-		(uuid "078d78ca-40de-4abc-a8e5-78b670be4662")
-	)
-	(no_connect
 		(at 107.95 100.33)
 		(uuid "1c2bf307-f444-41ae-86a5-963a582b49b6")
 	)
 	(no_connect
 		(at 107.95 97.79)
 		(uuid "83972e2a-2b3c-43b6-bca7-6af4940a9762")
-	)
-	(no_connect
-		(at 201.93 95.25)
-		(uuid "deb63d37-b63a-41f8-b101-f7bef6370784")
 	)
 	(no_connect
 		(at 80.01 45.72)
@@ -6113,16 +6117,6 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 125.73) (xy 262.89 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0650b96b-2e19-4545-9626-8f975a877c5c")
-	)
-	(wire
-		(pts
 			(xy 270.51 143.51) (xy 270.51 147.32)
 		)
 		(stroke
@@ -6140,16 +6134,6 @@
 			(type default)
 		)
 		(uuid "09ecc706-4e07-42b6-a581-4056dd2b5273")
-	)
-	(wire
-		(pts
-			(xy 222.25 152.654) (xy 223.52 152.654)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0da8ecc0-f7d0-408b-a4a3-cdefd9190dfd")
 	)
 	(wire
 		(pts
@@ -6230,26 +6214,6 @@
 			(type default)
 		)
 		(uuid "197701d5-7d2a-4d83-b5d0-a01fa2982032")
-	)
-	(wire
-		(pts
-			(xy 133.35 133.35) (xy 133.35 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "199f1190-93f1-495a-997a-60687673c52a")
-	)
-	(wire
-		(pts
-			(xy 261.62 127) (xy 261.62 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1a00b26b-fb1a-4af7-af99-4ffdbf754902")
 	)
 	(wire
 		(pts
@@ -6413,26 +6377,6 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 152.654) (xy 223.52 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "36a368af-5a47-4849-9bd6-91a8ef41a3f6")
-	)
-	(wire
-		(pts
-			(xy 123.19 153.67) (xy 123.19 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "375320c8-902e-46c9-8910-c31214bd10d7")
-	)
-	(wire
-		(pts
 			(xy 251.46 133.35) (xy 251.46 124.46)
 		)
 		(stroke
@@ -6440,16 +6384,6 @@
 			(type default)
 		)
 		(uuid "38c5f6ae-d8ca-4ec9-adc1-fa1679bddf3b")
-	)
-	(wire
-		(pts
-			(xy 222.25 160.02) (xy 224.79 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39cf9706-942c-4502-80dc-45312022e3f1")
 	)
 	(wire
 		(pts
@@ -6663,16 +6597,6 @@
 	)
 	(wire
 		(pts
-			(xy 197.104 152.654) (xy 197.104 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7aa8743b-2ab5-488b-bd06-cfd2412715c3")
-	)
-	(wire
-		(pts
 			(xy 100.33 90.17) (xy 107.95 90.17)
 		)
 		(stroke
@@ -6730,16 +6654,6 @@
 			(type default)
 		)
 		(uuid "83cc0e80-c72b-440b-bf64-4efc05cd2591")
-	)
-	(wire
-		(pts
-			(xy 278.13 113.03) (xy 278.13 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "857209c1-f6b7-472a-9bf0-3cdf893ceddb")
 	)
 	(wire
 		(pts
@@ -6843,16 +6757,6 @@
 	)
 	(wire
 		(pts
-			(xy 197.104 152.4) (xy 195.58 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a9a8813e-d602-4e02-a18a-43f2c428487a")
-	)
-	(wire
-		(pts
 			(xy 100.33 87.63) (xy 107.95 87.63)
 		)
 		(stroke
@@ -6870,16 +6774,6 @@
 			(type default)
 		)
 		(uuid "ae5e5b40-6b4b-4d51-a28b-54949cab77db")
-	)
-	(wire
-		(pts
-			(xy 251.46 114.3) (xy 262.89 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b197fce0-5239-41bf-b7c8-5f57baa59b65")
 	)
 	(wire
 		(pts
@@ -6983,16 +6877,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 153.67) (xy 133.35 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d63fe3a6-6591-49c3-b9a5-f96430fce84d")
-	)
-	(wire
-		(pts
 			(xy 140.97 133.35) (xy 140.97 138.43)
 		)
 		(stroke
@@ -7053,16 +6937,6 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 138.43) (xy 261.62 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "deefae40-072b-4e9c-a401-fa3460f75550")
-	)
-	(wire
-		(pts
 			(xy 140.97 153.67) (xy 140.97 148.59)
 		)
 		(stroke
@@ -7080,26 +6954,6 @@
 			(type default)
 		)
 		(uuid "e014b309-0ffc-4bbd-829b-a5bf442729fb")
-	)
-	(wire
-		(pts
-			(xy 201.93 100.33) (xy 208.28 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e05d9860-594f-429b-8284-346c72190e13")
-	)
-	(wire
-		(pts
-			(xy 238.76 152.4) (xy 233.68 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1dd92b0-0309-4fff-a55a-b69e54aacd20")
 	)
 	(wire
 		(pts
@@ -7123,16 +6977,6 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 130.81) (xy 270.51 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb56a906-cba9-4c2a-9462-979343272c88")
-	)
-	(wire
-		(pts
 			(xy 251.46 111.76) (xy 251.46 114.3)
 		)
 		(stroke
@@ -7153,16 +6997,6 @@
 	)
 	(wire
 		(pts
-			(xy 184.15 152.4) (xy 185.42 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3d13c2f-f9e3-4e91-a959-5a671a435315")
-	)
-	(wire
-		(pts
 			(xy 233.68 72.39) (xy 233.68 62.23)
 		)
 		(stroke
@@ -7173,16 +7007,6 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 133.35) (xy 123.19 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f5c53259-ab71-4422-b301-59ddfaf77258")
-	)
-	(wire
-		(pts
 			(xy 92.71 59.69) (xy 96.52 59.69)
 		)
 		(stroke
@@ -7190,26 +7014,6 @@
 			(type default)
 		)
 		(uuid "f90166f2-03cf-4f71-96b0-916a825786bf")
-	)
-	(wire
-		(pts
-			(xy 197.104 160.02) (xy 187.96 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb3a92b6-f9e8-40c1-af72-2029e28d4081")
-	)
-	(wire
-		(pts
-			(xy 270.51 119.38) (xy 270.51 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe0c02e1-4345-4c23-ac9a-ba67e8543591")
 	)
 	(label "UART_RX"
 		(at 95.25 102.87 0)
@@ -7291,16 +7095,6 @@
 		)
 		(uuid "55039c8f-c173-4c86-b46f-c784354eabe9")
 	)
-	(label "BTN_15"
-		(at 123.19 133.35 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5eb49e1d-5e5a-42ab-ae71-0c6a37788472")
-	)
 	(label "X32KO"
 		(at 50.8 172.72 0)
 		(effects
@@ -7310,16 +7104,6 @@
 			(justify left bottom)
 		)
 		(uuid "5f99dec6-0ff3-56eb-b476-f7705d77e037")
-	)
-	(label "Vout"
-		(at 187.96 160.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5ffa5653-6056-4afd-abf1-593b41050774")
 	)
 	(label "BOOT_BTN"
 		(at 214.63 97.79 0)
@@ -7341,16 +7125,6 @@
 		)
 		(uuid "6394c7d4-ecf8-4051-8394-a1c01f5601a8")
 	)
-	(label "LED_B"
-		(at 184.15 152.4 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "644bbf72-b094-4ad9-ad5a-4e4ed11e11aa")
-	)
 	(label "X32KI"
 		(at 95.25 107.95 0)
 		(effects
@@ -7360,16 +7134,6 @@
 			(justify left bottom)
 		)
 		(uuid "646b4636-ce5c-4d32-9aa4-7af2debb83f9")
-	)
-	(label "LED_G"
-		(at 238.76 152.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c7935fa-f2d0-447a-9a0b-ff409d99138f")
 	)
 	(label "BTN_11"
 		(at 140.97 133.35 0)
@@ -7441,16 +7205,6 @@
 		)
 		(uuid "91668b6d-30fe-47e5-ba60-12570887216b")
 	)
-	(label "BTN_14"
-		(at 133.35 133.35 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "91cefaaa-b6ec-4caa-a39d-37207e5d84c0")
-	)
 	(label "buzzer+"
 		(at 52.07 116.84 180)
 		(effects
@@ -7511,16 +7265,6 @@
 		)
 		(uuid "d9390d52-ea82-43a8-a693-f56283484400")
 	)
-	(label "BTN_15"
-		(at 107.95 120.65 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "df4d61e7-5cea-4c70-bc7c-79c4b65a5f4a")
-	)
 	(label "RF_ANT"
 		(at 96.52 57.15 0)
 		(effects
@@ -7560,16 +7304,6 @@
 			(justify left bottom)
 		)
 		(uuid "ed7ea32b-750f-4fb3-931e-e291536a3512")
-	)
-	(label "BTN_14"
-		(at 107.95 118.11 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ff8f15d5-4a05-41a6-ab49-2e5e382cdc74")
 	)
 	(symbol
 		(lib_id "JLCImport:CH592F_C39831287")
@@ -7986,122 +7720,6 @@
 			(project "coin-finder-tag"
 				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
 					(reference "C10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "JLCImport:0603WAF1003T5E")
-		(at 261.62 132.08 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0eb15298-f121-4276-9443-86ae91c4fb55")
-		(property "Reference" "R3"
-			(at 264.16 130.8099 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 264.16 133.3499 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "coin-finder-tag:R_0402_1005Metric"
-			(at 261.62 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C25741.html"
-			(at 261.62 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "0402WGF1003TCE 100k 1% 0402"
-			(at 261.62 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25741"
-			(at 261.62 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
-			(at 261.62 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "0603WAF1003T5E"
-			(at 261.62 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "25e8cd03-daac-4d3a-8920-a29596246596")
-		)
-		(pin "2"
-			(uuid "73f8b1f2-c14e-4bfd-8ef9-a9e83d7a2c76")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -8589,316 +8207,6 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCImport:RCA03100RJLF")
-		(at 190.5 152.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "32a4e3b0-b71e-4fc7-a8e4-9dbdc842f2f3")
-		(property "Reference" "R9"
-			(at 190.5 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100"
-			(at 190.5 148.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "coin-finder-tag:R_0402_1005Metric"
-			(at 190.5 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C25076.html"
-			(at 190.5 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "0402WGF1000TCE 100R 1% 0402"
-			(at 190.5 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25076"
-			(at 190.5 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "HKR(香港电阻)"
-			(at 190.5 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "RCA03100RJLF"
-			(at 190.5 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1d6eba0c-0077-4289-9a88-c2de47659f22")
-		)
-		(pin "2"
-			(uuid "1e131bbd-2afe-4326-bec0-d5b051ef226e")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 208.28 110.49 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "371c5c42-838f-4543-a99f-72ec30d80e87")
-		(property "Reference" "#PWR017"
-			(at 208.28 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 208.28 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 208.28 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "af5f9201-4e16-4e36-94a1-b156d180b149")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "#PWR017")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "JLCImport:XL-3528RGBW-HM")
-		(at 209.804 155.194 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "42615787-b236-4f8e-8947-62febbdc8fe2")
-		(property "Reference" "LED1"
-			(at 209.677 143.764 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "XL-3528RGBW-HM"
-			(at 209.677 146.304 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "JLCImport:XL-3528RGBW-HM"
-			(at 209.804 155.194 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2402181507_XINGLIGHT-XL-3528RGBW-HM_C2843813.pdf"
-			(at 209.804 155.194 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-20℃~+85℃ 1.9mm 120° 2.8mm 3.5mm B:460nm~475nm、G:515nm~530nm、R:620nm~630nm Common Anode G:400mcd~600mcd、B:120mcd~180mcd、R:150mcd~200mcd R:1.8V~2.2V、G:2.9V~3.2V、B:3.0V~3.3V R:2000V、G:2000V、B:2000V R:20mA、G:20mA、B:20mA R:50mW、G:70mW、B:70mW R:625nm、B:465nm、G:525nm Top-mount SMD3528-4P RGB LEDs ROHS"
-			(at 209.804 155.194 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C2843813"
-			(at 209.804 155.194 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "XINGLIGHT"
-			(at 209.804 155.194 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "XL-3528RGBW-HM"
-			(at 209.804 155.194 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e5e83ead-60e0-4335-af5a-d22b44b5e240")
-		)
-		(pin "3"
-			(uuid "4e50f5b8-2b06-4623-ae4a-32c1b4e4a375")
-		)
-		(pin "2"
-			(uuid "6e809112-5378-41bb-96a4-155eff7e64d2")
-		)
-		(pin "4"
-			(uuid "e9103b91-a225-47c9-b4aa-25485ed531bf")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "LED1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "JLCImport:RC0603FR-07330RL")
 		(at 229.87 160.02 0)
 		(unit 1)
@@ -9216,122 +8524,6 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCImport:SH-TS-1185-2P-250GF")
-		(at 123.19 143.51 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "520f24d9-bc58-4496-8434-9f67bf9637bd")
-		(property "Reference" "SW2"
-			(at 125.73 142.2399 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SH-TS-1185-2P-250GF"
-			(at 125.73 144.7799 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "JLCImport:SH-TS-1185-2P-250GF"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://item.szlcsc.com/330471.html"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-20℃~+70℃ 12V 2.5N 2.9mm 2mm 3.9mm 50,000 cycles 50mA Black No Round Button SMD(SMT) Tab SPST Surface Mount,Vertical Without Bracket SMD,4x2.9mm Tactile Switches ROHS"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C42416259"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "SHOU HAN"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "SH-TS-1185-2P-250gf"
-			(at 123.19 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "655eda4a-d7e2-4680-ae2d-7bcd4be58fde")
-		)
-		(pin "2"
-			(uuid "4a6361c3-db2e-4bf0-b000-944a6e0b0dd5")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 77.47 85.09 0)
 		(unit 1)
@@ -9404,242 +8596,6 @@
 			(project "coin-finder-tag"
 				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
 					(reference "#PWR07")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "JLCImport:AO3401A_C49396278")
-		(at 270.51 125.73 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5919f5a3-a11a-447d-8958-9910182a83b4")
-		(property "Reference" "Q1"
-			(at 273.05 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AO3401A_C49396278"
-			(at 266.7 139.954 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "JLCImport:AO3401A_C49396278"
-			(at 270.51 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.diodes.com/assets/Package-Files/SOT23.pdf"
-			(at 270.51 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-55℃~+150℃ 1 P-Channel 30V 35pF 45mΩ@10V 4A 553pF 57pF 6.5nC 900mV P-Channel ±12V SOT-23 MOSFETs ROHS"
-			(at 270.51 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C49396278"
-			(at 270.51 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "YONGYUTAI"
-			(at 270.51 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "AO3401A"
-			(at 270.51 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "a73c4833-e4e8-4852-9da4-5b19f0770f8f")
-		)
-		(pin "3"
-			(uuid "96b7081d-d32d-411e-9854-8c813e1e804c")
-		)
-		(pin "1"
-			(uuid "78f8f616-071d-473a-8109-d6ba3a2fc8f1")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "Q1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "JLCImport:SH-TS-1185-2P-250GF")
-		(at 208.28 105.41 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5b54928f-575e-414c-ad9e-0ba920f9a632")
-		(property "Reference" "SW5"
-			(at 210.82 104.1399 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SH-TS-1185-2P-250GF"
-			(at 210.82 106.6799 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "JLCImport:SH-TS-1185-2P-250GF"
-			(at 208.28 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://item.szlcsc.com/330471.html"
-			(at 208.28 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-20℃~+70℃ 12V 2.5N 2.9mm 2mm 3.9mm 50,000 cycles 50mA Black No Round Button SMD(SMT) Tab SPST Surface Mount,Vertical Without Bracket SMD,4x2.9mm Tactile Switches ROHS"
-			(at 208.28 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C42416259"
-			(at 208.28 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "SHOU HAN"
-			(at 208.28 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "SH-TS-1185-2P-250gf"
-			(at 208.28 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e1cc3216-54da-4739-95d3-6916b2649b23")
-		)
-		(pin "2"
-			(uuid "1902ee1d-5cad-47de-9ea0-21b3e7581926")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "SW5")
 					(unit 1)
 				)
 			)
@@ -9796,84 +8752,6 @@
 			(project "coin-finder-tag"
 				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
 					(reference "#PWR023")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 123.19 153.67 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "662da7b0-9622-4168-b5aa-04d459a52802")
-		(property "Reference" "#PWR021"
-			(at 123.19 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 123.19 158.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 123.19 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 123.19 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 123.19 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0a0f1287-3236-4308-b5b8-8dc01fd874c3")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -10071,119 +8949,6 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCImport:RCA03100RJLF")
-		(at 228.6 152.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6bb8c943-f132-44c9-87a4-ded9bba27e5a")
-		(property "Reference" "R8"
-			(at 228.6 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100"
-			(at 228.6 148.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "coin-finder-tag:R_0402_1005Metric"
-			(at 228.6 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C25076.html"
-			(at 228.6 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "0402WGF1000TCE 100R 1% 0402"
-			(at 228.6 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25076"
-			(at 228.6 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "HKR(香港电阻)"
-			(at 228.6 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "RCA03100RJLF"
-			(at 228.6 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "96c36321-d71d-4429-bf3f-99a67ca4fc15")
-		)
-		(pin "2"
-			(uuid "34550f13-551c-49e1-9a8b-bf915703aa6f")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "R8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "cft:C")
 		(at 231.14 123.19 0)
 		(unit 1)
@@ -10269,84 +9034,6 @@
 			(project "coin-finder-tag"
 				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
 					(reference "C6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 133.35 153.67 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "75545f27-f266-492b-b914-954d63fa517e")
-		(property "Reference" "#PWR020"
-			(at 133.35 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 133.35 158.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 133.35 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 133.35 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 133.35 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "496548cc-2ef3-4579-8892-330d9b6516f7")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -10453,7 +9140,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TYPE-C16PIN"
+		(property "Value" "TYPE-C 16P QTWT"
 			(at 271.78 77.4699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10464,7 +9151,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "JLCImport:TYPE-C16PIN"
+		(property "Footprint" "coin-finder-tag:USB_C_SHOUHAN_TYPE-C-16P-QTWT"
 			(at 264.16 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -10475,7 +9162,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_SHOU-HAN-TYPE-C16PIN_C393939.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5187472.pdf"
 			(at 264.16 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -10486,7 +9173,7 @@
 				)
 			)
 		)
-		(property "Description" "-25℃~+85℃ 1 10 thousand cycles 16P 3A 5V 7.35mm Black Female Surface Mount, Right Angle Type-C SMD USB Connectors ROHS"
+		(property "Description" "USB Type-C 16P receptacle, all-SMT shell legs (no through-hole), right angle"
 			(at 264.16 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -10497,7 +9184,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C393939"
+		(property "LCSC" "C5187472"
 			(at 264.16 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -10582,90 +9269,6 @@
 			(project "coin-finder-tag"
 				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
 					(reference "USB2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Diode:BAT54C")
-		(at 270.51 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7ac1b462-6a53-481a-842d-c36b70b0e75b")
-		(property "Reference" "D3"
-			(at 270.51 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BAT54C"
-			(at 270.51 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 272.415 111.125 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "http://www.diodes.com/_files/datasheets/ds11005.pdf"
-			(at 268.478 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "dual schottky barrier diode, common cathode"
-			(at 270.51 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c346ce9d-45fd-4f7a-ab6c-f05f571a70b2")
-		)
-		(pin "2"
-			(uuid "7dc983f0-e3cf-438d-897c-da2f6492ee6b")
-		)
-		(pin "3"
-			(uuid "dca96864-3fbd-4a20-9f01-59ad0e517d93")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -11750,84 +10353,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 261.62 138.43 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b4ffc832-4624-4f4c-bb6f-1dc01c334cc0")
-		(property "Reference" "#PWR013"
-			(at 261.62 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 261.62 143.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 261.62 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 261.62 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 261.62 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6655c651-1927-41b8-963e-772899110cf8")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "#PWR013")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 71.12 85.09 0)
 		(unit 1)
 		(body_style 1)
@@ -12796,84 +11321,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 251.46 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e485f7b5-7c6a-40e6-a2fd-9165ef8754e6")
-		(property "Reference" "#PWR010"
-			(at 251.46 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 251.46 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 251.46 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 251.46 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 251.46 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b493c9fa-a1eb-4102-937e-7bc5348df427")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "#PWR010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "JLCImport:MY-2032-08")
 		(at 270.51 138.43 270)
 		(unit 1)
@@ -13096,200 +11543,6 @@
 			(project "coin-finder-tag"
 				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
 					(reference "BUZZER1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 278.13 113.03 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ed4e95d2-d33e-4b2e-9c37-78fa5e000272")
-		(property "Reference" "#PWR022"
-			(at 278.13 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 278.13 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 278.13 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 278.13 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 278.13 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "045feef4-9844-4487-b4cc-7745b7c2af4a")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "#PWR022")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "JLCImport:SH-TS-1185-2P-250GF")
-		(at 133.35 143.51 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f23048f0-ce49-44e9-a350-598498c8c6db")
-		(property "Reference" "SW3"
-			(at 135.89 142.2399 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SH-TS-1185-2P-250GF"
-			(at 135.89 144.7799 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "JLCImport:SH-TS-1185-2P-250GF"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://item.szlcsc.com/330471.html"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-20℃~+70℃ 12V 2.5N 2.9mm 2mm 3.9mm 50,000 cycles 50mA Black No Round Button SMD(SMT) Tab SPST Surface Mount,Vertical Without Bracket SMD,4x2.9mm Tactile Switches ROHS"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C42416259"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "SHOU HAN"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "SH-TS-1185-2P-250gf"
-			(at 133.35 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "655eda4a-d7e2-4680-ae2d-7bcd4be58fde")
-		)
-		(pin "2"
-			(uuid "4a6361c3-db2e-4bf0-b000-944a6e0b0dd5")
-		)
-		(instances
-			(project "coin-finder-tag"
-				(path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e"
-					(reference "SW3")
 					(unit 1)
 				)
 			)
@@ -13725,6 +11978,43 @@
 			)
 		)
 	)
+	(label "Vout" (at 251.46 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7e2523b4-f374-4107-8523-4f7df41beb55"))
+	(label "Vout" (at 270.51 133.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5081b496-0749-4d64-9096-7a79afc8275e"))
+	(label "LED_R_K" (at 224.79 160.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bf72ef6e-9d2a-440c-95e4-9813bdf0c0d5"))
+	(label "RST" (at 201.93 100.33 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d23e1437-4576-410d-90fe-d01f1166a4bd"))
+	(label "SWDIO" (at 201.93 92.71 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ee2bf361-d881-4541-a950-4f4720866521"))
+	(label "SWCLK" (at 201.93 95.25 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bbbc8cda-1bbb-4f11-8c3c-9573ad4b9880"))
+	(symbol (lib_id "cft:LED") (at 212.09 160.02 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "79eb1fad-9d7a-44c2-9b1d-99d7fe245d6a") (property "Reference" "D1" (at 214.63 158.75 0) (effects (font (size 1.27 1.27)))) (property "Value" "Red" (at 214.63 161.29000000000002 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:LED_0603_1608Metric" (at 212.09 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 212.09 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 212.09 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C2286" (at 212.09 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "9e1b31e7-3804-4b3a-8222-2143bfd820ba")) (pin "2" (uuid "6a7df692-7b64-475a-a2c9-90467007ae1c")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "D1") (unit 1)))))
+	(label "Vout" (at 212.09 156.21 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "eceafda3-6809-4f96-af98-14ceb9631763"))
+	(label "LED_R_K" (at 212.09 163.83 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "61b4619a-d819-4f56-bd32-9602baac9865"))
+	(symbol (lib_id "cft:LED") (at 222.25 172.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "1f5330b3-8a2a-465d-ab80-f9742300cfba") (property "Reference" "D2" (at 224.79 171.45 0) (effects (font (size 1.27 1.27)))) (property "Value" "Green" (at 224.79 173.99 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:LED_0603_1608Metric" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C72043" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "20ecb79a-ea41-4220-9296-b576a596e250")) (pin "2" (uuid "12ad39bf-25a7-4cc2-b606-658013bbd6a1")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "D2") (unit 1)))))
+	(label "Vout" (at 222.25 168.91 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c8393e23-f613-4a8c-937c-cef5e3971073"))
+	(label "LED_G_K" (at 222.25 176.53 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ae698735-fdb0-4f91-9e0c-f1f5aa423d19"))
+	(symbol (lib_id "cft:R") (at 222.25 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "903a4e55-9fc9-4d85-8a7d-758e2ffcd819") (property "Reference" "R8" (at 224.79 184.14999999999998 0) (effects (font (size 1.27 1.27)))) (property "Value" "47" (at 224.79 186.69 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:R_0402_1005Metric" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C25118" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0b9b5f34-a4d0-49bb-bce9-3d9abf9c3a07")) (pin "2" (uuid "87f59494-5896-4fcc-a887-560182e6c629")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "R8") (unit 1)))))
+	(label "LED_G_K" (at 222.25 181.61 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2f7afd54-fbb6-4986-8d09-86d13105f2ca"))
+	(label "LED_G" (at 222.25 189.23 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "16ef8269-f6bd-4d17-819b-5a677adbf3b7"))
+	(symbol (lib_id "cft:LED") (at 232.41 172.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f3e6b626-8691-426d-9f26-3e39ef06607c") (property "Reference" "D3" (at 234.95 171.45 0) (effects (font (size 1.27 1.27)))) (property "Value" "Blue" (at 234.95 173.99 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:LED_0603_1608Metric" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C72041" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3c1e1cee-4390-40b4-b4f5-283c61bc5d39")) (pin "2" (uuid "9da79b8f-d554-4145-b603-38d774ab3df8")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "D3") (unit 1)))))
+	(label "Vout" (at 232.41 168.91 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b7e42008-0ae8-47ac-a02d-b1264f998f6f"))
+	(label "LED_B_K" (at 232.41 176.53 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5f092c18-e074-42c2-9503-7be60b014e1d"))
+	(symbol (lib_id "cft:R") (at 232.41 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8328ddc7-2cf9-4ba3-b28d-d10b67e12145") (property "Reference" "R9" (at 234.95 184.14999999999998 0) (effects (font (size 1.27 1.27)))) (property "Value" "47" (at 234.95 186.69 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:R_0402_1005Metric" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C25118" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d927c1aa-4371-44e1-b103-655f09f2f414")) (pin "2" (uuid "59c06812-1ffa-4273-88ff-aabcc26ec653")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "R9") (unit 1)))))
+	(label "LED_B_K" (at 232.41 181.61 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8ff49830-cd9d-4691-8c4a-0fabf2104e1d"))
+	(label "LED_B" (at 232.41 189.23 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "82bfd7d3-0064-4f71-b7b9-b51260f107b0"))
+	(symbol (lib_id "cft:TestPoint") (at 243.84 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "aca02754-ab80-4e7b-b7c3-00664cbb8702") (property "Reference" "TP1" (at 246.38 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "Vout" (at 246.38 74.92999999999999 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:TestPoint_Pad_D1.0mm" (at 243.84 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 243.84 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 243.84 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "1ae08017-69b9-4f95-96c2-ca9941d1a48a")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "TP1") (unit 1)))))
+	(label "Vout" (at 243.84 74.422 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "18d6f4c9-4ecf-412b-8ab3-2132a0dcb1d8"))
+	(symbol (lib_id "cft:TestPoint") (at 254.0 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "03ffbfdf-962d-48e2-8893-279111af6b1e") (property "Reference" "TP2" (at 256.54 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 256.54 74.92999999999999 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:TestPoint_Pad_D1.0mm" (at 254.0 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 254.0 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 254.0 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "00cc8bcf-c969-407b-9aeb-83a42d594c66")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "TP2") (unit 1)))))
+	(symbol (lib_id "power:GND") (at 254.0 74.422 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "75a4f2f2-23f1-48ad-868f-7b637703b80f") (property "Reference" "#PWR030" (at 254.0 80.77199999999999 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 254.0 78.232 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 254.0 74.422 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 254.0 74.422 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 254.0 74.422 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "be10c6d1-36e2-40e7-9ed9-536f621ed26c")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "#PWR030") (unit 1)))))
+	(symbol (lib_id "cft:TestPoint") (at 264.16 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "7632b807-0b18-42c7-9c5e-ad5606cc70e2") (property "Reference" "TP3" (at 266.70000000000005 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "RST" (at 266.70000000000005 74.92999999999999 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:TestPoint_Pad_D1.0mm" (at 264.16 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 264.16 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 264.16 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "63e5c779-583c-47f1-8524-7c3e5433ef03")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "TP3") (unit 1)))))
+	(label "RST" (at 264.16 74.422 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "777f18a0-befb-460e-8ec4-95f6a4bc8191"))
+	(symbol (lib_id "cft:TestPoint") (at 274.32 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "2f639617-a9a1-468f-8a17-35ee3c498539") (property "Reference" "TP4" (at 276.86 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "UART_TX" (at 276.86 74.92999999999999 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:TestPoint_Pad_D1.0mm" (at 274.32 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 274.32 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 274.32 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "4e7f5868-8bd3-4de5-a43a-0b2b678cb74f")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "TP4") (unit 1)))))
+	(label "UART_TX" (at 274.32 74.422 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5daa9bd7-000e-4f1d-8c65-2f9452fa0aa1"))
+	(symbol (lib_id "cft:TestPoint") (at 243.84 91.44 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "cc03f4bf-e65a-4feb-8a5d-beece2d1ec49") (property "Reference" "TP5" (at 246.38 90.17 0) (effects (font (size 1.27 1.27)))) (property "Value" "UART_RX" (at 246.38 92.71 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:TestPoint_Pad_D1.0mm" (at 243.84 91.44 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 243.84 91.44 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 243.84 91.44 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0de7fb4b-59de-4795-a9c0-2c39984196cb")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "TP5") (unit 1)))))
+	(label "UART_RX" (at 243.84 92.202 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1d1f5133-ed99-44d7-86ec-c640efd006f9"))
+	(symbol (lib_id "cft:TestPoint") (at 254.0 91.44 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "fe93321c-c480-41e0-9c67-6e485653925f") (property "Reference" "TP6" (at 256.54 90.17 0) (effects (font (size 1.27 1.27)))) (property "Value" "SWDIO" (at 256.54 92.71 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:TestPoint_Pad_D1.0mm" (at 254.0 91.44 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 254.0 91.44 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 254.0 91.44 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "eca2e281-33bb-4681-a8b5-d317b98faba4")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "TP6") (unit 1)))))
+	(label "SWDIO" (at 254.0 92.202 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bd1fa6ff-38be-4f6b-a9fb-e7eb02acb740"))
+	(symbol (lib_id "cft:TestPoint") (at 264.16 91.44 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "f2142797-be46-4c96-8087-e27b2b9c997b") (property "Reference" "TP7" (at 266.70000000000005 90.17 0) (effects (font (size 1.27 1.27)))) (property "Value" "SWCLK" (at 266.70000000000005 92.71 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:TestPoint_Pad_D1.0mm" (at 264.16 91.44 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 264.16 91.44 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 264.16 91.44 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3f1a80ac-f8e6-44c7-ac57-e616562a3ddf")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "TP7") (unit 1)))))
+	(label "SWCLK" (at 264.16 92.202 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c4864f36-7233-4d26-b25f-f3acd64070e4"))
+	(no_connect (at 107.95 118.11) (uuid "17d9b051-fcde-4c1b-b55f-d32414baa3d3"))
+	(no_connect (at 107.95 120.65) (uuid "0024b101-b40f-4a19-ab1a-e96f741887d1"))
 	(sheet_instances
 		(path "/"
 			(page "1")
