@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天線區佈局建議</title>
+<meta name="claude:search" content="Layout guide for the 2.4 GHz chip antenna area of a 26 mm round coin-cell BLE tag PCB. Shows the current board drawn from the KiCad file with problems marked, a to-scale detail of the recommended keep-out pocket, grounded coplanar feed line, matching network and via fence, plus a check of the design rules against the board maker's process limits. Dark solder-mask style engineering drawing with copper and yellow keep-out hatching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1b14;--band:#12251b;--ink:#e6efe8;--mute:#9fb3a6;--cu:#d8914f;--cu2:#f0b27a;--bk:#6cb6e0;--ko:#f2cf4a;--bad:#ff5c7a;--ok:#7fd69b;--sub:#1d3a2a;--line:#2a4a38}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Sans TC","Hanken Grotesk",sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;margin-top:0}
+h3{font-size:18px;font-weight:500}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--bk)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 24px}
+.lede{font-size:18px;color:var(--ink);max-width:72ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:24px 0 8px}
+.fig{background:var(--band);border-radius:6px;padding:14px 16px}
+.fig b{display:block;font-size:28px;font-weight:600;color:var(--cu2);line-height:1.1}
+.fig span{color:var(--mute);font-size:14px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+svg{display:block;width:100%;height:auto}
+.panel{background:#081009;border-radius:8px;padding:8px}
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.tog label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--band);cursor:pointer;font-size:15px}
+.tog input{width:18px;height:18px;accent-color:var(--cu)}
+.tog label:focus-within{outline:2px solid var(--ko)}
+ol.issues{padding-left:0;list-style:none;margin:0;counter-reset:n}
+ol.issues li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+ol.issues li::before{counter-increment:n;content:counter(n);width:26px;height:26px;border-radius:50%;background:var(--bad);color:#1a0509;font-weight:700;display:grid;place-items:center;font-size:14px}
+ol.issues b{color:var(--ink)}
+ol.issues span{color:var(--mute);display:block;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td:first-child{white-space:nowrap}
+td.n{white-space:nowrap}
+.tag{display:inline-block;white-space:nowrap;padding:1px 9px;border-radius:10px;font-size:13px;font-weight:600}
+.t-ok{background:#1e4a2e;color:var(--ok)}.t-fix{background:#4a1e28;color:#ffb3c1}.t-tip{background:#4a3f1e;color:var(--ko)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.step{background:var(--band);border-radius:6px;padding:16px}
+.step h3{color:var(--cu2)}
+.step p{font-size:15px;margin:0 0 .5em}
+.bars{display:grid;gap:6px;margin:8px 0 0}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:3px;background:var(--bad)}
+.bar i.w{background:var(--ko)}
+.note{color:var(--mute);font-size:14px}
+.src li{margin:4px 0}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap">
+<h1>天線區佈局建議</h1>
+<p class="lede">目前天線位置大致正確（板邊、靠近晶片），但有四個問題必須先改：天線饋入端朝向錯誤，焊墊壓到板邊；電池離天線只有約 2 mm；匹配元件 R2、C15 放在 15 mm 外；USB 座和電池在背面重疊。下面兩張圖分別是現況和建議做法，尺寸都依比例繪製。</p>
+<div class="figs">
+<div class="fig"><b>0.60 / 0.20 mm</b><span>50 Ω 帶地共面波導：線寬 / 地縫（1.0 mm FR-4，εr 4.5）</span></div>
+<div class="fig"><b>0.3 / 0.6 mm</b><span>地孔：鑽孔 / 焊環外徑，饋線兩側間距 1.0 mm</span></div>
+<div class="fig"><b>7.2 × 4.0 mm</b><span>淨空區：沿天線長度 × 天線內側到地，雙層</span></div>
+<div class="fig"><b>12 個錯誤</b><span>目前 DRC：板邊間隙 7、孔間隙 5，另有 82 條未佈線</span></div>
+</div>
+</header>
+
+<section>
+<div class="wrap two">
+<figure>
+<div class="panel"><svg id="ov" viewBox="116.5 127.7 28.5 28.5" role="img" aria-label="目前 PCB 俯視圖，標出天線、電池、匹配元件與 USB 座的問題位置，並疊上建議淨空區與電池位置"></svg></div>
+<div class="tog" id="tog">
+<label><input type="checkbox" id="lf" checked>正面焊墊</label>
+<label><input type="checkbox" id="lb" checked>背面焊墊與電池</label>
+<label><input type="checkbox" id="li" checked>目前問題</label>
+<label><input type="checkbox" id="lr">建議</label>
+</div>
+<figcaption>圖 1　由 coin-finder-tag.kicad_pcb 直接繪製（俯視）。橘色為正面焊墊，藍色外框為背面焊墊，藍色虛線圓為 CR2032 電池。勾選「建議」可看淨空區（黃）、饋線路徑與電池建議位置（粉紅虛線）。</figcaption>
+</figure>
+<div>
+<h2>目前 PCB 解析</h2>
+<p class="note">圓板直徑 26 mm、厚 1.0 mm、雙層；37 個封裝、125 個焊盤；尚未佈線、未鋪銅、無過孔。KiCad 10.0.8 命令列 DRC 結果如下。</p>
+<ol class="issues">
+<li><div><b>天線饋入端朝外、焊墊壓到板邊</b><span>AE1 第 1 腳（饋入）在左下端，離晶片較遠；第 2 腳距板邊 0 mm。封裝焊墊 1.2 × 1.8 mm、內距 1.7 mm，與新版規格書 0.8 × 1.6 mm、內距 2.6 mm 不同。</span></div></li>
+<li><div><b>電池距天線約 2.0 mm</b><span>Johanson 要求天線長邊距地 &gt; 4 mm；Ø20 mm 電池等同一片接地金屬。</span></div></li>
+<li><div><b>匹配元件 R2、C15 離天線 15 mm</b><span>位於 (135, 145)，只有 C14 在天線旁。三顆匹配元件應集中在天線饋入端。</span></div></li>
+<li><div><b>USB 座在電池正下方</b><span>USB2 與 BT3 都在背面，USB 焊墊距電池中心只有 7–9 mm（電池半徑 10 mm）。JLC 匯入的封裝沒有 courtyard，所以 DRC 抓不到這個重疊。</span></div></li>
+<li><div><b>銅到板邊不足</b><span>SW5、BT3 接點、X1、SW3、SW6 距板邊 0–0.28 mm，規則 0.3 mm、嘉立創下限 0.2 mm。</span></div></li>
+<li><div><b>SW4 焊墊貼近 USB 定位孔</b><span>距 USB 非金屬化孔 0.11 mm（嘉立創要求 NPTH 到銅 ≥ 0.2 mm）。另外 USB 自身焊墊到定位孔 0.17–0.21 mm，屬封裝內部，可在封裝加規則例外。</span></div></li>
+</ol>
+<h3 style="margin-top:20px">DRC 統計</h3>
+<div class="bars" id="drc"></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<figure style="margin-bottom:28px">
+<div class="panel scroll"><svg id="dt" viewBox="-6.6 -2.6 15.4 10.4" style="min-width:480px;max-width:980px;margin:auto" role="img" aria-label="天線區建議佈局細節：雙層淨空區、天線焊墊、T 型匹配網路、50 歐姆共面波導和兩側地孔"></svg></div>
+<figcaption>圖 2　建議天線區（正面俯視，依比例，1 格 = 1 mm）。座標以天線為準旋轉成水平，上方為板邊。黃色斜線為雙層淨空區，橘色為 GND 鋪銅，圓點為地孔。</figcaption>
+</figure>
+<div>
+<h2>天線擺放與鋪銅</h2>
+<table class="stack">
+<thead><tr><th>項目</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>封裝</td><td>改為規格書焊墊：0.8 × 1.6 mm，中心距 3.4 mm（內距 2.6、外距 4.2）。</td></tr>
+<tr><td>位置</td><td>中心 (124.38, 132.09)，旋轉 −147.3°，第 1 腳（饋入）朝右上指向 U2。長軸與板邊切線平行，外側焊墊角離板邊 0.3 mm。</td></tr>
+<tr><td>淨空區</td><td>天線兩端外：遠端 2.0 mm、饋入端 1.0 mm；天線內側長邊到地 4.0 mm。F.Cu 與 B.Cu 都畫 Rule Area，禁止鋪銅、走線、過孔、零件。</td></tr>
+<tr><td>鋪銅</td><td>淨空區以外正反面都鋪 GND，焊墊連接用實心（不用花焊盤）。背面 GND 保持完整，饋線正下方不得有走線切斷。</td></tr>
+<tr><td>饋線</td><td>U2 第 21 腳 → 50 Ω GCPW（0.60 / 0.20 mm）→ T 型匹配 → 天線。全長約 8 mm，只用 45° 轉角。接近 QFN 腳時用約 0.5 mm 長漸縮到 0.25 mm。</td></tr>
+<tr><td>匹配</td><td>T 型：Z1 串聯、Z2 並聯到地、Z3 串聯，0402 緊貼淨空區邊緣。初版 Z1、Z3 放 0 Ω，Z2 不焊；Johanson 評估板值 1.0 pF / 2.7 nH / 3.9 nH 僅作起點。若保留 π 型，同樣三顆集中於此處。</td></tr>
+<tr><td>電池</td><td>26 mm 板：電池座轉成兩接點連線與天線平行，中心往右下移約 2 mm（約 (131.8, 143.6)），間距約 2.9 mm，仍不足 4 mm。板徑加大到 27 mm 並移 3 mm 可達約 4.4 mm。</td></tr>
+<tr><td>附近零件</td><td>C13（VINTA 去耦）在饋線旁，須留在地縫外；X1 晶振與饋線至少隔一排地孔。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>地孔怎麼打</h2>
+<div class="steps">
+<div class="step"><h3>孔徑</h3><p>鑽孔 0.3 mm、焊環外徑 0.6 mm（焊環 0.15 mm）。這是嘉立創雙層板不加價的尺寸；0.2–0.25 mm 鑽孔或外徑 &lt; 0.45 mm 會加價。</p><p>蓋油（tented），兩面都蓋綠漆。</p></div>
+<div class="step"><h3>饋線兩側</h3><p>沿 GCPW 兩側各一排，間距 1.0 mm。孔中心距地縫邊 0.5 mm（焊環邊再留 0.2 mm）。</p><p>理論上限為 λg/20 ≈ 3.6 mm；這塊板空間小，取 1.0 mm 最穩。</p></div>
+<div class="step"><h3>淨空區邊緣</h3><p>沿淨空區周邊的地銅打一排，間距 1.0–1.5 mm，孔中心距淨空區邊 0.5 mm。規格書特別強調這排可提高天線效率。</p></div>
+<div class="step"><h3>匹配元件</h3><p>並聯元件 Z2 的接地端旁放 2 顆地孔，路徑最短。不要讓接地電流繞遠路。</p></div>
+<div class="step"><h3>晶片接地墊</h3><p>U2 底部 2.6 × 2.6 mm 接地墊打 4–5 顆 0.3 mm 孔。雙層板不做樹脂塞孔，背面蓋油可減少吃錫；鋼網開窗分成 4 塊。</p></div>
+<div class="step"><h3>其他區域</h3><p>正反 GND 之間每 2–3 mm 打一顆縫合孔，射頻與晶振附近較密，其餘區域可放寬到 5 mm。孔的銅距板邊 ≥ 0.3 mm。淨空區內一律不打孔。</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap two">
+<div>
+<h2>板層與饋線參數</h2>
+<table class="stack">
+<thead><tr><th>參數</th><th>數值</th><th>說明</th></tr></thead>
+<tbody>
+<tr><td>板厚</td><td class="n">1.0 mm</td><td>嘉立創 FR-4 可選</td></tr>
+<tr><td>銅厚</td><td class="n">1 oz</td><td>35 µm</td></tr>
+<tr><td>εr</td><td class="n">4.5</td><td>4.3–4.6 時線寬 0.60–0.65 mm</td></tr>
+<tr><td>GCPW 線寬 / 地縫</td><td class="n">0.60 / 0.20</td><td>計算值 50.0 Ω，εeff ≈ 2.8</td></tr>
+<tr><td>替代組合</td><td class="n">0.40 / 0.15</td><td>空間更緊時使用，仍高於製程下限 0.10</td></tr>
+<tr><td>波長 λg</td><td class="n">72 mm</td><td>2.45 GHz</td></tr>
+</tbody>
+</table>
+<p class="note" style="margin-top:10px">線寬以 Wadell 帶地共面波導公式計算，未計入綠漆（通常使阻抗降 1–2 Ω）。下單前以嘉立創阻抗計算器（雙層、1.0 mm、共面帶地）再確認一次。</p>
+</div>
+<div>
+<h2>DRC 規則對照嘉立創</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>規則</th><th>目前</th><th>嘉立創</th><th>判定</th></tr></thead>
+<tbody id="rules"></tbody>
+</table>
+</div>
+<p class="note" style="margin-top:10px">嘉立創數值取自其官方 PCB 能力頁（標準 1–2 層 FR-4）。「建議」欄是在下限上加安全餘裕的值。</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>建議修改順序</h2>
+<div class="steps">
+<div class="step"><h3>1　機構</h3><p>先解決 USB 與電池重疊、電池位置與板徑。這兩項會決定天線能分到多少淨空。</p></div>
+<div class="step"><h3>2　天線封裝與方向</h3><p>換封裝焊墊、旋轉 AE1 讓饋入端朝 U2，畫雙層 Rule Area。</p></div>
+<div class="step"><h3>3　匹配與饋線</h3><p>R2、C15、C14 移到饋入端（或改 T 型），畫 GCPW 與兩側地孔。</p></div>
+<div class="step"><h3>4　規則與 DRC</h3><p>更新規則數值，補 JLC 封裝的 courtyard，修板邊間隙，再跑一次 DRC。</p></div>
+</div>
+<h3 style="margin-top:28px">參考資料</h3>
+<ul class="src note">
+<li><a href="https://www.johansontechnology.com/docs/3827/Antenna-2450AT18A0100001E-Rev4.0.pdf">Johanson 2450AT18A0100001E 規格書 Rev 4.0</a>（評估板淨空區、匹配網路）</li>
+<li><a href="https://johansontechnology.com/docs/2/jti-antenna-mounting.pdf">Johanson Chip Antenna Layout Considerations</a>（淨空距離、接地過孔）</li>
+<li><a href="https://jlcpcb.com/capabilities/pcb-capabilities">嘉立創 PCB 製程能力</a></li>
+<li>本專案 docs/antenna-layout.md、docs/rf-link-budget.md</li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const D=[["D3","F",125.55,141.15,[[126.49,142.1,1.475,0.6,180,0,0],[126.49,140.2,1.475,0.6,180,0,0],[124.61,141.15,1.475,0.6,180,0,0]]],["AE1","F",124.53,132.32,[[123.5,133.35,1.2,1.8,45,0,2],[125.55,131.3,1.2,1.8,45,0,0]]],["R8","F",136.79,141.75,[[137.3,141.75,0.54,0.64,180,0,0],[136.28,141.75,0.54,0.64,180,0,0]]],["SW6","F",138.15,135,[[136.12,135.0,1.53,1.36,0,0,0],[140.19,135.0,1.53,1.36,0,0,1]]],["C4","F",131.22,143.8,[[129.75,143.8,1.15,1.8,0,0,0],[132.7,143.8,1.15,1.8,0,0,1]]],["LED1","F",139.05,145.8,[[139.8,144.25,0.8,1.3,0,0,0],[139.8,147.35,0.8,1.3,0,0,0],[138.3,144.25,0.8,1.3,0,0,0],[138.3,147.35,0.8,1.3,0,0,0]]],["SW3","F",120.8,140.6,[[118.77,140.6,1.53,1.36,0,0,0],[122.83,140.6,1.53,1.36,0,0,1]]],["C16","F",135.05,142.7,[[134.57,142.7,0.56,0.62,0,0,0],[135.53,142.7,0.56,0.62,0,0,1]]],["L2","F",135.12,140.5,[[135.12,141.2,0.8,0.864,270,0,0],[135.12,139.8,0.8,0.864,270,0,0]]],["BUZZER1","F",131.35,149.65,[[135.35,149.65,3.8,1.6,270,0,0],[127.35,149.65,3.8,1.6,270,0,0]]],["C13","F",131.2,132.6,[[131.2,132.12,0.56,0.62,270,0,1],[131.2,133.08,0.56,0.62,270,0,0]]],["R1","F",127.1,135.8,[[126.74,136.16,0.54,0.64,45,0,0],[127.46,135.44,0.54,0.64,45,0,0]]],["C15","F",135.03,144.1,[[134.55,144.1,0.56,0.62,0,0,1],[135.51,144.1,0.56,0.62,0,0,2]]],["C11","F",131.67,140.33,[[131.68,139.85,0.56,0.62,270,0,0],[131.68,140.81,0.56,0.62,270,0,1]]],["C12","F",133.11,139.85,[[132.63,139.85,0.56,0.62,0,0,0],[133.59,139.85,0.56,0.62,0,0,1]]],["R4","F",140,141.45,[[140.0,140.94,0.54,0.64,270,0,0],[140.0,141.96,0.54,0.64,270,0,0]]],["C10","F",130.72,140.32,[[130.72,140.8,0.56,0.62,90,0,1],[130.72,139.84,0.56,0.62,90,0,0]]],["X1","F",134.2,131.6,[[133.1,132.45,1.4,1.2,0,0,0],[135.3,132.45,1.4,1.2,0,0,1],[135.3,130.75,1.4,1.2,0,0,0],[133.1,130.75,1.4,1.2,0,0,1]]],["Y2","F",128.97,140.4,[[128.97,141.65,1,1.8,270,0,0],[128.97,139.15,1,1.8,270,0,0]]],["R7","F",137.42,150.9,[[137.43,151.41,0.54,0.64,90,0,1],[137.43,150.39,0.54,0.64,90,0,0]]],["C9","F",133.12,141.75,[[132.65,141.75,0.56,0.62,0,0,0],[133.6,141.75,0.56,0.62,0,0,1]]],["R9","F",138.95,141.45,[[138.95,140.94,0.54,0.64,270,0,0],[138.95,141.96,0.54,0.64,270,0,0]]],["C14","F",125.7,134.55,[[126.04,134.21,0.56,0.62,225,0,1],[125.36,134.89,0.56,0.62,225,0,2]]],["R2","F",135.1,145.35,[[134.59,145.35,0.54,0.64,0,0,2],[135.61,145.35,0.54,0.64,0,0,2]]],["SW4","F",121.85,144.3,[[119.81,144.3,1.53,1.36,0,0,0],[123.89,144.3,1.53,1.36,0,0,1]]],["R6","F",124.92,152.3,[[124.42,152.3,0.54,0.64,0,0,1],[125.44,152.3,0.54,0.64,0,0,0]]],["U2","F",132.25,136.45,[[131.05,138.45,0.2,0.8,0,0,0],[131.45,138.45,0.2,0.8,0,0,0],[131.85,138.45,0.2,0.8,0,0,0],[132.25,138.45,0.2,0.8,0,0,0],[132.65,138.45,0.2,0.8,0,0,0],[133.05,138.45,0.2,0.8,0,0,0],[133.45,138.45,0.2,0.8,0,0,0],[134.25,137.65,0.2,0.8,270,0,0],[134.25,137.25,0.2,0.8,270,0,0],[134.25,136.85,0.2,0.8,270,0,0],[134.25,136.45,0.2,0.8,270,0,0],[134.25,136.05,0.2,0.8,270,0,0],[134.25,135.65,0.2,0.8,270,0,0],[134.25,135.25,0.2,0.8,270,0,0],[133.45,134.45,0.2,0.8,0,0,0],[133.05,134.45,0.2,0.8,0,0,0],[132.65,134.45,0.2,0.8,0,0,0],[132.25,134.45,0.2,0.8,0,0,0],[131.85,134.45,0.2,0.8,0,0,0],[131.45,134.45,0.2,0.8,0,0,0],[131.05,134.45,0.2,0.8,0,0,2],[130.25,135.25,0.2,0.8,270,0,0],[130.25,135.65,0.2,0.8,270,0,0],[130.25,136.05,0.2,0.8,270,0,0],[130.25,136.45,0.2,0.8,270,0,0],[130.25,136.85,0.2,0.8,270,0,0],[130.25,137.25,0.2,0.8,270,0,0],[130.25,137.65,0.2,0.8,270,0,0],[132.25,136.45,2.6,2.6,270,0,1]]],["SW5","F",123.25,149.4,[[121.22,149.4,1.53,1.36,0,0,0],[125.28,149.4,1.53,1.36,0,0,1]]],["C5","F",133.12,140.8,[[132.65,140.8,0.56,0.62,0,0,0],[133.6,140.8,0.56,0.62,0,0,1]]],["SW2","F",139.45,138.6,[[137.41,138.6,1.53,1.36,0,0,0],[141.49,138.6,1.53,1.36,0,0,1]]],["USB2","B",123.74,142.3,[[125.03,145.19,0.65,0.65,90,1,0],[125.03,139.41,0.65,0.65,90,1,0],[125.53,146.62,1,2.1,90,0,1],[125.53,137.98,1,2.1,90,0,1],[121.38,146.62,1,1.8,90,0,1],[121.38,137.98,1,1.8,90,0,1],[126.11,145.5,0.6,1.15,90,0,1],[126.11,144.7,0.6,1.15,90,0,0],[126.11,143.55,0.3,1.15,90,0,0],[126.11,142.55,0.3,1.15,90,0,0],[126.11,142.05,0.3,1.15,90,0,0],[126.11,141.05,0.3,1.15,90,0,0],[126.11,139.1,0.6,1.15,90,0,1],[126.11,139.9,0.6,1.15,90,0,0],[126.11,140.55,0.3,1.15,90,0,0],[126.11,141.55,0.3,1.15,90,0,0],[126.11,143.05,0.3,1.15,90,0,0],[126.11,144.05,0.3,1.15,90,0,0]]],["Q1","B",123.45,149.18,[[123.41,150.56,1,0.65,225,0,0],[122.07,149.22,1,0.65,225,0,0],[124.15,148.47,1,0.65,225,0,0]]],["C6","B",120.5,147.8,[[120.98,147.8,0.56,0.62,180,0,0],[120.02,147.8,0.56,0.62,180,0,1]]],["C7","B",125.5,152.55,[[125.98,152.55,0.56,0.62,180,0,0],[125.02,152.55,0.56,0.62,180,0,1]]],["R3","B",128.3,153.35,[[127.79,153.35,0.54,0.64,0,0,0],[128.81,153.35,0.54,0.64,0,0,1]]],["U1","B",123.05,135.2,[[121.5,135.0,1.07,0.6,135,0,1],[122.85,133.66,1.07,0.6,135,0,0],[123.92,136.07,1.07,0.6,135,0,0]]],["BT3","B",133.15,141.8,[[133.15,130.93,1.75,5.6,270,0,0],[133.15,152.68,1.75,5.6,270,0,0],[133.15,141.8,10,10,270,0,1]]]];
+const NS='http://www.w3.org/2000/svg';
+const C=[130.7249,141.95],R=13,u=[-0.541,-0.841],t=[0.841,-0.541];
+const A=[C[0]+11.72*u[0],C[1]+11.72*u[1]];
+const L=(s,y)=>[A[0]+s*t[0]-y*u[0],A[1]+s*t[1]-y*u[1]];
+const pts=a=>a.map(p=>p.map(v=>v.toFixed(3)).join(',')).join(' ');
+const rect=(x,y,w,h,a,cls)=>`<rect x="${(x-w/2).toFixed(3)}" y="${(y-h/2).toFixed(3)}" width="${w}" height="${h}" transform="rotate(${-a} ${x} ${y})" class="${cls}"/>`;
+
+/* ---------- figure 1: overview ---------- */
+const ov=document.getElementById('ov');
+let f='',b='',lab='';
+for(const [ref,side,x,y,pads] of D){
+  for(const [px,py,w,h,a,round,net] of pads){
+    const g=round?`<circle cx="${px}" cy="${py}" r="${w/2}" class="${side==='F'?'pf':'pb'}"/>`:rect(px,py,w,h,a,side==='F'?(net===2?'pr':'pf'):'pb');
+    if(side==='F')f+=g;else b+=g;
+  }
+  lab+=`<text x="${x}" y="${y+0.25}" class="rl ${side==='B'?'rb':''}">${ref}</text>`;
+}
+const iss=[[125.55,131.3,1],[126.6,134.1,2],[135.1,144.7,3],[126.6,142.3,4],[121.2,150.5,5],[133.15,129.7,5],[136.4,130.3,5],[118.2,139.4,5],[124.4,144.0,6]];
+const route=[L(2.1,0),L(3.7,0),L(4.6,0.9),L(4.6,5.0),L(4.33,5.6)];
+const pocket=[L(-4.1,-3),L(5.6,-3),L(5.6,0.4),L(3.1,0.4),L(3.1,4.8),L(-4.1,4.8)];
+const ant=[L(-2.1,-0.8),L(2.1,-0.8),L(2.1,0.8),L(-2.1,0.8)];
+const bN=[C[0]-2.0*u[0],C[1]-2.0*u[1]];
+ov.innerHTML=`<defs><clipPath id="bc"><circle cx="${C[0]}" cy="${C[1]}" r="${R}"/></clipPath>
+<pattern id="hz" width="0.5" height="0.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="0.5" stroke="#f2cf4a" stroke-width="0.12"/></pattern></defs>
+<style>.pf{fill:#d8914f}.pr{fill:#ff8fa3}.pb{fill:none;stroke:#6cb6e0;stroke-width:.08}.rl{font:0.62px "Hanken Grotesk",sans-serif;fill:#e6efe8;text-anchor:middle;opacity:.85}.rb{fill:#9fd0ee}.ib circle{fill:#ff5c7a}.ib text{font:700 0.8px sans-serif;fill:#1a0509;text-anchor:middle}</style>
+<circle cx="${C[0]}" cy="${C[1]}" r="${R}" fill="#1d3a2a" stroke="#e6efe8" stroke-width=".1"/>
+<g id="gB"><circle cx="133.15" cy="141.8" r="10" fill="none" stroke="#6cb6e0" stroke-width=".1" stroke-dasharray=".5 .3"/>${b}</g>
+<g id="gF">${f}</g>
+<g id="gL">${lab}</g>
+<g id="gR" clip-path="url(#bc)" style="display:none">
+<polygon points="${pts(pocket)}" fill="url(#hz)" stroke="#f2cf4a" stroke-width=".1"/>
+<polygon points="${pts(ant)}" fill="none" stroke="#fff" stroke-width=".12"/>
+<polyline points="${pts(route)}" fill="none" stroke="#f0b27a" stroke-width=".6" stroke-linejoin="round"/>
+<circle cx="${bN[0]}" cy="${bN[1]}" r="10" fill="none" stroke="#ff5c7a" stroke-width=".14" stroke-dasharray=".6 .3"/>
+<text x="${bN[0]}" y="${bN[1]+7.5}" class="rl" style="fill:#ff8fa3">電池建議位置</text>
+<text x="${L(-1,2.9)[0]}" y="${L(-1,2.9)[1]}" class="rl" style="fill:#f2cf4a">淨空區</text></g>
+<g id="gI" class="ib">${iss.map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r=".55"/><text x="${x}" y="${y+0.29}">${n}</text>`).join('')}</g>`;
+const tg={lf:'gF',lb:'gB',li:'gI',lr:'gR'};
+for(const k in tg){const e=document.getElementById(k);const s=()=>{document.getElementById(tg[k]).style.display=e.checked?'':'none'};e.addEventListener('change',s);s();}
+
+/* ---------- figure 2: detail (local mm) ---------- */
+const dt=document.getElementById('dt');
+const edgeY=s=>-(Math.sqrt(R*R-s*s)-11.72);
+let ep=[];for(let s=-6.6;s<=8.81;s+=0.2)ep.push([s,edgeY(s)]);
+const boardPath=`M${ep.map(p=>p.map(v=>v.toFixed(3)).join(',')).join(' L')} L8.8,7.8 L-6.6,7.8 Z`;
+const pk=[[-4.1,-3],[5.6,-3],[5.6,0.4],[3.1,0.4],[3.1,4.8],[-4.1,4.8]];
+const tr=[[2.1,0],[3.7,0],[4.6,0.9],[4.6,5.0],[4.33,5.6]];
+const comp=[[4.6,1.6,0,'Z3 串聯'],[5.4,2.5,90,'Z2 並聯'],[4.6,3.4,0,'Z1 串聯']];
+const p0402=(x,y,a)=>{const o=[[0,-0.48],[0,0.48]];return o.map(([dx,dy])=>{const r=a*Math.PI/180;const X=x+dx*Math.cos(r)-dy*Math.sin(r),Y=y+dx*Math.sin(r)+dy*Math.cos(r);return [X,Y,a?0.62:0.56,a?0.56:0.62]})};
+let cut='',pads='',vias=[];
+for(const [x,y,a] of comp)for(const [X,Y,w,h] of p0402(x,y,a))cut+=`<rect x="${X-w/2-0.2}" y="${Y-h/2-0.2}" width="${w+0.4}" height="${h+0.4}" fill="#000"/>`,pads+=`<rect x="${X-w/2}" y="${Y-h/2}" width="${w}" height="${h}" class="cp"/>`;
+for(let y=1.0;y<=5.01;y+=1)vias.push([3.6,y]);
+for(let y=1.0;y<=5.01;y+=1)if(y<1.9||y>3.1)vias.push([5.6,y]);
+vias.push([6.6,2.2],[6.6,2.8]);
+for(let s=-4.1;s<=2.61;s+=1)vias.push([s,5.3]);
+for(let y=0.8;y<=4.81;y+=1)vias.push([-4.6,y]);
+for(const p of [[-2,6.6],[0,6.6],[2,6.6],[7.4,0.9],[-6,2.8]])vias.push(p);
+const grid=[];for(let x=-6;x<=8;x++)grid.push(`<line x1="${x}" y1="-2.6" x2="${x}" y2="7.8"/>`);for(let y=-2;y<=7;y++)grid.push(`<line x1="-6.6" y1="${y}" x2="8.8" y2="${y}"/>`);
+const dim=(x1,y1,x2,y2,txt,off=0.35,vert=false)=>{const mx=(x1+x2)/2,my=(y1+y2)/2;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="dm" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${vert?mx+off:mx}" y="${vert?my+0.15:my-off+0.1}" class="dl" ${vert?'text-anchor="start"':''}>${txt}</text>`};
+dt.innerHTML=`<defs>
+<pattern id="hz2" width="0.35" height="0.35" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="0.35" stroke="#f2cf4a" stroke-width="0.07"/></pattern>
+<clipPath id="bd"><path d="${boardPath}"/></clipPath>
+<mask id="gm"><path d="${boardPath}" fill="#fff"/><polygon points="${pts(pk)}" fill="#000"/><polyline points="${pts(tr.slice(1))}" fill="none" stroke="#000" stroke-width="1.0" stroke-linejoin="round"/>${cut}</mask>
+<marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#e6efe8"/></marker>
+</defs>
+<style>.cp{fill:#f0b27a}.dm{stroke:#e6efe8;stroke-width:.03}.dl{font:0.34px "Hanken Grotesk","Noto Sans TC",sans-serif;fill:#e6efe8;text-anchor:middle}.lb{font:0.36px "Noto Sans TC",sans-serif;fill:#e6efe8}.gd line{stroke:#ffffff;stroke-opacity:.06;stroke-width:.02}</style>
+<path d="${boardPath}" fill="#1d3a2a"/>
+<g class="gd" clip-path="url(#bd)">${grid.join('')}</g>
+<rect x="-6.6" y="-2.6" width="15.4" height="10.4" fill="#b8733d" mask="url(#gm)" opacity=".75"/>
+<polygon points="${pts(pk)}" fill="url(#hz2)" clip-path="url(#bd)"/>
+<polygon points="${pts(pk)}" fill="none" stroke="#f2cf4a" stroke-width=".05" stroke-dasharray=".2 .12" clip-path="url(#bd)"/>
+<path d="M${ep.map(p=>p.map(v=>v.toFixed(3)).join(',')).join(' L')}" fill="none" stroke="#e6efe8" stroke-width=".06"/>
+<rect x="-1.6" y="-0.8" width="3.2" height="1.6" fill="#e9e4d8" opacity=".9"/>
+<rect x="-2.1" y="-0.8" width="0.8" height="1.6" class="cp"/><rect x="1.3" y="-0.8" width="0.8" height="1.6" class="cp"/>
+<polyline points="${pts(tr)}" fill="none" stroke="#f0b27a" stroke-width=".6" stroke-linejoin="round"/>
+${pads}
+<g transform="translate(4.33 5.6) rotate(32.7)"><rect x="-0.1" y="-0.2" width="0.2" height="0.8" class="cp"/><rect x="-0.9" y="0.5" width="3.4" height="2.4" fill="none" stroke="#e6efe8" stroke-width=".04" stroke-dasharray=".15 .1"/></g>
+${vias.map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".3" fill="#f0b27a"/><circle cx="${x}" cy="${y}" r=".15" fill="#081009"/>`).join('')}
+<text x="0" y="0.13" class="dl" style="fill:#3a2a1a">AE1</text>
+<text x="0.4" y="4.2" class="lb" style="fill:#f2cf4a" text-anchor="middle">雙層淨空：不鋪銅、不走線、不打孔</text>
+${comp.map(([x,y,a,n])=>`<text x="${a?7.0:x+0.55}" y="${a?y+0.12:y+0.12}" class="lb" style="font-size:.3px">${n}</text>`).join('')}
+<text x="4.75" y="6.55" class="lb" style="font-size:.32px">U2 第 21 腳（ANT）</text>
+<text x="6.1" y="4.75" class="lb" style="font-size:.3px">GCPW</text><text x="6.1" y="5.1" class="lb" style="font-size:.3px">0.60 / 縫 0.20</text>
+<text x="-6.3" y="5.95" class="lb" style="font-size:.3px">地孔 0.3 / 0.6，間距 1.0</text>
+${dim(-4.1,-1.9,3.1,-1.9,'7.2')}
+${dim(-4.1,-1.35,-2.1,-1.35,'2.0')}
+${dim(2.1,-1.35,3.1,-1.35,'1.0')}
+${dim(-2.6,0.8,-2.6,4.8,'4.0',0.12,true)}
+${dim(-2.1,1.5,2.1,1.5,'4.2')}
+${dim(-1.3,2.05,1.3,2.05,'2.6')}
+${dim(-5.05,0.8,-5.05,1.8,'1.0',0.12,true)}
+<text x="7.2" y="-1.7" class="lb" style="font-size:.3px">板邊</text>`;
+
+/* ---------- DRC bars ---------- */
+const drc=[['未連接（未佈線）',82,0],['絲印重疊',68,1],['絲印壓焊墊',58,1],['絲印超出板邊',13,1],['銅到板邊',7,0],['孔間隙',5,0]];
+document.getElementById('drc').innerHTML=drc.map(([n,v,w])=>`<div class="bar"><span>${n}</span><i class="${w?'w':''}" style="width:${v/82*100}%"></i><span>${v}</span></div>`).join('')+'<p class="note" style="margin:6px 0 0">紅色為錯誤，黃色為警告。原理圖與 PCB 一致性 0 問題。</p>';
+
+/* ---------- rules table ---------- */
+const rules=[
+['最小線寬','0.15','0.10（建議 ≥0.127）','ok','—'],
+['最小間距','0.15','0.10','ok','—'],
+['過孔外徑 / 鑽孔','0.6 / 0.3','0.25 / 0.15（0.45 / 0.2 以下加價）','ok','—'],
+['過孔焊環','0.10','外徑比孔大 0.1，建議 0.15','tip','0.15'],
+['銅到板邊','0.30','≥ 0.20（板框公差 ±0.2）','ok','—'],
+['孔到銅（PTH）','0.25','0.28，建議 0.35','fix','0.30'],
+['孔到孔','0.25','過孔 0.20、焊盤孔 0.45','tip','0.25 + 焊盤孔另設 0.45'],
+['最小通孔','0.30','0.15','ok','—'],
+['絲印字高','0.80','≥ 1.0','fix','1.0'],
+['絲印字寬','0.08','線寬 ≥ 0.15','fix','0.15'],
+['絲印線寬（預設）','0.10','≥ 0.15','fix','0.15'],
+['絲印到焊墊','0','0.15','fix','0.15'],
+['綠漆橋','0','0.10','tip','0.10'],
+['板厚','1.0','0.4–2.0 可選','ok','—']];
+const T={ok:['t-ok','符合'],fix:['t-fix','需調整'],tip:['t-tip','建議']};
+document.getElementById('rules').innerHTML=rules.map(([n,c,j,s,r])=>`<tr><td>${n}</td><td class="n">${c}</td><td>${j}</td><td><span class="tag ${T[s][0]}">${T[s][1]}</span>${r!=='—'?`<br><span class="note">改為 ${r}</span>`:''}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

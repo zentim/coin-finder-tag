@@ -10,3 +10,10 @@ build/
 *.hex
 *.elf
 .DS_Store
+
+# Python
+.venv/
+__pycache__/
+
+# KiCad local history
+hardware/kicad/.history/
