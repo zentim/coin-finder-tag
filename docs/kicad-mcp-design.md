@@ -1,6 +1,6 @@
 # KiCad 協作 MCP 設計
 
-> 狀態：第一階段（唯讀）已實作於 `tools/kicad_mcp/`；第二、三階段尚未開始。
+> 狀態：第一階段（唯讀）已實作於 `tools/kicad_mcp/`；第二階段之 `place`、`keepout`、`rules` 與 `undo` 已實作於 `kicadmcp-b` 分支（讀檔模式已實測，即時模式待圖形介面實測，`suggest` 尚未實作）；第三階段尚未開始。進度見 [kicad-mcp-progress.md](kicad-mcp-progress.md)。
 
 目標：KiCad 開著，AI 透過 MCP 讀取並修改設計，使用者在 KiCad 畫面上即時看到每一步。AI 負責**選料、區塊電路、區塊佈局建議、修 DRC、出圖**，**禁止拉線**。
 
