@@ -12,7 +12,15 @@
 		(comment 2 "CERN-OHL-P-2.0")
 	)
 	(lib_symbols
-(symbol "cft:LED" (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(symbol "cft:D" (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
+(property "Reference" "D" (at 0 0 0) (effects (font (size 1.27 1.27))))
+(property "Value" "D" (at 0 0 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+(symbol "D_0_1" (polyline (pts (xy -1.27 -1.27) (xy 1.27 -1.27) (xy 0 1.27) (xy -1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))(polyline (pts (xy -1.27 1.27) (xy 1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none))))
+(symbol "D_1_1" (pin passive line (at 0 3.81 270) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))
+)
+		(symbol "cft:LED" (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
  (property "Reference" "D" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Single-colour LED, pin 1 cathode, pin 2 anode" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
  (symbol "LED_0_1" (polyline (pts (xy -1.27 1.27) (xy 1.27 1.27) (xy 0 -1.27) (xy -1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
   (polyline (pts (xy -1.27 -1.27) (xy 1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none))))
@@ -5844,7 +5852,7 @@
 		)
 		(uuid "4fef916b-d299-5fa4-9b5e-2eb42df893b4")
 	)
-	(text "POWER: CR2032 (BT3, back side, hand-soldered) feeds Vout directly; USB only via U1 (XC6206 3.3 V), battery removed.\n Internal DC-DC enabled by firmware (L2 10uH). C4 100uF buffers battery pulses. VBAT read by internal ADC (no divider)."
+	(text "POWER: CR2032 (BT3, back side, hand-soldered) -> Q1 AO3401A -> Vout. USB: U1 (XC6206 3.6 V) -> R11 0R -> D4 RB751S-40 -> Vout; VBUS turns Q1 off (ADR 0013).\n Internal DC-DC enabled by firmware (L2 10uH). C4 100uF buffers battery pulses. VBAT read by internal ADC (no divider)."
 		(exclude_from_sim no)
 		(at 194.056 18.796 0)
 		(effects
@@ -5877,7 +5885,7 @@
 		)
 		(uuid "b830ab57-87ef-53bd-a2c5-f75068677a9f")
 	)
-	(text "or 2-wire debug on test pads SWDIO/SWCLK. NEVER connect USB with the CR2032 installed:\nU1 output drives Vout = battery + directly (no power-path switch)."
+	(text "or 2-wire debug on test pads SWDIO/SWCLK. USB may be plugged with the CR2032 installed (Q1 disconnects the battery).\nLeakage fallback: fit R10 0R and remove R11 -> battery only, USB for data/ISP only."
 		(exclude_from_sim no)
 		(at 179.832 35.306 0)
 		(effects
@@ -7115,7 +7123,7 @@
 		)
 		(uuid "60bf1cc6-90a7-49eb-b6ce-b78e96db8839")
 	)
-	(label "LED_B"
+	(label "LED_Y"
 		(at 209.55 90.17 0)
 		(effects
 			(font
@@ -8282,7 +8290,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 229.87 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -8293,7 +8301,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "RC0603FR-07330RL"
+		(property "Manufacturer Part" "0402WGF3300TCE"
 			(at 229.87 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -10257,7 +10265,7 @@
 				)
 			)
 		)
-		(property "Value" "XC6206P332MR"
+		(property "Value" "XC6206P362MR"
 			(at 241.3 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10278,7 +10286,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Torex-Semicon-XC6206P332MR-G_C5446.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C351446.html"
 			(at 241.3 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -10289,7 +10297,7 @@
 				)
 			)
 		)
-		(property "Description" "-40℃~+85℃@(Ta) 1 1uA 200mA 3.3V 6V Fixed Over Current Protection Positive SOT-23-3L Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS"
+		(property "Description" "3.6V 250mA LDO, SOT-23 (ADR 0013: USB Vout above battery)"
 			(at 241.3 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -10300,7 +10308,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5446"
+		(property "LCSC" "C351446"
 			(at 241.3 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -10311,7 +10319,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Torex Semicon"
+		(property "Manufacturer" "UMW(Youtai Semiconductor Co., Ltd.)"
 			(at 241.3 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -10322,7 +10330,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "XC6206P332MR-G"
+		(property "Manufacturer Part" "XC6206P362MR"
 			(at 241.3 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -11978,8 +11986,8 @@
 			)
 		)
 	)
-	(label "Vout" (at 251.46 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7e2523b4-f374-4107-8523-4f7df41beb55"))
-	(label "Vout" (at 270.51 133.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5081b496-0749-4d64-9096-7a79afc8275e"))
+	(label "VLDO" (at 251.46 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7e2523b4-f374-4107-8523-4f7df41beb55"))
+	(label "VBAT" (at 270.51 133.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5081b496-0749-4d64-9096-7a79afc8275e"))
 	(label "LED_R_K" (at 224.79 160.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bf72ef6e-9d2a-440c-95e4-9813bdf0c0d5"))
 	(label "RST" (at 201.93 100.33 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d23e1437-4576-410d-90fe-d01f1166a4bd"))
 	(label "SWDIO" (at 201.93 92.71 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ee2bf361-d881-4541-a950-4f4720866521"))
@@ -11987,18 +11995,18 @@
 	(symbol (lib_id "cft:LED") (at 212.09 160.02 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "79eb1fad-9d7a-44c2-9b1d-99d7fe245d6a") (property "Reference" "D1" (at 214.63 158.75 0) (effects (font (size 1.27 1.27)))) (property "Value" "Red" (at 214.63 161.29000000000002 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:LED_0603_1608Metric" (at 212.09 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 212.09 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 212.09 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C2286" (at 212.09 160.02 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "9e1b31e7-3804-4b3a-8222-2143bfd820ba")) (pin "2" (uuid "6a7df692-7b64-475a-a2c9-90467007ae1c")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "D1") (unit 1)))))
 	(label "Vout" (at 212.09 156.21 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "eceafda3-6809-4f96-af98-14ceb9631763"))
 	(label "LED_R_K" (at 212.09 163.83 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "61b4619a-d819-4f56-bd32-9602baac9865"))
-	(symbol (lib_id "cft:LED") (at 222.25 172.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "1f5330b3-8a2a-465d-ab80-f9742300cfba") (property "Reference" "D2" (at 224.79 171.45 0) (effects (font (size 1.27 1.27)))) (property "Value" "Green" (at 224.79 173.99 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:LED_0603_1608Metric" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C72043" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "20ecb79a-ea41-4220-9296-b576a596e250")) (pin "2" (uuid "12ad39bf-25a7-4cc2-b606-658013bbd6a1")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "D2") (unit 1)))))
+	(symbol (lib_id "cft:LED") (at 222.25 172.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "1f5330b3-8a2a-465d-ab80-f9742300cfba") (property "Reference" "D2" (at 224.79 171.45 0) (effects (font (size 1.27 1.27)))) (property "Value" "Yellow-green" (at 224.79 173.99 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:LED_0603_1608Metric" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.lcsc.com/product-detail/C965805.html" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Yellow-green LED 0603, Vf 2.2V typ, 570~575nm" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C965805" (at 222.25 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "20ecb79a-ea41-4220-9296-b576a596e250")) (pin "2" (uuid "12ad39bf-25a7-4cc2-b606-658013bbd6a1")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "D2") (unit 1)))))
 	(label "Vout" (at 222.25 168.91 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c8393e23-f613-4a8c-937c-cef5e3971073"))
 	(label "LED_G_K" (at 222.25 176.53 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ae698735-fdb0-4f91-9e0c-f1f5aa423d19"))
-	(symbol (lib_id "cft:R") (at 222.25 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "903a4e55-9fc9-4d85-8a7d-758e2ffcd819") (property "Reference" "R8" (at 224.79 184.14999999999998 0) (effects (font (size 1.27 1.27)))) (property "Value" "100" (at 224.79 186.69 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:R_0402_1005Metric" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C25076" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0b9b5f34-a4d0-49bb-bce9-3d9abf9c3a07")) (pin "2" (uuid "87f59494-5896-4fcc-a887-560182e6c629")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "R8") (unit 1)))))
+	(symbol (lib_id "cft:R") (at 222.25 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "903a4e55-9fc9-4d85-8a7d-758e2ffcd819") (property "Reference" "R8" (at 224.79 184.14999999999998 0) (effects (font (size 1.27 1.27)))) (property "Value" "330" (at 224.79 186.69 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:R_0402_1005Metric" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.lcsc.com/product-detail/C25104.html" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "0402WGF3300TCE 330R 1% 0402" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C25104" (at 222.25 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0b9b5f34-a4d0-49bb-bce9-3d9abf9c3a07")) (pin "2" (uuid "87f59494-5896-4fcc-a887-560182e6c629")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "R8") (unit 1)))))
 	(label "LED_G_K" (at 222.25 181.61 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2f7afd54-fbb6-4986-8d09-86d13105f2ca"))
 	(label "LED_G" (at 222.25 189.23 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "16ef8269-f6bd-4d17-819b-5a677adbf3b7"))
-	(symbol (lib_id "cft:LED") (at 232.41 172.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f3e6b626-8691-426d-9f26-3e39ef06607c") (property "Reference" "D3" (at 234.95 171.45 0) (effects (font (size 1.27 1.27)))) (property "Value" "Blue" (at 234.95 173.99 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:LED_0603_1608Metric" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C72041" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3c1e1cee-4390-40b4-b4f5-283c61bc5d39")) (pin "2" (uuid "9da79b8f-d554-4145-b603-38d774ab3df8")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "D3") (unit 1)))))
+	(symbol (lib_id "cft:LED") (at 232.41 172.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f3e6b626-8691-426d-9f26-3e39ef06607c") (property "Reference" "D3" (at 234.95 171.45 0) (effects (font (size 1.27 1.27)))) (property "Value" "Yellow" (at 234.95 173.99 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:LED_0603_1608Metric" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.lcsc.com/product-detail/C89811.html" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Yellow LED 0603, Vf 1.6~2.6V, 586~595nm" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C89811" (at 232.41 172.72 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3c1e1cee-4390-40b4-b4f5-283c61bc5d39")) (pin "2" (uuid "9da79b8f-d554-4145-b603-38d774ab3df8")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "D3") (unit 1)))))
 	(label "Vout" (at 232.41 168.91 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b7e42008-0ae8-47ac-a02d-b1264f998f6f"))
-	(label "LED_B_K" (at 232.41 176.53 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5f092c18-e074-42c2-9503-7be60b014e1d"))
-	(symbol (lib_id "cft:R") (at 232.41 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8328ddc7-2cf9-4ba3-b28d-d10b67e12145") (property "Reference" "R9" (at 234.95 184.14999999999998 0) (effects (font (size 1.27 1.27)))) (property "Value" "100" (at 234.95 186.69 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:R_0402_1005Metric" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C25076" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d927c1aa-4371-44e1-b103-655f09f2f414")) (pin "2" (uuid "59c06812-1ffa-4273-88ff-aabcc26ec653")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "R9") (unit 1)))))
-	(label "LED_B_K" (at 232.41 181.61 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8ff49830-cd9d-4691-8c4a-0fabf2104e1d"))
-	(label "LED_B" (at 232.41 189.23 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "82bfd7d3-0064-4f71-b7b9-b51260f107b0"))
+	(label "LED_Y_K" (at 232.41 176.53 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5f092c18-e074-42c2-9503-7be60b014e1d"))
+	(symbol (lib_id "cft:R") (at 232.41 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8328ddc7-2cf9-4ba3-b28d-d10b67e12145") (property "Reference" "R9" (at 234.95 184.14999999999998 0) (effects (font (size 1.27 1.27)))) (property "Value" "330" (at 234.95 186.69 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:R_0402_1005Metric" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.lcsc.com/product-detail/C25104.html" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "0402WGF3300TCE 330R 1% 0402" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C25104" (at 232.41 185.42 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d927c1aa-4371-44e1-b103-655f09f2f414")) (pin "2" (uuid "59c06812-1ffa-4273-88ff-aabcc26ec653")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "R9") (unit 1)))))
+	(label "LED_Y_K" (at 232.41 181.61 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8ff49830-cd9d-4691-8c4a-0fabf2104e1d"))
+	(label "LED_Y" (at 232.41 189.23 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "82bfd7d3-0064-4f71-b7b9-b51260f107b0"))
 	(symbol (lib_id "cft:TestPoint") (at 243.84 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "aca02754-ab80-4e7b-b7c3-00664cbb8702") (property "Reference" "TP1" (at 246.38 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "Vout" (at 246.38 74.92999999999999 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:TestPoint_Pad_D1.0mm" (at 243.84 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 243.84 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 243.84 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "1ae08017-69b9-4f95-96c2-ca9941d1a48a")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "TP1") (unit 1)))))
 	(label "Vout" (at 243.84 74.422 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "18d6f4c9-4ecf-412b-8ab3-2132a0dcb1d8"))
 	(symbol (lib_id "cft:TestPoint") (at 254.0 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "03ffbfdf-962d-48e2-8893-279111af6b1e") (property "Reference" "TP2" (at 256.54 72.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 256.54 74.92999999999999 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "coin-finder-tag:TestPoint_Pad_D1.0mm" (at 254.0 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 254.0 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 254.0 73.66 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "00cc8bcf-c969-407b-9aeb-83a42d594c66")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "TP2") (unit 1)))))
@@ -12015,6 +12023,22 @@
 	(label "SWCLK" (at 264.16 92.202 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c4864f36-7233-4d26-b25f-f3acd64070e4"))
 	(no_connect (at 107.95 118.11) (uuid "17d9b051-fcde-4c1b-b55f-d32414baa3d3"))
 	(no_connect (at 107.95 120.65) (uuid "0024b101-b40f-4a19-ab1a-e96f741887d1"))
+	(symbol (lib_id "JLCImport:AO3401A_C49396278") (at 187.96 138.43 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "ffb3120f-40b1-46a9-87e0-d00559a024dd") (property "Reference" "Q1" (at 190.5 137.16 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "AO3401A" (at 190.5 139.7 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "JLCImport:AO3401A_C49396278" (at 187.96 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.lcsc.com/product-detail/C15127.html" (at 187.96 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "P-MOSFET battery switch: off when VBUS present (ADR 0013)" (at 187.96 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C15127" (at 187.96 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Alpha & Omega Semicon" (at 187.96 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer Part" "AO3401A" (at 187.96 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3de8aa3b-ad9f-4814-a935-243b92b561c5")) (pin "2" (uuid "2deda6b5-55b7-4924-ac03-2f03e8dbd387")) (pin "3" (uuid "0d41c8a2-10da-440d-aa64-39977dfe1e72")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "Q1") (unit 1)))))
+	(label "VBAT" (at 187.96 133.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c46a203a-c8ff-4ca4-8be4-e5203eea6cb8"))
+	(label "Vout" (at 187.96 143.51 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4d4456d7-2a55-44ee-8943-5699131482cd"))
+	(wire (pts (xy 180.34 138.43) (xy 177.8 138.43)) (stroke (width 0) (type default)) (uuid "a513ea54-eb27-43a1-a3f4-65d87c4fc49b"))
+	(wire (pts (xy 177.8 138.43) (xy 177.8 135.89)) (stroke (width 0) (type default)) (uuid "3db56944-4e4c-4bba-93cd-be59701a6d0e"))
+	(junction (at 177.8 138.43) (diameter 0) (color 0 0 0 0) (uuid "795daa5b-debc-4aea-9ae7-40571ff1f087"))
+	(symbol (lib_id "power:+5V") (at 177.8 135.89 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f47061e5-2f7a-4298-9813-4bfda0c4bd30") (property "Reference" "#PWR031" (at 177.8 129.54 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "+5V" (at 176.53 132.08 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 177.8 135.89 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 177.8 135.89 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 177.8 135.89 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b3655c52-b197-47ce-82f8-c2dbb6d0d168")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "#PWR031") (unit 1)))))
+	(symbol (lib_id "cft:R") (at 177.8 142.24 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "634319ba-8ecb-4093-be08-c8a6aa0d3616") (property "Reference" "R3" (at 170.94 140.97 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100k" (at 170.94 143.51 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "coin-finder-tag:R_0402_1005Metric" (at 177.8 142.24 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.lcsc.com/product-detail/C25741.html" (at 177.8 142.24 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Q1 gate pull-down (ADR 0013)" (at 177.8 142.24 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C25741" (at 177.8 142.24 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)" (at 177.8 142.24 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer Part" "0402WGF1003TCE" (at 177.8 142.24 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "82ff0422-8b6a-4dfe-8bb4-902f5e1d8654")) (pin "2" (uuid "f4795087-b6e0-489e-88b3-318445e07b04")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "R3") (unit 1)))))
+	(symbol (lib_id "power:GND") (at 177.8 146.05 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "78d2e839-5071-4f3b-adff-e16add0105a4") (property "Reference" "#PWR032" (at 177.8 152.4 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "GND" (at 176.53 149.86 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 177.8 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 177.8 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 177.8 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6c1db900-0814-4ba1-90a2-e500b21a83c3")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "#PWR032") (unit 1)))))
+	(symbol (lib_id "cft:R") (at 203.2 138.43 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp yes) (uuid "438ae4e9-d79b-432d-8c60-78c5f959d57e") (property "Reference" "R10" (at 205.74 137.16 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "0R DNP" (at 205.74 139.7 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "coin-finder-tag:R_0402_1005Metric" (at 203.2 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.lcsc.com/product-detail/C17168.html" (at 203.2 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Bypass Q1 (fit together with removing R11, ADR 0013)" (at 203.2 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C17168" (at 203.2 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)" (at 203.2 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer Part" "0402WGF0000TCE" (at 203.2 138.43 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fbce3f6b-89cb-48b2-9914-69b209bd88d6")) (pin "2" (uuid "59b669e7-3462-4e7d-bc6c-ff3e739d8aaf")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "R10") (unit 1)))))
+	(label "VBAT" (at 203.2 134.62 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f2b64bf5-5d77-460b-84a1-dd4ec16a97fb"))
+	(label "Vout" (at 203.2 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6b715976-c00a-4c41-a3d7-b6a6099d7ca0"))
+	(symbol (lib_id "cft:R") (at 160.02 137.16 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "cd027816-810a-43d8-9a7b-080e23dd22e3") (property "Reference" "R11" (at 162.56 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "0R" (at 162.56 138.43 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "coin-finder-tag:R_0402_1005Metric" (at 160.02 137.16 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.lcsc.com/product-detail/C17168.html" (at 160.02 137.16 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "LDO path link: remove to disconnect USB power (ADR 0013)" (at 160.02 137.16 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C17168" (at 160.02 137.16 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)" (at 160.02 137.16 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer Part" "0402WGF0000TCE" (at 160.02 137.16 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "339b3339-a434-4f34-8a50-bc30b6dad8f9")) (pin "2" (uuid "8040f08e-5d04-4d84-9387-dc99fd2ce3f3")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "R11") (unit 1)))))
+	(label "VLDO" (at 160.02 133.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fc9381d7-e4d0-4e87-be65-9eab5446d6ca"))
+	(symbol (lib_id "cft:D") (at 160.02 144.78 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "164e5bab-2792-4282-a5ea-876d949b22b9") (property "Reference" "D4" (at 162.56 143.51 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "RB751S-40" (at 162.56 146.05 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "coin-finder-tag:D_SOD-523" (at 160.02 144.78 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "https://www.lcsc.com/product-detail/C8524.html" (at 160.02 144.78 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Low-leakage Schottky, LDO output to Vout (ADR 0013)" (at 160.02 144.78 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C8524" (at 160.02 144.78 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer" "Jiangsu Changjing Electronics Technology Co., Ltd." (at 160.02 144.78 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Manufacturer Part" "RB751S-40" (at 160.02 144.78 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e1c26004-529b-4d5d-a444-bd2e2c162571")) (pin "2" (uuid "1b083c6f-2310-476c-ba17-00a99df208da")) (instances (project "coin-finder-tag" (path "/e2c0f85b-209f-54a2-bee3-b5972dcb250e" (reference "D4") (unit 1)))))
+	(label "Vout" (at 160.02 148.59 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1c5f2761-f1e5-4093-82e2-d9705138bd1a"))
 	(sheet_instances
 		(path "/"
 			(page "1")

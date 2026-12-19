@@ -108,7 +108,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "330"
 			(at 0 1.17 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -120,7 +120,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25104.html"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -131,7 +131,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "0402WGF3300TCE 330R 1% 0402"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -142,7 +142,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25076"
+		(property "LCSC" "C25104"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -155,7 +155,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "HKR(香港电阻)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -168,7 +168,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "RCA03100RJLF"
+		(property "Manufacturer Part" "0402WGF3300TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2587,7 +2587,7 @@
 				)
 			)
 		)
-		(property "Value" "Green"
+		(property "Value" "Yellow-green"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2599,7 +2599,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C965805.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2610,7 +2610,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Yellow-green LED 0603, Vf 2.2V typ, 570~575nm"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2621,7 +2621,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C72043"
+		(property "LCSC" "C965805"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3320,7 +3320,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3333,7 +3333,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "RC0603FR-07330RL"
+		(property "Manufacturer Part" "0402WGF3300TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3762,7 +3762,7 @@
 				)
 			)
 		)
-		(property "Value" "Blue"
+		(property "Value" "Yellow"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3774,7 +3774,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C89811.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3785,7 +3785,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Yellow LED 0603, Vf 1.6~2.6V, 586~595nm"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3796,7 +3796,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C72041"
+		(property "LCSC" "C89811"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3946,7 +3946,7 @@
 			(size 0.875 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_B_K")
+			(net "/LED_Y_K")
 			(uuid "9492d4f6-a063-404f-a9a9-fd6bd0d24491")
 		)
 		(pad "2" smd roundrect
@@ -5481,7 +5481,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "330"
 			(at 0 1.17 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5493,7 +5493,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25104.html"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5504,7 +5504,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "0402WGF3300TCE 330R 1% 0402"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5515,7 +5515,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25076"
+		(property "LCSC" "C25104"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5528,7 +5528,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "HKR(香港电阻)"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5541,7 +5541,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "RCA03100RJLF"
+		(property "Manufacturer Part" "0402WGF3300TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5681,7 +5681,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_B_K")
+			(net "/LED_Y_K")
 			(pinfunction "1_1")
 			(pintype "unspecified")
 			(uuid "1f282930-711b-4650-89bc-5ddace4b8d4c")
@@ -5691,7 +5691,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/LED_B")
+			(net "/LED_Y")
 			(pinfunction "2_2")
 			(pintype "unspecified")
 			(uuid "2d94e9af-9295-4203-b310-39588ae286c8")
@@ -6614,7 +6614,7 @@
 				)
 			)
 		)
-		(property "Value" "XC6206P332MR"
+		(property "Value" "XC6206P362MR"
 			(at 0 2.536193 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6626,7 +6626,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Torex-Semicon-XC6206P332MR-G_C5446.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C351446.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6638,7 +6638,7 @@
 				)
 			)
 		)
-		(property "Description" "-40℃~+85℃@(Ta) 1 1uA 200mA 3.3V 6V Fixed Over Current Protection Positive SOT-23-3L Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS"
+		(property "Description" "3.6V 250mA LDO, SOT-23 (ADR 0013: USB Vout above battery)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6650,7 +6650,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5446"
+		(property "LCSC" "C351446"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6662,7 +6662,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Torex Semicon"
+		(property "Manufacturer" "UMW(Youtai Semiconductor Co., Ltd.)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6675,7 +6675,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "XC6206P332MR-G"
+		(property "Manufacturer Part" "XC6206P362MR"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7378,7 +7378,7 @@
 			(at 2 0.4 270)
 			(size 0.2 0.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/LED_B")
+			(net "/LED_Y")
 			(pinfunction "PB13/SCK0_/TXD1_/DCD_10")
 			(pintype "unspecified")
 			(uuid "87863e91-6236-45cf-89b5-4d0dd4625c24")
