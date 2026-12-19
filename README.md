@@ -36,7 +36,7 @@ v1 採用沁恆 CH592F 低功耗藍牙晶片，搭配自行佈局之 PCB 天線�
 | `firmware/` | 標籤與發送器韌體 |
 | `tools/` | 讀原理圖／電路板、DRC、射頻計算、規格書搜尋等 Python 工具（見 [tools/README.md](tools/README.md)） |
 
-重要設計決策見 [設計決策紀錄](docs/decisions/README.md)。目前佈局進度、待解決問題與交接說明見 [佈局進度與交接](docs/layout-status.md)；嘉立創下單流程見 [打樣指南](docs/jlc-ordering-guide.md)。
+重要設計決策見 [設計決策紀錄](docs/decisions/README.md)，開發過程之經驗見 [經驗紀錄](docs/lessons-learned.md)。目前佈局進度、待解決問題與交接說明見 [佈局進度與交接](docs/layout-status.md)；嘉立創下單流程見 [打樣指南](docs/jlc-ordering-guide.md)。
 
 ## 開發環境
 
