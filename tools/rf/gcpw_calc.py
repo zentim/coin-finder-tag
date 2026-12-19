@@ -1,8 +1,9 @@
-"""50-ohm grounded coplanar waveguide (GCPW) width for a 2-layer board.
+"""50-ohm grounded coplanar waveguide (GCPW) width (2-layer board, or top layer over In1 GND).
 
   python tools/rf/gcpw_calc.py                       # 1.0 mm board, er 4.3/4.5/4.6, gaps 0.15/0.20/0.25
   python tools/rf/gcpw_calc.py --board 1.6 --er 4.5 --gap 0.2
   python tools/rf/gcpw_calc.py --check 0.6 0.2       # impedance of a given width/gap
+  python tools/rf/gcpw_calc.py --h 0.2104 --er 4.4   # 4-layer JLC04101H-7628: L1 over L2 GND (ADR 0014)
 
 Model: conductor-backed CPW with wide side grounds (Wadell), copper thickness
 correction, no solder mask (mask usually lowers Z by 1-2 ohm). Verify with the
@@ -40,13 +41,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--board", type=float, default=1.0, help="board thickness mm (2-layer)")
     ap.add_argument("--cu", type=float, default=0.035, help="copper thickness mm (1 oz = 0.035)")
+    ap.add_argument("--h", type=float, help="dielectric height to the GND plane, mm (overrides --board)")
     ap.add_argument("--er", type=float, nargs="*", default=[4.3, 4.5, 4.6])
     ap.add_argument("--gap", type=float, nargs="*", default=[0.15, 0.20, 0.25])
     ap.add_argument("--z", type=float, default=50.0)
     ap.add_argument("--freq", type=float, default=2.45, help="GHz, for guided wavelength")
     ap.add_argument("--check", type=float, nargs=2, metavar=("W", "GAP"))
     a = ap.parse_args()
-    h = a.board - 2 * a.cu
+    h = a.h if a.h else a.board - 2 * a.cu
 
     if a.check:
         for er in a.er:

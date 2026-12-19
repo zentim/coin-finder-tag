@@ -64,13 +64,14 @@ pre,.scroll{overflow-x:auto}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div style="background:#fff3cd;color:#5c4400;border:1px solid #e0c060;padding:10px 14px;margin:12px;border-radius:6px">2026-12-19 更新：已改為 4 層板（ADR 0014，嘉立創 JLC04101H-7628）。饋線改為 0.26 / 0.20 mm，L2 為完整地平面，天線淨空適用所有銅層。本頁其餘描述（板徑 26 mm、雙層孔徑規則等）為雙層時期之紀錄。</div>
 <header class="wrap">
 <h1>天線區佈局建議</h1>
 <p class="lede">目前天線位置大致正確（板邊、靠近晶片），但有四個問題必須先改：天線饋入端朝向錯誤，焊墊壓到板邊；電池離天線只有約 2 mm；匹配元件 R2、C15 放在 15 mm 外；USB 座和電池在背面重疊。下面兩張圖分別是現況和建議做法，尺寸都依比例繪製。</p>
 <div class="figs">
-<div class="fig"><b>0.60 / 0.20 mm</b><span>50 Ω 帶地共面波導：線寬 / 地縫（1.0 mm FR-4，εr 4.5）</span></div>
+<div class="fig"><b>0.26 / 0.20 mm</b><span>50 Ω 帶地共面波導：線寬 / 地縫（4 層 JLC04101H-7628，L1 對 L2 0.21 mm，εr 4.4；雙層時為 0.60 / 0.20）</span></div>
 <div class="fig"><b>0.3 / 0.6 mm</b><span>地孔：鑽孔 / 焊環外徑，饋線兩側間距 1.0 mm</span></div>
-<div class="fig"><b>7.2 × 4.0 mm</b><span>淨空區：沿天線長度 × 天線內側到地，雙層</span></div>
+<div class="fig"><b>7.2 × 4.0 mm</b><span>淨空區：沿天線長度 × 天線內側到地，所有銅層（含內層）</span></div>
 <div class="fig"><b>12 個錯誤</b><span>目前 DRC：板邊間隙 7、孔間隙 5，另有 82 條未佈線</span></div>
 </div>
 </header>
@@ -119,7 +120,7 @@ pre,.scroll{overflow-x:auto}
 <tr><td>位置</td><td>中心 (124.38, 132.09)，旋轉 −147.3°，第 1 腳（饋入）朝右上指向 U2。長軸與板邊切線平行，外側焊墊角離板邊 0.3 mm。</td></tr>
 <tr><td>淨空區</td><td>天線兩端外：遠端 2.0 mm、饋入端 1.0 mm；天線內側長邊到地 4.0 mm。F.Cu 與 B.Cu 都畫 Rule Area，禁止鋪銅、走線、過孔、零件。</td></tr>
 <tr><td>鋪銅</td><td>淨空區以外正反面都鋪 GND，焊墊連接用實心（不用花焊盤）。背面 GND 保持完整，饋線正下方不得有走線切斷。</td></tr>
-<tr><td>饋線</td><td>U2 第 21 腳 → 50 Ω GCPW（0.60 / 0.20 mm）→ T 型匹配 → 天線。全長約 8 mm，只用 45° 轉角。接近 QFN 腳時用約 0.5 mm 長漸縮到 0.25 mm。</td></tr>
+<tr><td>饋線</td><td>U2 第 21 腳 → 50 Ω GCPW（4 層 0.26 / 0.20 mm）→ T 型匹配 → 天線。全長約 8 mm，只用 45° 轉角。接近 QFN 腳時用約 0.5 mm 長漸縮到 0.25 mm。</td></tr>
 <tr><td>匹配</td><td>T 型：Z1 串聯、Z2 並聯到地、Z3 串聯，0402 緊貼淨空區邊緣。初版 Z1、Z3 放 0 Ω，Z2 不焊；Johanson 評估板值 1.0 pF / 2.7 nH / 3.9 nH 僅作起點。若保留 π 型，同樣三顆集中於此處。</td></tr>
 <tr><td>電池</td><td>26 mm 板：電池座轉成兩接點連線與天線平行，中心往右下移約 2 mm（約 (131.8, 143.6)），間距約 2.9 mm，仍不足 4 mm。板徑加大到 27 mm 並移 3 mm 可達約 4.4 mm。</td></tr>
 <tr><td>附近零件</td><td>C13（VINTA 去耦）在饋線旁，須留在地縫外；X1 晶振與饋線至少隔一排地孔。</td></tr>
@@ -153,12 +154,12 @@ pre,.scroll{overflow-x:auto}
 <tr><td>板厚</td><td class="n">1.0 mm</td><td>嘉立創 FR-4 可選</td></tr>
 <tr><td>銅厚</td><td class="n">1 oz</td><td>35 µm</td></tr>
 <tr><td>εr</td><td class="n">4.5</td><td>4.3–4.6 時線寬 0.60–0.65 mm</td></tr>
-<tr><td>GCPW 線寬 / 地縫</td><td class="n">0.60 / 0.20</td><td>計算值 50.0 Ω，εeff ≈ 2.8</td></tr>
+<tr><td>GCPW 線寬 / 地縫</td><td class="n">0.26 / 0.20</td><td>4 層計算值 50.2 Ω，εeff ≈ 3.05（雙層 1.0 mm 時為 0.60 / 0.20）</td></tr>
 <tr><td>替代組合</td><td class="n">0.40 / 0.15</td><td>空間更緊時使用，仍高於製程下限 0.10</td></tr>
 <tr><td>波長 λg</td><td class="n">72 mm</td><td>2.45 GHz</td></tr>
 </tbody>
 </table>
-<p class="note" style="margin-top:10px">線寬以 Wadell 帶地共面波導公式計算，未計入綠漆（通常使阻抗降 1–2 Ω）。下單前以嘉立創阻抗計算器（雙層、1.0 mm、共面帶地）再確認一次。</p>
+<p class="note" style="margin-top:10px">線寬以 Wadell 帶地共面波導公式計算，未計入綠漆（通常使阻抗降 1–2 Ω）。下單前以嘉立創阻抗計算器（4 層 JLC04101H-7628、L1 參考 L2、共面帶地）再確認一次。</p>
 </div>
 <div>
 <h2>DRC 規則對照嘉立創</h2>
@@ -178,7 +179,7 @@ pre,.scroll{overflow-x:auto}
 <h2>建議修改順序</h2>
 <div class="steps">
 <div class="step"><h3>1　機構</h3><p>先解決 USB 與電池重疊、電池位置與板徑。這兩項會決定天線能分到多少淨空。</p></div>
-<div class="step"><h3>2　天線封裝與方向</h3><p>換封裝焊墊、旋轉 AE1 讓饋入端朝 U2，畫雙層 Rule Area。</p></div>
+<div class="step"><h3>2　天線封裝與方向</h3><p>換封裝焊墊、旋轉 AE1 讓饋入端朝 U2，畫所有銅層之 Rule Area（含內層）。</p></div>
 <div class="step"><h3>3　匹配與饋線</h3><p>R2、C15、C14 移到饋入端（或改 T 型），畫 GCPW 與兩側地孔。</p></div>
 <div class="step"><h3>4　規則與 DRC</h3><p>更新規則數值，補 JLC 封裝的 courtyard，修板邊間隙，再跑一次 DRC。</p></div>
 </div>
@@ -274,10 +275,10 @@ ${pads}
 <g transform="translate(4.33 5.6) rotate(32.7)"><rect x="-0.1" y="-0.2" width="0.2" height="0.8" class="cp"/><rect x="-0.9" y="0.5" width="3.4" height="2.4" fill="none" stroke="#e6efe8" stroke-width=".04" stroke-dasharray=".15 .1"/></g>
 ${vias.map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".3" fill="#f0b27a"/><circle cx="${x}" cy="${y}" r=".15" fill="#081009"/>`).join('')}
 <text x="0" y="0.13" class="dl" style="fill:#3a2a1a">AE1</text>
-<text x="0.4" y="4.2" class="lb" style="fill:#f2cf4a" text-anchor="middle">雙層淨空：不鋪銅、不走線、不打孔</text>
+<text x="0.4" y="4.2" class="lb" style="fill:#f2cf4a" text-anchor="middle">各層淨空：不鋪銅、不走線、不打孔</text>
 ${comp.map(([x,y,a,n])=>`<text x="${a?7.0:x+0.55}" y="${a?y+0.12:y+0.12}" class="lb" style="font-size:.3px">${n}</text>`).join('')}
 <text x="4.75" y="6.55" class="lb" style="font-size:.32px">U2 第 21 腳（ANT）</text>
-<text x="6.1" y="4.75" class="lb" style="font-size:.3px">GCPW</text><text x="6.1" y="5.1" class="lb" style="font-size:.3px">0.60 / 縫 0.20</text>
+<text x="6.1" y="4.75" class="lb" style="font-size:.3px">GCPW</text><text x="6.1" y="5.1" class="lb" style="font-size:.3px">0.26 / 縫 0.20</text>
 <text x="-6.3" y="5.95" class="lb" style="font-size:.3px">地孔 0.3 / 0.6，間距 1.0</text>
 ${dim(-4.1,-1.9,3.1,-1.9,'7.2')}
 ${dim(-4.1,-1.35,-2.1,-1.35,'2.0')}

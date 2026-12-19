@@ -44,7 +44,8 @@ LCSC_FIELD = "LCSC"  # schematic field holding the LCSC / 立创商城 code (C12
 DESIGN_FILES = [f"{NAME}.kicad_pcb", f"{NAME}.kicad_sch", f"{NAME}.kicad_pro", f"{NAME}.kicad_dru",
                 "fp-lib-table", "sym-lib-table", "cft.kicad_sym", "JLCImport.kicad_sym",
                 f"{NAME}.pretty", "JLCImport.pretty"]
-LAYERS = "F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
+LAYERS = "F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"  # + copper layers read from the board
+STACKUP = "JLC04101H-7628"  # 嘉立創疊構名（4 層、1.0 mm）；ADR 0014
 
 # Not assembled by JLC (ADR 0008): hand-soldered after delivery, or bare pads.
 HAND_SOLDER = {"BT3": "CR2032 電池座，背面，收板後手焊"}
@@ -56,10 +57,12 @@ ROT_FIX = {}
 
 # Order parameters printed into the README (check against the 下單 page).
 ORDER = [
-    ("板材 / 層數", "FR-4，2 層"),
+    ("板材 / 層數", "FR-4，{ncu} 層"),
+    ("疊構", "{stackup}"),
+    ("層序", "{order}"),
     ("板厚", "{thickness} mm"),
     ("外形尺寸", "{size}"),
-    ("銅厚", "外層 1 oz"),
+    ("銅厚", "外層 1 oz{inner_cu}"),
     ("表面處理", "沉金（CH592F QFN 0.4 mm 腳距，焊墊較平）"),
     ("阻焊 / 絲印", "綠油白字"),
     ("客編（訂單編號）", "{order_no}"),
@@ -148,6 +151,13 @@ def board_info(text):
     return (th.group(1) if th else "?"), size
 
 
+def copper_layers(text):
+    """Copper layers in physical order (F.Cu, In1.Cu.., B.Cu) from the (layers ...) table."""
+    names = re.findall(r'^\t\t\(\d+ "((?:F|B|In\d+)\.Cu)"', text.split("(setup", 1)[0], re.M)
+    inner = sorted((n for n in names if n.startswith("In")), key=lambda n: int(n[2:-3]))
+    return ["F.Cu", *inner, "B.Cu"]
+
+
 def split_refs(s):
     return [r.strip() for r in re.split(r"[,\s]+", s) if r.strip()]
 
@@ -193,7 +203,8 @@ def main():
         notes.append(f"ERC 有 {len(erc_err)} 個 error（erc.json；目前多為電源旗標、腳位類型等圖面問題，請確認）")
 
     print("2/6 Gerber + drill")
-    run(cli, "pcb", "export", "gerbers", "--layers", LAYERS, "--check-zones",
+    copper = copper_layers(PCB.read_text(encoding="utf-8"))
+    run(cli, "pcb", "export", "gerbers", "--layers", ",".join(copper) + "," + LAYERS, "--check-zones",
         "--subtract-soldermask", "-o", str(gdir) + os.sep, str(PCB))
     run(cli, "pcb", "export", "drill", "--format", "excellon", "--excellon-units", "mm",
         "--excellon-zeros-format", "decimal", "--drill-origin", "absolute",
@@ -292,7 +303,15 @@ def main():
               f"  {NAME}-cpl.csv      SMT 下單上傳坐標文件",
               f"  {NAME}-schematic.pdf / {NAME}-assembly.pdf  核對極性與方向用", ""]
     lines += ["下單參數："]
-    fill = {"thickness": thickness, "size": size,
+    ext = {"F.Cu": "gtl", "B.Cu": "gbl"}
+    order = " / ".join(f"L{i + 1} {c.replace('.', '_')}.{ext.get(c, 'g' + str(i))}" for i, c in enumerate(copper))
+    try:
+        thickness = f"{float(thickness):.1f}"
+    except ValueError:
+        pass
+    fill = {"thickness": thickness, "size": size, "ncu": len(copper), "order": order,
+            "stackup": STACKUP if len(copper) == 4 else "無要求",
+            "inner_cu": "，內層 0.5 oz" if len(copper) > 2 else "",
             "order_no": "指定位置（絲印已有 JLCJLCJLCJLC）" if has_jlc else "未指定位置（見注意事項）"}
     lines += [f"  {k}：{v.format(**fill)}" for k, v in ORDER] + [""]
     lines += [f"貼片：{len(bom_rows)} 種、{len(bom_refs)} 顆（BOM 已排除 DNP）"]
