@@ -9484,7 +9484,7 @@
 				)
 			)
 		)
-		(property "Value" "SDFL1608S100KTF"
+		(property "Value" "MPH160809S100MT"
 			(at 99.0333 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9505,7 +9505,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20250612/C8223DFF62B73B789E1B556748C2B070.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C6807729.html"
 			(at 99.06 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -9516,7 +9516,7 @@
 				)
 			)
 		)
-		(property "Description" "10uH ±10%"
+		(property "Description" "10uH ±20% 0603 power inductor, CH592 DC-DC"
 			(at 99.06 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -9527,7 +9527,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1035"
+		(property "LCSC" "C6807729"
 			(at 99.06 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -9549,7 +9549,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "SDFL1608S100KTF"
+		(property "Manufacturer Part" "MPH160809S100MT"
 			(at 99.06 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -10459,7 +10459,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2450AT18A100E"
+		(property "Value" "2450AT18A0100001E"
 			(at 81.28 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10492,7 +10492,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Johanson 2.45 GHz chip antenna 1206 (new P/N of 2450AT18A100E)"
 			(at 77.47 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10502,7 +10502,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C89334"
+		(property "LCSC" "C17430588"
 			(at 77.47 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -10513,7 +10513,7 @@
 				)
 			)
 		)
-		(property "Note" "Johanson 2450AT18A100E chip antenna, PCB corner. Pad 2 is NC (mechanical only). Keep-out and matching per Johanson ref layout."
+		(property "Note" "Johanson 2450AT18A0100001E (legacy P/N 2450AT18A100E) chip antenna, PCB corner. Pad 2 is NC (mechanical only). Keep-out and matching per Johanson ref layout."
 			(at 77.47 41.91 0)
 			(hide yes)
 			(show_name no)

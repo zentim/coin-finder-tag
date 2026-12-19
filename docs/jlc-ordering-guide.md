@@ -9,7 +9,7 @@
 | 1 | 背面有 7 顆零件：BT3、USB2、Q1、U1、C6、C7、R3 | 經濟型 PCBA 只能單面貼片 | 見第 2 節：改成全部正面，或改標準型 PCBA |
 | 2 | D3（BAT54C）沒有 LCSC 料號 | BOM 比對不到，不會貼 | 在原理圖補 LCSC 欄位 |
 | 3 | 11 顆被動元件的「Manufacturer Part」欄位仍是舊的 0603 型號 | 不影響貼片（嘉立創依 LCSC 號備料，LCSC 號已是 0402），但 BOM 文件不一致 | 見第 4.3 節，更新型號欄位 |
-| 4 | DRC 仍有 12 個錯誤、82 條未佈線 | 無法下單 | 完成佈線並清到 0 錯誤 |
+| 4 | 未完成佈線（2026-12-19：DRC 0 錯誤、77 條未佈線），新增之 Q1、D4、R3、R10、R11 尚未放上 PCB | 無法下單 | 從原理圖更新 PCB、完成佈線。原理圖審查見 [schematic-review.md](schematic-review.md) |
 | 5 | USB 座與電池重疊、天線淨空 | 機構與射頻問題 | 見 [antenna-layout.md](antenna-layout.md) |
 
 ## 1. 服務選擇
@@ -81,23 +81,35 @@
 
 ## 4. 產生下單檔案
 
-### 4.1 一鍵匯出（建議）
+### 4.1 一鍵打包（建議）
 
 ```powershell
 .venv\Scripts\python.exe hardware\kicad\scripts\export_jlc.py
 ```
 
-腳本 [scripts/export_jlc.py](../hardware/kicad/scripts/export_jlc.py) 以 kicad-cli 依序執行：
+只需要 kicad-cli 與 Python 標準函式庫。嘉立創中國版（jlc.com）與國際版（jlcpcb.com）之檔案格式相同，同一個壓縮檔兩邊都能用。
 
-1. DRC（報告存成 `production/drc.rpt`）
-2. Gerber：F/B.Cu、F/B.Paste、F/B.Silkscreen、F/B.Mask、Edge.Cuts；Protel 副檔名、X2、網路屬性、6 位精度、絲印扣除阻焊
-3. 鑽孔：Excellon、mm、十進位、絕對原點、橢圓孔用 alternate 模式、PTH／NPTH 分檔
-4. 打包 `coin-finder-tag-gerbers.zip`
-5. BOM：`Comment, Designator, Footprint, LCSC Part #`，同值同料號合併，排除 DNP
-6. CPL：`Designator, Mid X, Mid Y, Rotation, Layer`，單位 mm
-7. 檢查並列出缺 LCSC 料號、背面零件
+輸出 `hardware/kicad/production/coin-finder-tag_<日期時間>_<commit>.zip`（不進 git），內容：
 
-輸出在 `hardware/kicad/production/`（不進 git）。
+| 檔案 | 用途 |
+| --- | --- |
+| `coin-finder-tag-gerber.zip` | PCB 下單時上傳。Gerber（Protel 副檔名、X2、網路屬性、絲印扣除阻焊、自動檢查鋪銅）＋ Excellon 鑽孔（mm、十進位、絕對原點、PTH／NPTH 分檔） |
+| `coin-finder-tag-bom.csv` | SMT 下單上傳。`Comment, Designator, Footprint, LCSC Part #`，同值同料號合併，排除 DNP、手焊件與測試點 |
+| `coin-finder-tag-cpl.csv` | SMT 下單上傳之座標檔。`Designator, Mid X, Mid Y, Layer, Rotation`，單位 mm |
+| `coin-finder-tag-schematic.pdf`、`coin-finder-tag-assembly.pdf` | 核對極性與方向（組裝圖：正面 Fab＋絲印＋板框，DNP 打叉） |
+| `erc.json`、`drc.json` | 完整報告 |
+| `README-order.txt` | 檢查結果、下單參數、DNP 與手焊清單、下單步驟 |
+
+腳本會檢查下列項目，任一項不通過時壓縮檔名加 `-DRAFT`（加 `--strict` 時並以結束碼 1 結束）：
+
+- DRC 錯誤、未佈線、PCB 與原理圖不一致
+- BOM 缺 LCSC 料號
+- BOM 與座標檔之位號不一致（例如原理圖新增零件後尚未更新 PCB）
+- 背面有 SMT 零件
+
+僅提示、不擋下：ERC error、KiCad 設計檔有未 commit 之修改、絲印上沒有客編位置文字「JLCJLCJLCJLC」。
+
+其他選項：`--render` 另輸出正面 3D 圖；若貼片預覽發現某零件方向錯，把修正角度填進腳本之 `ROT_FIX`（例如 `{"U1": 180}`），之後每次匯出都會套用。
 
 ### 4.2 手動匯出（GUI，對照嘉立創官方教學）
 

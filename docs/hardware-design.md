@@ -6,7 +6,7 @@
 > - USB-C：首韓 TYPE-C 16P QTWT（C5187472），全貼片外殼，用於 USB 系統引導程序燒錄（PB22 BOOT 鍵）與開發供電。
 > - 按鍵：使用者鍵 SW4（PB12）、BOOT 鍵 SW6（PB22）；重置拉至測試點。
 > - 指示燈：紅 D1（PB4）、黃綠 D2（PB7）、黃 D3（PB13），各 330 Ω，低電位點亮（ADR 0012）。
-> - 天線：晶片天線 Johanson 2450AT18A100E，π 型匹配 R2／C14／C15；禁布區正反兩面；距電池 4.1 mm。
+> - 天線：晶片天線 Johanson 2450AT18A0100001E（舊料號 2450AT18A100E，LCSC C17430588），π 型匹配 R2／C14／C15；禁布區正反兩面；距電池 4.1 mm。
 > - 測試點 TP1–TP7：Vout、GND、RST、UART TX、UART RX、SWDIO、SWCLK。
 > - 電池電壓：CH592 內建 VBAT 量測通道。
 > - 組裝：正面經濟型單面貼片；背面電池座手焊。
