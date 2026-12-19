@@ -1,0 +1,158 @@
+# 嘉立創（JLCPCB）打樣與 SMT 組裝指南（KiCad 10）
+
+本專案的電路板與零件都在嘉立創下單：PCB 打樣＋ PCBA（SMT 貼片），零件直接用嘉立創／立創商城（LCSC）庫存。
+
+## 0. 結論：下單前必須先處理
+
+| # | 問題 | 影響 | 處理 |
+| --- | --- | --- | --- |
+| 1 | 背面有 7 顆零件：BT3、USB2、Q1、U1、C6、C7、R3 | 經濟型 PCBA 只能單面貼片 | 見第 2 節：改成全部正面，或改標準型 PCBA |
+| 2 | D3（BAT54C）沒有 LCSC 料號 | BOM 比對不到，不會貼 | 在原理圖補 LCSC 欄位 |
+| 3 | 封裝已改 0402，但多顆料號仍是 0603 | 嘉立創會依料號備 0603 料，貼不上 0402 焊墊 | 見第 4.3 節，逐一改成 0402 料號 |
+| 4 | DRC 仍有 12 個錯誤、82 條未佈線 | 無法下單 | 完成佈線並清到 0 錯誤 |
+| 5 | USB 座與電池重疊、天線淨空 | 機構與射頻問題 | 見 [antenna-layout.md](antenna-layout.md) |
+
+## 1. 服務選擇
+
+### 1.1 PCB 打樣
+
+| 參數 | 本專案 |
+| --- | --- |
+| 層數 | 2 |
+| 板厚 | 1.0 mm（FR-4 可選 0.4–2.0 mm） |
+| 尺寸 | Ø26 mm 圓板（最小 3 × 3 mm） |
+| 銅厚 | 1 oz |
+| 表面處理 | 無鉛噴錫或沉金；QFN 0.4 mm 腳距建議沉金（ENIG），焊墊較平 |
+| 阻焊 | 綠色（阻焊橋最小 0.10 mm；黑、白色為 0.13 mm） |
+
+### 1.2 PCBA：經濟型 vs 標準型
+
+依嘉立創 [PCBA 能力頁](https://jlcpcb.com/capabilities/pcb-assembly-capabilities)：
+
+| 項目 | 經濟型 Economic | 標準型 Standard | 本專案 |
+| --- | --- | --- | --- |
+| 貼片面 | **只能單面** | 單面或雙面 | 目前雙面 → 不符經濟型 |
+| 板厚 | 0.8–1.6 mm | 不限 | 1.0 mm 皆可 |
+| 單板尺寸 | 10 × 10 – 470 × 500 mm | 70 × 70 – 460 × 500 mm | Ø26 mm 只能經濟型，或標準型拼板 |
+| 數量 | 2–50 片 | 2–80000 片 | 打樣 2–5 片 |
+| 工藝邊、Mark 點 | 不需要 | 需要 | — |
+| 最小封裝 | 0402 | 01005 | 0402 可 |
+| IC 最小腳距 | 0.4 mm | 0.35 mm | CH592F QFN 0.4 mm，剛好符合 |
+| 交期 | 1–3 天 | ≥ 4 天 | — |
+
+費用（[PCBA 價格頁](https://jlcpcb.com/help/article/pcb-assembly-price)，美元，2026-10 更新，隨匯率變動）：
+
+| 費用 | 經濟型 | 標準型 |
+| --- | --- | --- |
+| 開機費 | 8.18 | 單面 25.56／雙面 51.12 |
+| 鋼網 | 1.53 | 單面 8.21／雙面 16.42 |
+| 上料費 | 擴展料每種 3.07 | 基礎與擴展料每種 1.53 |
+| 確認貼片位置 | 0.45 | 0.45 |
+| 手焊工時 | 3.58／單 | 3.58／單 |
+
+**建議走經濟型**：便宜、快、不用拼板。前提是把所有 SMT 零件移到正面。
+
+## 2. 背面零件怎麼處理
+
+經濟型只貼單面，有三個做法：
+
+1. **全部移到正面（建議）**：Q1、U1、C6、C7、R3 移到正面。USB2 本來就要因為與電池重疊而改位置，一併移到正面板邊。
+2. **電池座自己焊**：BT3 是大焊墊的 SMD 電池座，可以不交給嘉立創（在 BOM 拿掉或設 DNP），收到板子後自行手焊。這樣電池座留在背面也行。
+3. **改標準型雙面**：Ø26 mm 小於 70 × 70 mm，必須拼板並加工藝邊（5 mm）與 Mark 點，雙面開機費約為經濟型的 6 倍、鋼網約 11 倍。打樣階段不划算。
+
+## 3. KiCad 準備工作
+
+### 3.1 原理圖欄位
+
+- 每個要貼的零件填 LCSC 料號（Cxxxx）。本專案用的欄位名是 `LCSC`；匯出腳本會在 BOM 中改名為嘉立創要求的 `LCSC Part #`。
+- 不焊的零件（C14、C15、Y2）在符號屬性勾選「不焊接（DNP）」。目前已設定，匯出時會自動排除。
+- 料號查詢：[嘉立創零件庫](https://jlcpcb.com/parts)。注意看是「基礎料 Basic」還是「擴展料 Extended」，以及庫存是否足夠。經濟型每多一種擴展料多 3.07 美元。
+
+### 3.2 PCB
+
+- DRC 規則已依嘉立創製程能力設定（見 [antenna-layout-guide.html](antenna-layout-guide.html) 的規則對照表）。
+- 下單前 DRC 必須 0 錯誤。
+- 鋪銅後執行一次「填充所有區域」（匯出腳本會用 `--check-zones` 自動檢查）。
+- JLC 匯入的封裝（JLCImport）大多缺 courtyard，DRC 無法檢查零件重疊；建議補上，或至少目視檢查 3D 檢視。
+
+## 4. 產生下單檔案
+
+### 4.1 一鍵匯出（建議）
+
+```powershell
+.venv\Scripts\python.exe hardware\kicad\scripts\export_jlc.py
+```
+
+腳本 [scripts/export_jlc.py](../hardware/kicad/scripts/export_jlc.py) 以 kicad-cli 依序執行：
+
+1. DRC（報告存成 `production/drc.rpt`）
+2. Gerber：F/B.Cu、F/B.Paste、F/B.Silkscreen、F/B.Mask、Edge.Cuts；Protel 副檔名、X2、網路屬性、6 位精度、絲印扣除阻焊
+3. 鑽孔：Excellon、mm、十進位、絕對原點、橢圓孔用 alternate 模式、PTH／NPTH 分檔
+4. 打包 `coin-finder-tag-gerbers.zip`
+5. BOM：`Comment, Designator, Footprint, LCSC Part #`，同值同料號合併，排除 DNP
+6. CPL：`Designator, Mid X, Mid Y, Rotation, Layer`，單位 mm
+7. 檢查並列出缺 LCSC 料號、背面零件
+
+輸出在 `hardware/kicad/production/`（不進 git）。
+
+### 4.2 手動匯出（GUI，對照嘉立創官方教學）
+
+依嘉立創 [KiCad 9 Gerber 教學](https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9)（KiCad 10 介面相同）：
+
+- **檔案 → 製造輸出 → Gerber**
+  - 圖層：F.Cu、B.Cu、F.Mask、B.Mask、F.Silkscreen、B.Silkscreen、Edge.Cuts；要 SMT 時加 F.Paste、B.Paste
+  - 勾選：繪圖前檢查區域填充、使用 Protel 副檔名、使用 X2 延伸格式、包含網路屬性
+  - 鑽孔標記：無；比例 1:1；繪圖模式：填滿
+  - 座標格式：4.6，單位 mm
+- **產生鑽孔檔**
+  - Excellon、mm、十進位格式
+  - 橢圓孔：使用替代鑽孔模式
+  - 原點：絕對
+  - 不勾「PTH 與 NPTH 合併成單一檔案」
+- **BOM／CPL**：依 [嘉立創 KiCad BOM 教學](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad)。KiCad 預設的位置檔欄位 `Ref, PosX, PosY, Rot, Side` 要改名為 `Designator, Mid X, Mid Y, Rotation, Layer`。
+
+### 4.3 目前 BOM 檢查結果（2026-12-19 匯出）
+
+缺料號：
+
+- D3 BAT54C（SOT-23）
+
+封裝為 0402、但料號是 0603 的零件（依製造商料號判斷）：
+
+| 位號 | 目前料號 | 製造商型號 | 問題 |
+| --- | --- | --- | --- |
+| C9、C11 | C12530 | CL10A225KO8NNNC | CL10 為 0603 |
+| C10 | C23733 | CL10A475KO8NNNC | CL10 為 0603 |
+| C13 | C47339 | CC0603KRX7R9BB474 | 0603 |
+| R3 | C25741 | 0603WAF1003T5E | 0603 |
+| R4 | C25104 | RC0603FR-07330RL | 0603 |
+| R6、R7 | C25905 | 0603WAF5101T5E | 0603 |
+| R1、R8、R9 | C25076 | RCA03100RJLF | 需確認尺寸 |
+
+改法：在嘉立創零件庫以「數值 + 0402」搜尋，優先選基礎料，更新原理圖 LCSC 欄位與 Manufacturer Part。
+
+## 5. 下單流程
+
+1. 打開 [jlcpcb.com](https://jlcpcb.com) → Order now → 上傳 `coin-finder-tag-gerbers.zip`。
+2. 檢查自動帶入的尺寸（26 × 26 mm）、層數 2，選板厚 1.0 mm、表面處理、數量。
+3. 打開 **PCB Assembly**：選 Economic、Top Side、組裝數量（最少 2 片）。
+4. 上傳 BOM 與 CPL。
+5. 零件比對頁：確認每一列都比對到、庫存足夠；沒比對到的用 Search Parts 選料，不貼的勾掉。
+6. **貼片預覽**：逐顆檢查方向，特別是 U2（QFN 第 1 腳）、Q1、U1、D3、LED1、USB2、X1。方向錯的直接在預覽中旋轉修正。JLCImport 封裝來自立創，方向通常正確；KiCad 內建封裝（如 SOT-23）較常需要修正。
+7. 建議勾選「確認貼片位置」（0.45 美元），工程師會在生產前再確認一次。
+8. 結帳。
+
+## 6. 常見錯誤
+
+- Gerber 壓縮檔缺 Edge.Cuts 或鑽孔檔 → 板形或孔錯誤。
+- 鑽孔檔與 Gerber 原點不一致 → 孔位偏移（腳本統一用絕對原點）。
+- BOM 料號留空 → 該零件不貼。
+- DNP 零件沒標 → 被當成要貼。
+- 只看 BOM 沒看貼片預覽 → 極性零件反向。
+- 小型零件（0402）在經濟型可貼，0201 以下不行。
+
+## 7. 未查證事項
+
+- 「基礎料／擴展料」的詳細規則頁在本次查詢時無法開啟（404），費用以 PCBA 價格頁為準。
+- 庫存不足時的「預訂料」或「全球代購」流程未查到官方頁面，需在嘉立創後台確認。
+- 各料號目前是基礎料或擴展料、庫存數量，需在零件庫逐一確認；本指南未列出。

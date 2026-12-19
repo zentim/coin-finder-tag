@@ -17,3 +17,6 @@ __pycache__/
 
 # KiCad local history
 hardware/kicad/.history/
+
+# JLC export output
+hardware/kicad/production/

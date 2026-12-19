@@ -1,31 +1,56 @@
-# 電路板佈局進度與下一步
+# 電路板佈局進度與交接
 
-最後更新：2026-12-18（分支 `wip-layout`）
+最後更新：2026-12-19（分支 `wip-layout`）
 
-## 目前狀態
+## 1. 目前狀態
 
-- 電路板 35 × 45 mm，雙層、板厚 1.0 mm，零件全部置於正面（單面組裝）。
-- 擺件完成：天線置於左上角並設禁布區，按鍵置於右上角，電池座置於下緣，燒錄測試點 TP1 置於電池座上方。
-- 射頻路徑（U1 第 21 腳 → R2 → AE1，含 C7、C8 匹配）以腳本手動佈線。
-- 其餘 34 條連線以 Freerouting 2.6.0 自動佈線，全部完成。
-- 設計規則檢查（KiCad 7）：無間距、未連線、線寬或絲印錯誤；僅剩「目前設定未包含零件庫」之提示，為以腳本離線執行檢查所致。
-- 擁擠區之 0402 被動元件參考標號已於絲印隱藏（C2、C3、C5、C6、R2、R3、Q1、AE1、L1），仍保留於組裝圖層。
+- 電路板改為 **Ø26 mm 圓板**，雙層、板厚 1.0 mm（commit `86cf8ad` placement v0.1）。
+- 零件已擺放，**尚未佈線、未鋪銅、無過孔**（82 條未連線）。
+- 正面 30 顆、背面 7 顆（BT3、USB2、Q1、U1、C6、C7、R3）。
+- 天線已由 PCB 倒 F 天線改為晶片天線 Johanson 2450AT18A100E（AE1），匹配為 π 型（C15、R2、C14）。
+- DRC 規則已依嘉立創雙層板製程更新（commit `f044e66`）。
+- DRC（KiCad 10.0.8 命令列）：錯誤 12 個（銅到板邊 7、孔間隙 5），絲印警告 166 個，原理圖一致性 0 問題。
 
-## 檔案
+> 本文件前一版描述的是舊的 35 × 45 mm 方板（已佈線），已不適用。
 
-| 檔案 | 用途 |
-|---|---|
-| `hardware/kicad/coin-finder-tag.kicad_pcb` | 已佈線之電路板 |
-| `hardware/kicad/scripts/gen_sch.py` | 產生電路圖 |
-| `hardware/kicad/scripts/gen_pcb.py`、`pcb_route.py` | 依網表擺件、射頻手動佈線、鋪銅 |
-| `hardware/kicad/scripts/freerouting-input.dsn`、`freerouting-output.ses` | 自動佈線之輸入與結果 |
-| `hardware/kicad/scripts/import_ses.py` | 將自動佈線結果匯回電路板 |
-| `hardware/kicad/scripts/fixup.py` | 補兩處接地導通孔、隱藏擁擠之參考標號 |
+## 2. 待解決問題（依優先順序）
 
-腳本內含工作環境之絕對路徑，於其他電腦執行前需調整。
+| # | 問題 | 說明 | 參考 |
+| --- | --- | --- | --- |
+| 1 | USB 座與電池重疊 | USB2 與 BT3 都在背面，USB 焊墊距電池中心 7–9 mm（電池半徑 10 mm）。JLC 封裝缺 courtyard，DRC 抓不到 | antenna-layout-guide.html 圖 1 |
+| 2 | 背面零件 | 經濟型 PCBA 只能單面；建議全部移到正面，電池座可自行手焊 | jlc-ordering-guide.md 第 2 節 |
+| 3 | 天線封裝與方向 | 焊墊 1.2 × 1.8 mm、內距 1.7 mm，規格書為 0.8 × 1.6 mm、內距 2.6 mm；饋入腳朝外；第 2 腳壓板邊 | antenna-layout.md 第 3、4 節 |
+| 4 | 電池距天線約 2 mm | 規格書要求 > 4 mm。26 mm 板最多改善到約 2.9 mm；27 mm 板可達約 4.4 mm | antenna-layout-guide.html |
+| 5 | 匹配元件位置 | R2、C15 離天線 15 mm，應集中到天線饋入端；建議改 T 型 | antenna-layout.md 第 3.3 節 |
+| 6 | 料號尺寸不符 | C9、C10、C11、C13、R3、R4、R6、R7 封裝為 0402 但料號是 0603；R1、R8、R9 待確認；D3 無料號 | jlc-ordering-guide.md 第 4.3 節 |
+| 7 | 板邊間隙 | SW3、SW5、SW6、X1、BT3 接點距板邊 0–0.28 mm | `tools/kicad/drc_summary.py` |
+| 8 | SW4 貼近 USB 定位孔 | 0.11 mm | 同上 |
+| 9 | 文件不一致 | hardware-design.md 第 5 節、requirements.md 仍寫 PCB 倒 F 天線、35 × 45 mm | — |
 
-## 下一步
+## 3. 下一步
 
-1. 於 KiCad 開啟電路板，以圖形介面目視檢查走線，特別是 U1 周邊、DC-DC 電感 L1 與 32 MHz 晶振 Y1 之走線長度。
-2. 匯出 Gerber、鑽孔檔、料表與座標檔，上傳嘉立創檢查並預覽零件擺放；同時核對蜂鳴器焊墊（設計檢討 R14）。
-3. 檢查完成後併入 `main`，更新硬體設計說明之佈局章節。
+1. 決定機構：板徑（26 或 27 mm）、USB 位置（或改測試點）、電池座方向與位置。
+2. 依 [antenna-layout-guide.html](antenna-layout-guide.html) 重擺天線區：換封裝、旋轉 AE1、雙層禁布區、匹配元件集中。
+3. 背面零件移到正面，修板邊間隙。
+4. 佈線：先射頻饋線（GCPW 0.60 / 0.20 mm）、晶振、DC-DC，再其餘訊號；鋪雙面 GND，依指南打地孔。
+5. DRC 清到 0 錯誤；補 JLC 封裝的 courtyard。
+6. 修正 BOM 料號；執行 `export_jlc.py`，上傳嘉立創預覽並核對零件方向。
+7. 同步 hardware-design.md、requirements.md。
+
+## 4. 文件與工具
+
+| 檔案 | 內容 |
+| --- | --- |
+| [antenna-layout.md](antenna-layout.md) | 晶片天線淨空區與佈局要求、目前 PCB 核對 |
+| [antenna-layout-guide.html](antenna-layout-guide.html) | 圖解：PCB 現況與問題、建議天線區、地孔、DRC 規則對照嘉立創（另有私人 artifact 版本） |
+| [rf-link-budget.md](rf-link-budget.md) | 理論傳輸距離、發射功率與電池取捨、RSSI 驗證方法 |
+| [jlc-ordering-guide.md](jlc-ordering-guide.md) | 嘉立創打樣與 SMT 組裝流程、費用、BOM 檢查結果 |
+| `datasheet/Johanson_*.pdf` | 天線規格書（新版、舊版）與佈局應用筆記 |
+| [../tools/README.md](../tools/README.md) | 讀圖、DRC、射頻計算、PDF 搜尋工具說明 |
+| `../hardware/kicad/scripts/export_jlc.py` | 一鍵產生嘉立創下單檔 |
+
+## 5. 環境
+
+- KiCad 10.0.8（`kicad-cli` 用於 DRC 與匯出）。
+- Python 工具：見 [tools/README.md](../tools/README.md)，用 uv 建立 `.venv`。
+- 修改 `.kicad_pro` 規則前先關閉 KiCad，否則會被 KiCad 存檔蓋回。

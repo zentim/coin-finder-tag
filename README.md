@@ -34,6 +34,9 @@ v1 採用沁恆 CH592F 低功耗藍牙晶片，搭配自行佈局之 PCB 天線�
 | `docs/` | 需求規格、設計流程與評估文件 |
 | `hardware/` | KiCad 電路與電路板設計、BOM 與嘉立創組裝檔 |
 | `firmware/` | 標籤與發送器韌體 |
+| `tools/` | 讀原理圖／電路板、DRC、射頻計算、規格書搜尋等 Python 工具（見 [tools/README.md](tools/README.md)） |
+
+目前佈局進度、待解決問題與交接說明見 [佈局進度與交接](docs/layout-status.md)；嘉立創下單流程見 [打樣指南](docs/jlc-ordering-guide.md)。
 
 ## 開發環境
 

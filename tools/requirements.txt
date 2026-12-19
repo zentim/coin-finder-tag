@@ -1,0 +1,4 @@
+sexpdata>=1.0
+pypdf>=5.0
+matplotlib>=3.8
+numpy>=1.26

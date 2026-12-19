@@ -7,6 +7,14 @@
 | KiCad | 10.0 以上 | 電路圖、電路板設計、設計規則檢查、Gerber 與組裝檔輸出 |
 | WCH-LinkE 燒錄器 | — | 經 SWD 燒錄與除錯 CH592F（須為 LinkE 型號，舊款 WCH-Link 不支援 CH59x）；其序列埠亦可供首次 UART 系統引導程序燒錄 |
 
+## 設計檢查工具（Python）
+
+| 工具 | 用途 |
+|---|---|
+| Python 3.10 以上、[uv](https://docs.astral.sh/uv/) | 建立 `.venv`，安裝 `tools/requirements.txt` |
+| `tools/` | 不開 KiCad 讀原理圖與電路板、命令列 DRC、射頻計算、規格書搜尋，用法見 [tools/README.md](../tools/README.md) |
+| `hardware/kicad/scripts/export_jlc.py` | 以 kicad-cli 一鍵產生嘉立創 Gerber、鑽孔、BOM、CPL，見 [打樣指南](jlc-ordering-guide.md) |
+
 ## 韌體開發工具
 
 | 工具 | 用途 |
